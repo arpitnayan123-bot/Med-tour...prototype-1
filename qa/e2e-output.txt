@@ -1,0 +1,64 @@
+PASS  hero HUD uses truthful posture labels (no fake latency/RLS)
+shot 01-home-hero
+shot 02-home-journey
+shot 03-home-platform
+shot 04-home-pricing
+shot 05-home-corridors
+shot 06-home-trust
+shot 07-home-evidence
+shot 02b-home-journey-admission
+shot 03b-home-platform-money
+shot 08-mobile-home
+shot 08b-mobile-platform
+shot 10-book-step1
+shot 10b-book-step1-changed
+shot 11-book-step2
+shot 12-book-step3-validation
+shot 12b-book-step3-filled
+created case NX-2612-012
+shot 13-patient-case-new
+PASS  patient message appears in portal thread
+shot 13b-patient-message
+shot 14-patient-docs
+PASS  patient can raise a privacy request from the portal
+shot 14b-patient-privacy
+shot 15-case-lookup
+shot 16-not-found
+shot 08c-mobile-patient-case
+shot 20-staff-login
+shot 21-staff-dashboard
+shot 22-staff-cases
+shot 23-staff-case-detail
+PASS  coordinator sees a Reject action for an uploaded doc
+PASS  rejection reason is shown on the rejected doc
+shot 23b-staff-doc-rejected
+PASS  coordinator reply appears in case thread
+shot 24-staff-case-after-actions
+PASS  patient sees coordinator reply after staff send
+PASS  patient sees the rejection reason and re-upload action
+PASS  patient re-upload clears the rejected state
+shot 14c-patient-reuploaded
+shot 25-staff-finance-ops
+shot 26-staff-audit-blocked
+shot 27-staff-finance-finance-role
+PASS  finance reaches psp_submitted and sees Settle + Mark payout failed
+shot 27b-staff-finance-psp-submitted
+PASS  failed payout shows failure reason and reversed note
+PASS  failed refund is terminal in the queue
+shot 28-staff-finance-failed
+PASS  audit console shows verified hash chain
+PASS  audit console logs failed payout + rejection + messages
+shot 29-staff-audit
+shot 30-staff-dashboard-admin
+PASS  admin sees Process erasure request on case detail
+shot 30b-staff-case-admin
+shot 31-staff-partner-tenant-dashboard
+shot 32-staff-mobile-dashboard
+
+=== UI CHECKS: 15/15 passed ===
+
+=== CONSOLE / PAGE ERRORS: 2 ===
+[lookup] console: Failed to load resource: the server responded with a status of 404 (Not Found)
+[staff] console: Failed to load resource: the server responded with a status of 403 (Forbidden)
+
+=== LAYOUT NOTES: 0 ===
