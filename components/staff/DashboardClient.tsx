@@ -196,7 +196,7 @@ export default function DashboardClient() {
                     type="button"
                     onClick={() => verifyDoc(d.id)}
                     disabled={busyDoc !== null}
-                    className="rounded-full border border-[#b9502b]/40 bg-[#b9502b]/10 px-3 py-1.5 text-[11.5px] font-semibold text-[#a5461f] transition-colors hover:bg-[#b9502b]/20 disabled:opacity-50"
+                    className="btn-glass-sm !px-3 !py-1.5 !text-[11.5px] disabled:opacity-50"
                   >
                     {busyDoc === d.id ? "Verifying…" : "Verify"}
                   </button>

@@ -44,7 +44,7 @@ export default function PatientPrivacy({ refCode, token }: { refCode: string; to
           type="button"
           onClick={() => request("erasure", "Request erasure of your personal data? Your coordinator and the privacy admin are notified; financial records are retained under the case reference as required by law.")}
           disabled={busy !== null}
-          className="inline-flex items-center gap-1.5 rounded-full border border-[#aa4136]/35 bg-[#aa4136]/[0.08] px-3.5 py-2 text-[12px] font-semibold text-[#8c3229] transition-colors hover:bg-[#aa4136]/15 disabled:opacity-50"
+          className="btn-danger !px-3.5 !py-2 !text-[12px] disabled:opacity-50"
         >
           {busy === "erasure" ? <Loader2 size={13} className="animate-spin" /> : <UserX size={13} />} Request erasure
         </button>
@@ -52,7 +52,7 @@ export default function PatientPrivacy({ refCode, token }: { refCode: string; to
           type="button"
           onClick={() => request("consent_withdrawal", "Withdraw your consent for care coordination and data processing? Your coordinator will contact you about what this means for your care.")}
           disabled={busy !== null}
-          className="inline-flex items-center gap-1.5 rounded-full border border-[#a0661a]/35 bg-[#a0661a]/[0.08] px-3.5 py-2 text-[12px] font-semibold text-[#a0661a] transition-colors hover:bg-[#a0661a]/15 disabled:opacity-50"
+          className="btn-danger !px-3.5 !py-2 !text-[12px] disabled:opacity-50"
         >
           {busy === "consent_withdrawal" ? <Loader2 size={13} className="animate-spin" /> : <ShieldAlert size={13} />} Withdraw consent
         </button>

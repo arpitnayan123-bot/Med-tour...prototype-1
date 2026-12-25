@@ -83,8 +83,8 @@ export default function CasesClient() {
             key={s.id}
             type="button"
             onClick={() => setStage(s.id)}
-            className={`shrink-0 rounded-full border px-3.5 py-1.5 text-[12px] font-semibold transition-colors ${
-              stage === s.id ? "border-[#b9502b]/60 bg-[#b9502b]/15 text-[#2b211a]" : "border-[#3a2c22]/10 bg-[#3a2c22]/[0.02] text-[#6f5d4c] hover:border-[#3a2c22]/25"
+            className={`pill-glass shrink-0 px-3.5 py-1.5 text-[12px] font-semibold ${
+              stage === s.id ? "is-active" : ""
             }`}
           >
             {s.label}

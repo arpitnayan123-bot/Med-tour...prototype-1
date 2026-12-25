@@ -63,7 +63,7 @@ export default function StaffNav({ user }: { user: { name: string; email: string
             <div className="truncate font-mono text-[10.5px] text-[#7f6c58]">{user.role} · {user.email}</div>
           </div>
         </div>
-        <button type="button" onClick={logout} disabled={busy} className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl border border-[#3a2c22]/10 px-3 py-2 text-[12.5px] font-semibold text-[#5a493b] transition-colors hover:border-[#3a2c22]/25 hover:text-[#2b211a] disabled:opacity-50">
+        <button type="button" onClick={logout} disabled={busy} className="btn-ghost mt-3 w-full !rounded-xl !px-3 !py-2 !text-[12.5px] disabled:opacity-50">
           <LogOut size={13} /> Sign out
         </button>
       </div>
@@ -78,7 +78,7 @@ export default function StaffNav({ user }: { user: { name: string; email: string
       {/* mobile top bar */}
       <div className="sticky top-0 z-40 flex h-14 items-center justify-between border-b border-[#3a2c22]/8 bg-[#f4eddf]/90 px-4 backdrop-blur-xl lg:hidden">
         <Wordmark />
-        <button type="button" onClick={() => setOpen((v) => !v)} aria-label="Toggle navigation" className="grid h-9 w-9 place-items-center rounded-full border border-[#3a2c22]/12 text-[#2b211a]">
+        <button type="button" onClick={() => setOpen((v) => !v)} aria-label="Toggle navigation" className="icon-glass grid h-9 w-9 place-items-center">
           {open ? <X size={17} /> : <Menu size={17} />}
         </button>
       </div>

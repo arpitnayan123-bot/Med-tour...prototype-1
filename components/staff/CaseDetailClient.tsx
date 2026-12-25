@@ -323,7 +323,7 @@ export default function CaseDetailClient({ refCode }: { refCode: string }) {
                           type="button"
                           onClick={() => verifyDoc(d.id)}
                           disabled={busy !== null}
-                          className="rounded-full border border-[#b9502b]/40 bg-[#b9502b]/10 px-3 py-1.5 text-[11.5px] font-semibold text-[#a5461f] transition-colors hover:bg-[#b9502b]/20 disabled:opacity-50"
+                          className="btn-glass-sm !px-3 !py-1.5 !text-[11.5px] disabled:opacity-50"
                         >
                           {busy === `doc-${d.id}` ? "Saving…" : "Verify"}
                         </button>
@@ -332,7 +332,7 @@ export default function CaseDetailClient({ refCode }: { refCode: string }) {
                           onClick={() => { setRejecting(rejecting === d.id ? null : d.id); setRejectReason(""); }}
                           disabled={busy !== null}
                           aria-expanded={rejecting === d.id}
-                          className="rounded-full border border-[#aa4136]/35 bg-[#aa4136]/[0.07] px-3 py-1.5 text-[11.5px] font-semibold text-[#8c3229] transition-colors hover:bg-[#aa4136]/15 disabled:opacity-50"
+                          className="btn-danger !px-3 !py-1.5 !text-[11.5px] disabled:opacity-50"
                         >
                           {rejecting === d.id ? "Cancel" : "Reject"}
                         </button>
@@ -359,7 +359,7 @@ export default function CaseDetailClient({ refCode }: { refCode: string }) {
                         className="field flex-1 !py-2 !text-[12px]"
                         autoFocus
                       />
-                      <button type="button" onClick={() => rejectDoc(d.id)} disabled={busy !== null} className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#aa4136]/45 bg-[#aa4136]/15 px-3.5 py-2 text-[11.5px] font-semibold text-[#8c3229] hover:bg-[#aa4136]/25 disabled:opacity-50">
+                      <button type="button" onClick={() => rejectDoc(d.id)} disabled={busy !== null} className="btn-danger !px-3.5 !py-2 !text-[11.5px] disabled:opacity-50">
                         {busy === `doc-${d.id}` ? <Loader2 size={12} className="animate-spin" /> : <X size={12} />} Send back to patient
                       </button>
                     </div>
@@ -504,7 +504,7 @@ export default function CaseDetailClient({ refCode }: { refCode: string }) {
                             type="button"
                             onClick={() => advanceRefund(r.id, "settled")}
                             disabled={busy !== null}
-                            className="rounded-full border border-[#a0661a]/40 bg-[#a0661a]/10 px-3 py-1.5 text-[11.5px] font-semibold text-[#a0661a] transition-colors hover:bg-[#a0661a]/20 disabled:opacity-50"
+                            className="btn-glass-sm !px-3 !py-1.5 !text-[11.5px] disabled:opacity-50"
                           >
                             {busy === `refund-${r.id}` ? "Working…" : "Settle payout"}
                           </button>
@@ -513,7 +513,7 @@ export default function CaseDetailClient({ refCode }: { refCode: string }) {
                             onClick={() => setFailFor(failFor === r.id ? null : r.id)}
                             disabled={busy !== null}
                             aria-expanded={failFor === r.id}
-                            className="rounded-full border border-[#aa4136]/40 bg-[#aa4136]/[0.07] px-3 py-1.5 text-[11.5px] font-semibold text-[#8c3229] transition-colors hover:bg-[#aa4136]/15 disabled:opacity-50"
+                            className="btn-danger !px-3 !py-1.5 !text-[11.5px] disabled:opacity-50"
                           >
                             Mark failed
                           </button>
@@ -524,7 +524,7 @@ export default function CaseDetailClient({ refCode }: { refCode: string }) {
                           type="button"
                           onClick={() => advanceRefund(r.id, flow[i + 1])}
                           disabled={busy !== null}
-                          className="rounded-full border border-[#a0661a]/40 bg-[#a0661a]/10 px-3 py-1.5 text-[11.5px] font-semibold text-[#a0661a] transition-colors hover:bg-[#a0661a]/20 disabled:opacity-50"
+                          className="btn-glass-sm !px-3 !py-1.5 !text-[11.5px] disabled:opacity-50"
                         >
                           {busy === `refund-${r.id}` ? "Working…" : `Move to ${flow[i + 1] === "psp_submitted" ? "sent to partner" : flow[i + 1].replace(/_/g, " ")}`}
                         </button>
@@ -535,7 +535,7 @@ export default function CaseDetailClient({ refCode }: { refCode: string }) {
                       <div className="mt-2.5 flex flex-col gap-2 rounded-xl border border-[#aa4136]/25 bg-[#aa4136]/[0.04] p-3 sm:flex-row sm:items-center">
                         <label className="sr-only" htmlFor={`fail-${r.id}`}>Reason the payout failed</label>
                         <input id={`fail-${r.id}`} value={failReason} onChange={(e) => setFailReason(e.target.value)} maxLength={300} className="field flex-1 !py-2 !text-[12px]" autoFocus />
-                        <button type="button" onClick={() => failRefund(r.id)} disabled={busy !== null} className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#aa4136]/45 bg-[#aa4136]/15 px-3.5 py-2 text-[11.5px] font-semibold text-[#8c3229] hover:bg-[#aa4136]/25 disabled:opacity-50">
+                        <button type="button" onClick={() => failRefund(r.id)} disabled={busy !== null} className="btn-danger !px-3.5 !py-2 !text-[11.5px] disabled:opacity-50">
                           {busy === `refund-${r.id}` ? <Loader2 size={12} className="animate-spin" /> : <X size={12} />} Confirm failed payout
                         </button>
                       </div>
@@ -617,7 +617,7 @@ export default function CaseDetailClient({ refCode }: { refCode: string }) {
               <div className="flex justify-between gap-3"><span className="text-[#7f6c58]">Patient contact</span><span className="font-mono text-[11px]">{c.email} · {c.phone}</span></div>
             </div>
             {role === "admin" ? (
-              <button type="button" onClick={erase} disabled={busy !== null || c.patient_name === "[erased]"} className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border border-[#aa4136]/35 bg-[#aa4136]/[0.08] px-3 py-2.5 text-[12.5px] font-semibold text-[#8c3229] transition-colors hover:bg-[#aa4136]/15 disabled:opacity-40">
+              <button type="button" onClick={erase} disabled={busy !== null || c.patient_name === "[erased]"} className="btn-danger mt-4 w-full !rounded-xl !py-2.5 !text-[12.5px] disabled:opacity-40">
                 {busy === "erase" ? <Loader2 size={13} className="animate-spin" /> : c.patient_name === "[erased]" ? <ShieldAlert size={13} /> : <UserX size={13} />}
                 {c.patient_name === "[erased]" ? "Identifiers already erased" : "Process erasure request"}
               </button>

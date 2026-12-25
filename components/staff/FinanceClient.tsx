@@ -158,7 +158,7 @@ export default function FinanceClient() {
                           type="button"
                           onClick={() => advance(r.id, "settled")}
                           disabled={busy !== null}
-                          className="rounded-full border border-[#a0661a]/40 bg-[#a0661a]/10 px-4 py-2 text-[12px] font-semibold text-[#a0661a] transition-colors hover:bg-[#a0661a]/20 disabled:opacity-50"
+                          className="btn-glass-sm !px-4 !py-2 !text-[12px] disabled:opacity-50"
                         >
                           {busy === r.id ? <Loader2 size={13} className="inline animate-spin" /> : "Settle payout"}
                         </button>
@@ -167,7 +167,7 @@ export default function FinanceClient() {
                           onClick={() => setFailFor(failFor === r.id ? null : r.id)}
                           disabled={busy !== null}
                           aria-expanded={failFor === r.id}
-                          className="rounded-full border border-[#aa4136]/40 bg-[#aa4136]/[0.07] px-4 py-2 text-[12px] font-semibold text-[#8c3229] transition-colors hover:bg-[#aa4136]/15 disabled:opacity-50"
+                          className="btn-danger !px-4 !py-2 !text-[12px] disabled:opacity-50"
                         >
                           Mark payout failed
                         </button>
@@ -177,7 +177,7 @@ export default function FinanceClient() {
                         type="button"
                         onClick={() => advance(r.id, flow[i + 1])}
                         disabled={busy !== null}
-                        className="rounded-full border border-[#a0661a]/40 bg-[#a0661a]/10 px-4 py-2 text-[12px] font-semibold text-[#a0661a] transition-colors hover:bg-[#a0661a]/20 disabled:opacity-50"
+                        className="btn-glass-sm !px-4 !py-2 !text-[12px] disabled:opacity-50"
                       >
                         {busy === r.id ? <Loader2 size={13} className="inline animate-spin" /> : `Move to ${label(flow[i + 1])}`}
                       </button>
@@ -195,7 +195,7 @@ export default function FinanceClient() {
                         type="button"
                         onClick={() => advance(r.id, "failed", failReason.trim())}
                         disabled={busy !== null}
-                        className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#aa4136]/45 bg-[#aa4136]/15 px-4 py-2 text-[12px] font-semibold text-[#8c3229] hover:bg-[#aa4136]/25 disabled:opacity-50"
+                        className="btn-danger !px-4 !py-2 !text-[12px] disabled:opacity-50"
                       >
                         {busy === r.id ? <Loader2 size={13} className="animate-spin" /> : "Confirm failed payout"}
                       </button>

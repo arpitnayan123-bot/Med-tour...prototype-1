@@ -200,28 +200,77 @@ body::after {
     radial-gradient(62% 52% at 50% 0%, rgba(255, 249, 236, 0.85), transparent 72%);
 }
 
-/* Hero ground: warm ink instead of flat black, with a quiet terracotta ember
-   on the copy side and a cool cyan hint under the hologram frame. */
+/* Hero ground: the same warm paper as the rest of the site, lit by a peach
+   glow on the copy side and a powder-sky bloom at the top-right that the organ
+   film dissolves into. No dark band, no change of tone between hero and page. */
 .hero-stage {
   background:
-    radial-gradient(52% 68% at 4% 14%, rgba(198, 96, 52, 0.22), transparent 62%),
-    radial-gradient(46% 58% at 94% 30%, rgba(86, 197, 255, 0.1), transparent 66%),
-    radial-gradient(70% 46% at 50% 0%, rgba(255, 224, 190, 0.05), transparent 72%),
-    linear-gradient(180deg, #0b1119 0%, #0b131d 58%, #0a1017 100%);
+    radial-gradient(44% 60% at 78% 4%, rgba(122, 182, 222, 0.55), transparent 72%),
+    radial-gradient(38% 52% at 2% 0%, rgba(232, 172, 118, 0.42), transparent 72%),
+    radial-gradient(46% 56% at 98% 96%, rgba(152, 198, 228, 0.3), transparent 74%),
+    linear-gradient(180deg, #f5eddf 0%, #f3ebdd 56%, #f4eddf 100%);
 }
 
-/* Hero copy stage: tall enough for the side-by-side copy and hologram frame,
-   but never taller than the first screen minus the ticker, so the editorial
-   band still lands in the opening fold. */
+/* Hero layout. On large screens the copy is vertically centred below the nav
+   while the film starts flush with the top of the page. */
 .hero-stage-main {
-  min-height: min(calc(100vh - 48px), clamp(820px, 56vw, 1000px));
-  min-height: min(calc(100svh - 48px), clamp(820px, 56vw, 1000px));
+  padding-top: 68px;
+  min-height: min(calc(100vh - 46px), clamp(820px, 56vw, 1000px));
+  min-height: min(calc(100svh - 46px), clamp(820px, 56vw, 1000px));
+}
+
+@media (max-width: 1023px) {
+  .hero-stage-main {
+    padding-top: 0;
+    min-height: 0;
+  }
 }
 
 @media (min-width: 2000px) {
   .hero-stage-main {
-    min-height: min(calc(100vh - 48px), clamp(1040px, 50vw, 1280px));
-    min-height: min(calc(100svh - 48px), clamp(1040px, 50vw, 1280px));
+    min-height: min(calc(100vh - 46px), clamp(1040px, 50vw, 1280px));
+    min-height: min(calc(100svh - 46px), clamp(1040px, 50vw, 1280px));
+  }
+}
+
+/* Organ film: never boxed. It spans the full width from the very top of the
+   page on phones and tablets, and bleeds to the top-right edge on desktop.
+   Feathered masks let the sky wash and particles dissolve into the paper, so
+   the organ appears to emerge from the top of the site rather than sit in a
+   card. The filter lifts the source's blue-grey backdrop into daylight. */
+.hero-visual {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  pointer-events: none;
+  filter: brightness(1.28) contrast(0.96) saturate(1.12);
+  -webkit-mask-image:
+    linear-gradient(to bottom, #000 0%, #000 58%, transparent 100%),
+    linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, #000 0%, #000 58%, transparent 100%),
+    linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  mask-composite: intersect;
+}
+
+@media (min-width: 1024px) {
+  .hero-visual {
+    --hero-bleed: calc(max(0px, (100vw - 1240px) / 2) + 2rem);
+    width: min(calc(100% + var(--hero-bleed)), 1060px);
+    aspect-ratio: 1.42;
+    align-self: start;
+    justify-self: start;
+    margin-top: -68px;
+    -webkit-mask-image:
+      linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%),
+      linear-gradient(to right, transparent 0%, #000 13%, #000 87%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%),
+      linear-gradient(to right, transparent 0%, #000 13%, #000 87%, transparent 100%);
+    mask-composite: intersect;
   }
 }
 
@@ -256,34 +305,68 @@ body::after {
 
 /* ---------------------------------------------------------------- controls */
 
-.btn-primary {
+/* One glass language for every button in the product: a frosted translucent
+   body that blurs whatever sits behind it, a crisp top highlight, a hairline
+   border and a soft drop shadow. Terracotta = primary action, clear = secondary,
+   clay = sensitive/destructive. */
+
+.btn-primary,
+.btn-ghost,
+.btn-cream,
+.btn-ghost-cream,
+.btn-danger {
+  position: relative;
+  isolation: isolate;
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  transition: transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.2s ease, border-color 0.2s ease,
+    background-color 0.2s ease, filter 0.2s ease;
+  will-change: transform;
+}
+
+.btn-primary,
+.btn-ghost,
+.btn-cream,
+.btn-ghost-cream {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   border-radius: 999px;
-  border: 1px solid rgba(96, 32, 10, 0.3);
-  background: linear-gradient(180deg, #c65a32 0%, #b04926 100%);
-  color: #fdf8ee;
   font-weight: 700;
   font-size: 14px;
+  line-height: 1.2;
+}
+
+.btn-primary {
   padding: 13px 22px;
-  transition: transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.2s ease, filter 0.2s ease;
-  box-shadow: inset 0 1px 0 rgba(255, 226, 204, 0.28), 0 12px 26px -12px rgba(150, 62, 28, 0.6);
-  will-change: transform;
+  border: 1px solid rgba(255, 236, 214, 0.3);
+  color: #fffaf2;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0) 46%),
+    linear-gradient(180deg, rgba(172, 74, 38, 0.94), rgba(128, 46, 20, 0.95));
+  text-shadow: 0 1px 1px rgba(70, 22, 6, 0.32);
+  box-shadow: inset 0 1px 0 rgba(255, 235, 212, 0.42), inset 0 -1px 0 rgba(60, 18, 4, 0.28),
+    0 14px 28px -14px rgba(140, 56, 26, 0.64);
 }
 
 .btn-primary:hover {
   transform: translateY(-1.5px);
-  filter: brightness(1.05);
-  box-shadow: inset 0 1px 0 rgba(255, 226, 204, 0.32), 0 18px 32px -14px rgba(150, 62, 28, 0.7);
+  filter: brightness(1.06) saturate(1.04);
+  border-color: rgba(255, 236, 214, 0.46);
+  box-shadow: inset 0 1px 0 rgba(255, 235, 212, 0.52), inset 0 -1px 0 rgba(60, 18, 4, 0.28),
+    0 20px 34px -15px rgba(140, 56, 26, 0.72);
 }
 
 .btn-primary:active {
-  transform: translateY(0);
+  transform: translateY(0) scale(0.985);
 }
 
-.btn-primary:disabled {
+.btn-primary:disabled,
+.btn-ghost:disabled,
+.btn-cream:disabled,
+.btn-ghost-cream:disabled,
+.btn-danger:disabled {
   opacity: 0.45;
   cursor: not-allowed;
   transform: none;
@@ -291,72 +374,195 @@ body::after {
 }
 
 .btn-ghost {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  border-radius: 999px;
-  border: 1px solid rgba(58, 44, 34, 0.24);
-  background: rgba(253, 250, 243, 0.55);
+  padding: 12px 20px;
+  border: 1px solid rgba(58, 44, 34, 0.15);
   color: var(--ink);
   font-weight: 600;
-  font-size: 14px;
-  padding: 12px 20px;
-  transition: transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.2s ease, background 0.2s ease,
-    box-shadow 0.2s ease;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 250, 242, 0.34));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 0 0 0 1px rgba(255, 255, 255, 0.18),
+    0 12px 26px -18px rgba(74, 46, 24, 0.42);
 }
 
 .btn-ghost:hover {
-  border-color: rgba(185, 80, 43, 0.5);
-  background: rgba(253, 250, 243, 0.96);
+  border-color: rgba(185, 80, 43, 0.42);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(255, 250, 242, 0.52));
   transform: translateY(-1px);
-  box-shadow: 0 12px 24px -18px rgba(74, 46, 24, 0.5);
+  box-shadow: inset 0 1px 0 #fff, 0 16px 28px -18px rgba(74, 46, 24, 0.5);
 }
 
-.btn-ghost:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-  transform: none;
+.btn-ghost:active {
+  transform: translateY(0) scale(0.985);
 }
 
 .btn-cream {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 244, 226, 0.35);
-  background: linear-gradient(180deg, #fdf8ee, #f3e7d3);
-  color: #2b211a;
-  font-weight: 700;
-  font-size: 14px;
   padding: 13px 22px;
-  transition: transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.2s ease;
-  box-shadow: 0 16px 32px -16px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  color: #2b211a;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.46), rgba(255, 255, 255, 0) 48%),
+    linear-gradient(180deg, rgba(253, 248, 238, 0.92), rgba(236, 222, 200, 0.84));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 18px 34px -16px rgba(0, 0, 0, 0.58);
 }
 
 .btn-cream:hover {
   transform: translateY(-1.5px);
-  box-shadow: 0 22px 40px -18px rgba(0, 0, 0, 0.55);
+  filter: brightness(1.04);
+  box-shadow: inset 0 1px 0 #fff, 0 24px 40px -18px rgba(0, 0, 0, 0.62);
+}
+
+.btn-cream:active {
+  transform: translateY(0) scale(0.985);
 }
 
 .btn-ghost-cream {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  border-radius: 999px;
-  border: 1px solid rgba(250, 238, 220, 0.28);
-  color: #f6ecdd;
-  font-weight: 600;
-  font-size: 14px;
   padding: 12px 20px;
-  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+  border: 1px solid rgba(250, 238, 220, 0.34);
+  color: #f8efe1;
+  font-weight: 600;
+  background: linear-gradient(180deg, rgba(255, 246, 232, 0.15), rgba(255, 246, 232, 0.04));
+  box-shadow: inset 0 1px 0 rgba(255, 246, 232, 0.18), 0 14px 30px -20px rgba(0, 0, 0, 0.5);
 }
 
 .btn-ghost-cream:hover {
-  border-color: rgba(250, 238, 220, 0.55);
-  background: rgba(250, 238, 220, 0.08);
+  border-color: rgba(250, 238, 220, 0.6);
+  background: linear-gradient(180deg, rgba(255, 246, 232, 0.22), rgba(255, 246, 232, 0.08));
+  transform: translateY(-1px);
+}
+
+.btn-ghost-cream:active {
+  transform: translateY(0) scale(0.985);
+}
+
+/* Glass pill for inline actions (verify, settle, reject, refund states) and
+   small destructive ones. Size comes from the utility classes at the call
+   site so the same glass reads correctly at 11.5px or 14px. */
+.btn-danger,
+.btn-glass-sm,
+.btn-danger-sm {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  padding: 8px 14px;
+  white-space: nowrap;
+}
+
+.btn-glass-sm,
+.btn-danger {
+  border: 1px solid rgba(58, 44, 34, 0.14);
+  color: #3c2f25;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(255, 250, 242, 0.32));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 10px 22px -18px rgba(74, 46, 24, 0.4);
+}
+
+.btn-glass-sm:hover,
+.btn-danger:hover {
+  border-color: rgba(185, 80, 43, 0.4);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(255, 250, 242, 0.5));
+  transform: translateY(-1px);
+}
+
+.btn-danger,
+.btn-danger-sm {
+  border-color: rgba(170, 65, 54, 0.32);
+  color: #8c3229;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.56), rgba(170, 65, 54, 0.09));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.74), 0 10px 22px -18px rgba(140, 50, 41, 0.45);
+}
+
+.btn-danger:hover,
+.btn-danger-sm:hover {
+  border-color: rgba(170, 65, 54, 0.52);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.64), rgba(170, 65, 54, 0.16));
+  transform: translateY(-1px);
+}
+
+.btn-danger:active,
+.btn-glass-sm:active,
+.btn-danger-sm:active {
+  transform: translateY(0) scale(0.985);
+}
+
+/* Frosted pill for steppers and filters. Add .is-active (terracotta tint) or
+   .is-solid (filled terracotta) for the selected state. */
+.pill-glass {
+  border-radius: 999px;
+  border: 1px solid rgba(58, 44, 34, 0.12);
+  color: #5a493b;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.62), rgba(255, 250, 242, 0.26));
+  -webkit-backdrop-filter: blur(10px) saturate(1.3);
+  backdrop-filter: blur(10px) saturate(1.3);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 8px 18px -16px rgba(74, 46, 24, 0.35);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, color 0.18s ease, transform 0.18s ease,
+    background-color 0.18s ease;
+}
+
+.pill-glass:hover {
+  border-color: rgba(58, 44, 34, 0.24);
+}
+
+.pill-glass.is-done {
+  border-color: rgba(185, 80, 43, 0.22);
+  color: #7a3a1e;
+}
+
+.pill-glass.is-active {
+  border-color: rgba(185, 80, 43, 0.4);
+  color: #8f3a1a;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.6), rgba(185, 80, 43, 0.12));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 10px 22px -16px rgba(150, 62, 28, 0.45);
+}
+
+.pill-glass.is-solid {
+  border-color: rgba(255, 236, 214, 0.32);
+  color: #fffaf2;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0) 46%),
+    linear-gradient(180deg, rgba(172, 74, 38, 0.94), rgba(128, 46, 20, 0.95));
+  box-shadow: inset 0 1px 0 rgba(255, 235, 212, 0.42), 0 12px 22px -12px rgba(140, 56, 26, 0.55);
+}
+
+/* Frosted option card for choice buttons (corridors, procedures, hospitals,
+   demo roles, stage lists). */
+.choice-glass {
+  border-radius: 16px;
+  border: 1px solid rgba(58, 44, 34, 0.1);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.54), rgba(255, 250, 242, 0.2));
+  -webkit-backdrop-filter: blur(10px) saturate(1.25);
+  backdrop-filter: blur(10px) saturate(1.25);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72), 0 10px 22px -20px rgba(74, 46, 24, 0.32);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+}
+
+.choice-glass:hover {
+  border-color: rgba(58, 44, 34, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.82), 0 14px 24px -20px rgba(74, 46, 24, 0.4);
+}
+
+.choice-glass.is-active {
+  border-color: rgba(185, 80, 43, 0.42);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.62), rgba(185, 80, 43, 0.1));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 14px 26px -22px rgba(150, 62, 28, 0.48);
+}
+
+/* Round frosted icon button (mobile menu, nav toggles). */
+.icon-glass {
+  border-radius: 999px;
+  border: 1px solid rgba(58, 44, 34, 0.14);
+  color: #2b211a;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.64), rgba(255, 250, 242, 0.28));
+  -webkit-backdrop-filter: blur(12px) saturate(1.3);
+  backdrop-filter: blur(12px) saturate(1.3);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.86), 0 8px 18px -16px rgba(74, 46, 24, 0.35);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+.icon-glass:hover {
+  border-color: rgba(185, 80, 43, 0.4);
   transform: translateY(-1px);
 }
 
@@ -385,7 +591,11 @@ body::after {
 
 /* Visible keyboard focus that respects the warm palette. */
 a:focus-visible,
-button:focus-visible,
+button:focus-visible {
+  outline: 2px solid rgba(185, 80, 43, 0.72);
+  outline-offset: 3px;
+}
+
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible {
@@ -540,7 +750,13 @@ select.field option {
   .btn-primary,
   .btn-ghost,
   .btn-cream,
-  .btn-ghost-cream {
+  .btn-ghost-cream,
+  .btn-danger,
+  .btn-glass-sm,
+  .btn-danger-sm,
+  .pill-glass,
+  .choice-glass,
+  .icon-glass {
     transition: none;
   }
 }

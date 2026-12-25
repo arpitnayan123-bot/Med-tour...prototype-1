@@ -10,11 +10,12 @@ import { useEffect, useRef, useState } from "react";
 const VIDEO_QUERY = "(min-width: 1024px) and (prefers-reduced-motion: no-preference)";
 
 /**
- * Media layer for the hero's hologram card: the organ loop on large screens,
- * the poster frame everywhere else. The poster <img> is always present for a
- * fast first paint; the <video> is only mounted once the media query matches,
- * so mobile and reduced-motion sessions never fetch the 1.6 MB MP4. It fills
- * whichever framed stage the page gives it and is never drawn behind the copy.
+ * Media layer for the hero's organ film: the organ loop on large screens, the
+ * poster frame everywhere else. The poster <img> is always present for a fast
+ * first paint; the <video> is only mounted once the media query matches, so
+ * mobile and reduced-motion sessions never fetch the 1.6 MB MP4. It fills the
+ * unboxed visual layer and is masked, filtered and placed by the hero stage
+ * (see `.hero-visual` in globals.css) so it is never drawn behind the copy.
  */
 export default function HeroBackdrop() {
   const [canPlay, setCanPlay] = useState(false);
@@ -56,7 +57,7 @@ export default function HeroBackdrop() {
         height={478}
         fetchPriority="high"
         decoding="async"
-        className="absolute inset-0 h-full w-full object-cover object-center brightness-[1.02] contrast-[1.04] saturate-[1.15]"
+        className="absolute inset-0 h-full w-full object-cover object-center"
       />
 
       {canPlay && (
@@ -71,7 +72,7 @@ export default function HeroBackdrop() {
           preload="auto"
           tabIndex={-1}
           onPlaying={() => setPlaying(true)}
-          className={`absolute inset-0 h-full w-full object-cover object-center brightness-[1.02] contrast-[1.04] saturate-[1.15] transition-opacity duration-700 ease-out ${
+          className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-700 ease-out ${
             playing ? "opacity-100" : "opacity-0"
           }`}
         />

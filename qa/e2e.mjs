@@ -35,6 +35,10 @@ const browser = await chromium.launch({ executablePath: CHROME, headless: true, 
 const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
 const page = await ctx.newPage();
 attach(page, "home");
+const heroMedia = [];
+page.on("request", (r) => {
+  if (/\/hero-(loop\.mp4|poster\.jpg)/.test(r.url())) heroMedia.push(r.url().split("/").pop());
+});
 await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
 await page.waitForTimeout(2200);
 await overflow(page, "home");
@@ -44,6 +48,35 @@ check(
   !/quote engine|trust posture|server-recomputed|RBAC|append-only|pages of architecture|screens? in the pilot|working parts|pilot checkpoint|G0|G3|v2\.0/i.test(heroText) &&
     /Plan my care/.test(heroText) &&
     /Nexura turns one international care enquiry/.test(heroText)
+);
+check(
+  "desktop hero pairs its copy with the organ film: poster + looping muted film fetched",
+  heroMedia.includes("hero-poster.jpg") && heroMedia.includes("hero-loop.mp4"),
+  `media=${heroMedia.join(",")}`
+);
+const heroGeom = await page.evaluate(() => {
+  const v = document.querySelector(".hero-visual")?.getBoundingClientRect();
+  const c = document.querySelector(".hero-copy")?.getBoundingClientRect();
+  const cta = document.querySelector(".hero-copy .btn-primary")?.getBoundingClientRect();
+  const tile = document.querySelector("video");
+  return {
+    v: v && { top: Math.round(v.top), left: Math.round(v.left), width: Math.round(v.width), bottom: Math.round(v.bottom) },
+    c: c && { left: Math.round(c.left), right: Math.round(c.right), top: Math.round(c.top) },
+    ctaBottom: cta ? Math.round(cta.bottom) : null,
+    iw: window.innerWidth,
+    ih: window.innerHeight,
+    playing: !!tile && !tile.paused && tile.muted && tile.loop && tile.playsInline && tile.readyState >= 2,
+  };
+});
+check(
+  "desktop hero film is live (playing, muted, looping, inline)",
+  heroGeom.playing,
+  JSON.stringify({ playing: heroGeom.playing })
+);
+check(
+  "desktop hero film bleeds to the top-right edge without a card and never covers the copy",
+  !!heroGeom.v && heroGeom.v.top === 0 && heroGeom.v.width >= heroGeom.iw * 0.4 && heroGeom.c.left < heroGeom.v.left && heroGeom.v.left >= heroGeom.c.right - 2 && heroGeom.v.bottom <= heroGeom.ih && heroGeom.ctaBottom <= heroGeom.ih,
+  JSON.stringify(heroGeom)
 );
 await shot(page, "01-home-hero");
 
@@ -67,13 +100,69 @@ await shot(page, "03b-home-platform-money");
 const mctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
 const mp = await mctx.newPage();
 attach(mp, "mobile-home");
+const mobileMedia = [];
+mp.on("request", (r) => {
+  if (/\/hero-(loop\.mp4|poster\.jpg)/.test(r.url())) mobileMedia.push(r.url().split("/").pop());
+});
 await mp.goto(`${BASE}/`, { waitUntil: "networkidle" });
 await mp.waitForTimeout(1800);
 await overflow(mp, "mobile-home");
+const mobileGeom = await mp.evaluate(() => {
+  const v = document.querySelector(".hero-visual")?.getBoundingClientRect();
+  const c = document.querySelector(".hero-copy")?.getBoundingClientRect();
+  return {
+    v: v && { top: Math.round(v.top), left: Math.round(v.left), width: Math.round(v.width), bottom: Math.round(v.bottom) },
+    cTop: c ? Math.round(c.top) : null,
+    iw: window.innerWidth,
+    videos: document.querySelectorAll("video").length,
+  };
+});
+check(
+  "mobile hero loads poster only and never fetches the film",
+  mobileMedia.includes("hero-poster.jpg") && !mobileMedia.includes("hero-loop.mp4") && mobileGeom.videos === 0,
+  `media=${mobileMedia.join(",")} videos=${mobileGeom.videos}`
+);
+check(
+  "mobile hero film spans full width from the very top, with the copy below it",
+  !!mobileGeom.v && mobileGeom.v.top === 0 && mobileGeom.v.left === 0 && mobileGeom.v.width === mobileGeom.iw && mobileGeom.cTop !== null && mobileGeom.v.bottom <= mobileGeom.cTop + 2,
+  JSON.stringify(mobileGeom)
+);
 await shot(mp, "08-mobile-home");
 await mp.locator("#platform").scrollIntoViewIfNeeded();
 await mp.waitForTimeout(600);
 await shot(mp, "08b-mobile-platform");
+
+// tablet + reduced-motion visitors also receive the poster only
+const tctx = await browser.newContext({ viewport: { width: 820, height: 1180 }, deviceScaleFactor: 1 });
+const tp = await tctx.newPage();
+const tabletMedia = [];
+tp.on("request", (r) => {
+  if (/\/hero-(loop\.mp4|poster\.jpg)/.test(r.url())) tabletMedia.push(r.url().split("/").pop());
+});
+await tp.goto(`${BASE}/`, { waitUntil: "networkidle" });
+await tp.waitForTimeout(600);
+check(
+  "tablet (820px) hero loads poster only, no film request",
+  tabletMedia.includes("hero-poster.jpg") && !tabletMedia.includes("hero-loop.mp4") && (await tp.locator("video").count()) === 0,
+  `media=${tabletMedia.join(",")}`
+);
+await overflow(tp, "tablet-home");
+await tctx.close();
+
+const rctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce", deviceScaleFactor: 1 });
+const rp = await rctx.newPage();
+const reducedMedia = [];
+rp.on("request", (r) => {
+  if (/\/hero-(loop\.mp4|poster\.jpg)/.test(r.url())) reducedMedia.push(r.url().split("/").pop());
+});
+await rp.goto(`${BASE}/`, { waitUntil: "networkidle" });
+await rp.waitForTimeout(600);
+check(
+  "reduced-motion desktop hero loads poster only and mounts no video",
+  reducedMedia.includes("hero-poster.jpg") && !reducedMedia.includes("hero-loop.mp4") && (await rp.locator("video").count()) === 0,
+  `media=${reducedMedia.join(",")}`
+);
+await rctx.close();
 
 // ============================================================ 2. booking flow
 const bctx = await browser.newContext({ viewport: { width: 1440, height: 980 }, deviceScaleFactor: 1 });

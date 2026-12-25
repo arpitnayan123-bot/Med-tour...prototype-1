@@ -68,10 +68,8 @@ export default function SystemMap() {
               type="button"
               onClick={() => setActive(i)}
               aria-pressed={on}
-              className={`flex items-center gap-4 rounded-2xl border px-4 py-4 text-left transition-all duration-300 ${
-                on
-                  ? "border-[#b9502b]/30 bg-[#fbf7ee] shadow-[inset_0_1px_0_rgba(255,255,255,0.8),0_18px_36px_-28px_rgba(74,46,24,0.45)]"
-                  : "border-transparent hover:border-[#3a2c22]/12 hover:bg-[#fbf7ee]/55"
+              className={`choice-glass flex items-center gap-4 rounded-2xl px-4 py-4 text-left ${
+                on ? "is-active" : ""
               }`}
             >
               <span

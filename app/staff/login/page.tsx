@@ -106,8 +106,8 @@ export default function StaffLoginPage() {
                   key={d.email}
                   type="button"
                   onClick={() => { setEmail(d.email); setPassword(PASSWORD); setError(null); }}
-                  className={`flex items-center gap-3 rounded-xl border px-3.5 py-2.5 text-left transition-colors ${
-                    email === d.email ? "border-[#b9502b]/50 bg-[#b9502b]/[0.08]" : "border-[#3a2c22]/8 bg-[#3a2c22]/[0.02] hover:border-[#3a2c22]/20"
+                  className={`choice-glass flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-left ${
+                    email === d.email ? "is-active" : ""
                   }`}
                 >
                   <span className="w-[86px] shrink-0 text-[12px] font-semibold text-[#2b211a]">{d.role}</span>

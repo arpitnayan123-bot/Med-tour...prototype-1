@@ -174,15 +174,11 @@ export default function BookingWizard() {
               <button
                 type="button"
                 onClick={() => i < step && setStep(i)}
-                className={`flex items-center gap-2 rounded-full border px-3 py-1.5 text-[12px] font-semibold transition-colors ${
-                  i === step
-                    ? "border-[#b9502b]/50 bg-[#b9502b]/12 text-[#a5461f]"
-                    : i < step
-                    ? "border-[#3a2c22]/10 bg-[#3a2c22]/[0.04] text-[#5a493b]"
-                    : "border-[#3a2c22]/8 text-[#8d7a65]"
+                className={`pill-glass flex items-center gap-2 px-3 py-1.5 text-[12px] font-semibold ${
+                  i === step ? "is-active" : i < step ? "is-done" : "opacity-70"
                 }`}
               >
-                <span className={`grid h-5 w-5 place-items-center rounded-full font-mono text-[10px] ${i <= step ? "bg-[#b9502b] text-[#fdf8ee]" : "bg-[#3a2c22]/10"}`}>
+                <span className={`grid h-5 w-5 place-items-center rounded-full font-mono text-[10px] ${i <= step ? "bg-[#9c3f1d] text-[#fdf8ee]" : "bg-[#3a2c22]/10"}`}>
                   {i < step ? <Check size={11} strokeWidth={3} /> : i + 1}
                 </span>
                 {s}
@@ -208,8 +204,8 @@ export default function BookingWizard() {
                       key={c.id}
                       type="button"
                       onClick={() => chooseCorridor(c.id)}
-                      className={`flex items-center gap-3 rounded-2xl border px-4 py-3.5 text-left transition-all ${
-                        on ? "border-[#b9502b]/55 bg-[#b9502b]/[0.08]" : "border-[#3a2c22]/8 bg-[#3a2c22]/[0.02] hover:border-[#3a2c22]/20"
+                      className={`choice-glass flex items-center gap-3 rounded-2xl px-4 py-3.5 text-left ${
+                        on ? "is-active" : ""
                       }`}
                     >
                       <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: c.accent }} />
@@ -256,8 +252,8 @@ export default function BookingWizard() {
                       key={p.id}
                       type="button"
                       onClick={() => chooseProcedure(p.id)}
-                      className={`rounded-2xl border p-4 text-left transition-all ${
-                        on ? "border-[#b9502b]/55 bg-[#b9502b]/[0.08]" : "border-[#3a2c22]/8 bg-[#3a2c22]/[0.02] hover:border-[#3a2c22]/20"
+                      className={`choice-glass rounded-2xl p-4 text-left ${
+                        on ? "is-active" : ""
                       }`}
                     >
                       <div className="flex items-center justify-between">
@@ -289,8 +285,8 @@ export default function BookingWizard() {
                       key={h.id}
                       type="button"
                       onClick={() => setHospitalId(h.id)}
-                      className={`flex w-full items-start gap-4 rounded-2xl border p-4 text-left transition-all ${
-                        on ? "border-[#b9502b]/55 bg-[#b9502b]/[0.08]" : "border-[#3a2c22]/8 bg-[#3a2c22]/[0.02] hover:border-[#3a2c22]/20"
+                      className={`choice-glass flex w-full items-start gap-4 rounded-2xl p-4 text-left ${
+                        on ? "is-active" : ""
                       }`}
                     >
                       <span className={`mt-0.5 grid h-10 w-10 shrink-0 place-items-center rounded-xl ${on ? "bg-[#b9502b] text-[#fdf8ee]" : "bg-[#3a2c22]/[0.06] text-[#a5461f]"}`}>
@@ -333,8 +329,8 @@ export default function BookingWizard() {
                       key={t}
                       type="button"
                       onClick={() => setTravelTier(t)}
-                      className={`rounded-2xl border p-4 text-left transition-all ${
-                        on ? "border-[#b9502b]/55 bg-[#b9502b]/[0.08]" : "border-[#3a2c22]/8 bg-[#3a2c22]/[0.02] hover:border-[#3a2c22]/20"
+                      className={`choice-glass rounded-2xl p-4 text-left ${
+                        on ? "is-active" : ""
                       }`}
                     >
                       <div className="flex items-center justify-between">
@@ -363,8 +359,8 @@ export default function BookingWizard() {
                       key={n}
                       type="button"
                       onClick={() => setCompanions(n)}
-                      className={`h-9 w-12 rounded-full border font-mono text-[12.5px] transition-colors ${
-                        companions === n ? "border-[#b9502b] bg-[#b9502b] text-[#fdf8ee]" : "border-[#3a2c22]/12 text-[#5e4c3d] hover:border-[#3a2c22]/30"
+                      className={`pill-glass h-9 w-12 font-mono text-[12.5px] ${
+                        companions === n ? "is-solid" : ""
                       }`}
                     >
                       {n === 0 ? "Solo" : `+${n}`}
