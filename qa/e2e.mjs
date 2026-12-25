@@ -38,8 +38,13 @@ attach(page, "home");
 await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
 await page.waitForTimeout(2200);
 await overflow(page, "home");
-const heroText = await page.locator("body").innerText();
-check("hero HUD uses truthful posture labels (no fake latency/RLS)", !/1\.8s|p95 142ms|RLS on/.test(heroText) && /server-recomputed/.test(heroText));
+const heroText = await page.locator("main > section").first().innerText();
+check(
+  "hero stays patient-facing (no internal HUD or architecture shorthand)",
+  !/quote engine|trust posture|server-recomputed|RBAC|append-only|pages of architecture|screens? in the pilot|working parts|pilot checkpoint|G0|G3|v2\.0/i.test(heroText) &&
+    /Plan my care/.test(heroText) &&
+    /Nexura turns one international care enquiry/.test(heroText)
+);
 await shot(page, "01-home-hero");
 
 for (const [id, name] of [["journey", "02-home-journey"], ["platform", "03-home-platform"], ["pricing", "04-home-pricing"], ["corridors", "05-home-corridors"], ["trust", "06-home-trust"], ["evidence", "07-home-evidence"]]) {

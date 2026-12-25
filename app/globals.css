@@ -200,6 +200,31 @@ body::after {
     radial-gradient(62% 52% at 50% 0%, rgba(255, 249, 236, 0.85), transparent 72%);
 }
 
+/* Hero ground: warm ink instead of flat black, with a quiet terracotta ember
+   on the copy side and a cool cyan hint under the hologram frame. */
+.hero-stage {
+  background:
+    radial-gradient(52% 68% at 4% 14%, rgba(198, 96, 52, 0.22), transparent 62%),
+    radial-gradient(46% 58% at 94% 30%, rgba(86, 197, 255, 0.1), transparent 66%),
+    radial-gradient(70% 46% at 50% 0%, rgba(255, 224, 190, 0.05), transparent 72%),
+    linear-gradient(180deg, #0b1119 0%, #0b131d 58%, #0a1017 100%);
+}
+
+/* Hero copy stage: tall enough for the side-by-side copy and hologram frame,
+   but never taller than the first screen minus the ticker, so the editorial
+   band still lands in the opening fold. */
+.hero-stage-main {
+  min-height: min(calc(100vh - 48px), clamp(820px, 56vw, 1000px));
+  min-height: min(calc(100svh - 48px), clamp(820px, 56vw, 1000px));
+}
+
+@media (min-width: 2000px) {
+  .hero-stage-main {
+    min-height: min(calc(100vh - 48px), clamp(1040px, 50vw, 1280px));
+    min-height: min(calc(100svh - 48px), clamp(1040px, 50vw, 1280px));
+  }
+}
+
 .band-warm {
   background-color: #ede2cf;
   background-image:

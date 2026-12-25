@@ -2,7 +2,6 @@ import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpRight,
-  Asterisk,
   BadgeCheck,
   Banknote,
   Clock3,
@@ -21,7 +20,7 @@ import {
 } from "lucide-react";
 import SiteNav from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
-import HeroGlobe from "@/components/HeroGlobe";
+import HeroBackdrop from "@/components/HeroBackdrop";
 import InkBandVortex from "@/components/InkBandVortex";
 import JourneyRail from "@/components/JourneyRail";
 import SystemMap from "@/components/SystemMap";
@@ -38,13 +37,6 @@ const EXAMPLE = computeQuote({
 });
 
 const usd = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;
-
-const HERO_STATS = [
-  { k: "466", l: "pages of architecture", s: "the full v2.0 blueprint, verified page by page" },
-  { k: "22", l: "screens in the pilot", s: "narrowed from 123; the rest waits for a clear checkpoint" },
-  { k: "5", l: "working parts", s: "each one completes a real patient journey end to end" },
-  { k: "G0–G3", l: "pilot checkpoints", s: "50–100 accepted cases in 90–120 days, or we stop" },
-];
 
 const PROBLEMS = [
   {
@@ -90,34 +82,15 @@ const SAFEGUARDS = [
 ];
 
 const TICKER = [
-  "Cardiac & orthopaedic packages",
-  "6 corridors",
+  "Cardiac & orthopaedic care",
+  "6 care corridors",
   "e-Medical visa · 1 year · multiple entry",
   "10% flat patient fee",
-  "Currency reserve capped at 1.5%",
+  "Clear, itemised pricing",
   "Payments via a licensed partner · demo",
-  "Permanent, tamper-evident records",
+  "One secure file for your whole journey",
   "Bengaluru · Chennai",
 ];
-
-/** Rotating paper seal — transform-only motion, hidden on small screens and stilled by reduced-motion CSS. */
-function PaperSeal() {
-  return (
-    <div className="pointer-events-none absolute -left-7 -top-7 z-10 hidden h-[112px] w-[112px] place-items-center rounded-full border border-[#3a2c22]/15 bg-[#fbf7ee] shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_24px_44px_-26px_rgba(74,46,24,0.55)] md:grid">
-      <svg viewBox="0 0 100 100" className="spin-slow absolute inset-0 h-full w-full" aria-hidden>
-        <defs>
-          <path id="seal-path" d="M 50,50 m -37,0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" />
-        </defs>
-        <text className="fill-[#8d7a65]" style={{ fontFamily: "var(--font-mono)", fontSize: "7.4px", letterSpacing: "1.2px" }} textLength="229" lengthAdjust="spacing">
-          <textPath href="#seal-path" startOffset="0%">NEXURA OS · CARE COORDINATION · PILOT 2026 · </textPath>
-        </text>
-      </svg>
-      <span className="grid h-9 w-9 place-items-center rounded-full bg-gradient-to-b from-[#c65a32] to-[#a8441f] text-[#fdf8ee] shadow-[inset_0_1px_0_rgba(255,225,200,0.35)]">
-        <Asterisk size={17} strokeWidth={2.2} />
-      </span>
-    </div>
-  );
-}
 
 export default function LandingPage() {
   const premium = computeQuote({
@@ -130,90 +103,95 @@ export default function LandingPage() {
 
   return (
     <main className="relative overflow-hidden">
-      <SiteNav />
+      <SiteNav overDark />
 
       {/* ============================================================ HERO */}
-      <section className="hero-glow relative overflow-hidden pb-14 pt-[68px]">
-        <div className="bg-grid pointer-events-none absolute inset-0 opacity-70 [mask-image:radial-gradient(78%_70%_at_50%_32%,black,transparent)]" />
+      <section className="relative overflow-hidden">
+        {/* Cinematic stage: copy sits on warm ink, and the hologram film lives in
+            its own lit frame on the opposite side so it is never hidden behind
+            the words. HeroBackdrop swaps the film for the poster below 1024px
+            and for reduced-motion visitors. */}
+        <div className="hero-stage relative isolate overflow-hidden">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 opacity-60 [background-image:linear-gradient(rgba(255,246,232,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,246,232,0.05)_1px,transparent_1px)] [background-size:76px_76px] [mask-image:radial-gradient(64%_72%_at_24%_36%,black,transparent)]"
+          />
 
-        <div className="relative mx-auto max-w-[1240px] px-5 sm:px-8">
-          <div className="grid items-center gap-10 pt-10 lg:grid-cols-[1.04fr_0.96fr] lg:gap-6 lg:pt-16">
-            <div className="animate-fade-up">
-              <div className="inline-flex items-center gap-2.5 rounded-full border border-[#3a2c22]/14 bg-[#fbf7ee]/70 py-1.5 pl-2 pr-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.8)] backdrop-blur-md">
-                <span className="rounded-full bg-gradient-to-b from-[#c65a32] to-[#a8441f] px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-[0.12em] text-[#fdf8ee]">v2.0</span>
-                <span className="text-[12.5px] text-[#6f5d4c]">Built from a 466-page architecture · working prototype</span>
+          <div className="hero-stage-main relative z-10 mx-auto flex w-full max-w-[1240px] flex-col justify-center px-5 pb-8 pt-[68px] sm:px-8">
+            <div className="grid items-center gap-8 lg:grid-cols-[1.04fr_0.96fr] lg:gap-8">
+              <div className="animate-fade-up">
+                <div className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.06] py-1.5 pl-3 pr-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] backdrop-blur-md">
+                  <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-[#f0a875] shadow-[0_0_0_3px_rgba(240,168,117,0.18)]" />
+                  <span className="text-[12.5px] text-[#e8ddcd]">Trusted medical travel, coordinated end to end</span>
+                </div>
+
+                <h1 className="font-display mt-7 max-w-[600px] text-[54px] leading-[0.94] tracking-[-0.025em] text-[#fcf7ec] sm:text-[70px] lg:text-[78px]">
+                  The operating system for{" "}
+                  <span className="text-gradient-cream italic">trusted medical travel.</span>
+                </h1>
+
+                <p className="mt-6 max-w-[540px] text-[16px] leading-[1.72] text-[#e8dfd1] sm:text-[17px]">
+                  Nexura turns one international care enquiry into a coordinated journey — an itemised quote, clinical review,
+                  visa file, payments through a licensed partner, and follow-up — inside one secure care file.
+                </p>
+
+                <div className="mt-8 flex flex-wrap items-center gap-3">
+                  <Link href="/book" className="btn-primary !px-6 !py-3.5 !text-[15px]">
+                    Plan my care <ArrowRight size={17} strokeWidth={2.4} />
+                  </Link>
+                  <a
+                    href="#platform"
+                    className="btn-ghost !border-white/25 !bg-white/10 !py-3.5 !text-[#fbf4e8] backdrop-blur-md hover:!border-white/55 hover:!bg-white/20"
+                  >
+                    See the platform
+                  </a>
+                  <Link href="/staff/login" className="group px-2 text-[13.5px] font-semibold text-[#f4c9a2] underline-offset-4 hover:text-[#fff3e2] hover:underline">
+                    Open the staff console <span className="inline-block transition-transform duration-200 group-hover:translate-x-0.5">→</span>
+                  </Link>
+                </div>
+
+                <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2.5">
+                  {["10% flat fee on your hospital quote", "Refundable $500 booking hold", "One care team, from enquiry to follow-up"].map((t) => (
+                    <span key={t} className="inline-flex items-center gap-1.5 text-[12.5px] text-[#e8dfd1]">
+                      <BadgeCheck size={14} className="text-[#f0a875]" /> {t}
+                    </span>
+                  ))}
+                </div>
               </div>
 
-              <h1 className="font-display mt-7 text-[54px] leading-[0.94] tracking-[-0.025em] text-[#2b211a] sm:text-[70px] lg:text-[78px]">
-                The operating system for{" "}
-                <span className="text-gradient italic">trusted medical travel.</span>
-              </h1>
-
-              <p className="mt-6 max-w-[540px] text-[16px] leading-[1.72] text-[#5a493b] sm:text-[17px]">
-                Nexura turns one international care enquiry into a coordinated journey — an itemised quote, clinical review,
-                visa file, payments through a licensed partner, and follow-up — inside a single audited case file.
-              </p>
-
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <Link href="/book" className="btn-primary !px-6 !py-3.5 !text-[15px]">
-                  Plan my care <ArrowRight size={17} strokeWidth={2.4} />
-                </Link>
-                <a href="#platform" className="btn-ghost !py-3.5">
-                  See the platform
-                </a>
-                <Link href="/staff/login" className="group px-2 text-[13.5px] font-semibold text-[#a5461f] underline-offset-4 hover:underline">
-                  Open the staff console <span className="inline-block transition-transform duration-200 group-hover:translate-x-0.5">→</span>
-                </Link>
+              {/* Hologram film in its own lit frame on the right: a gradient
+                  hairline shell, a faint tilted paper plate behind it, and a
+                  soft cyan halo lifting it off the warm-ink ground. */}
+              <div className="relative animate-fade-up" style={{ animationDelay: "120ms" }}>
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute -inset-x-8 -inset-y-10 -z-10 rounded-[64px] bg-[radial-gradient(closest-side,rgba(86,197,255,0.3),transparent_76%)] blur-2xl"
+                />
+                <div aria-hidden className="absolute -inset-3 -rotate-[2.2deg] rounded-[40px] border border-[#f5e7d2]/12 bg-[#f5e7d2]/[0.035]" />
+                <div className="relative rounded-[34px] bg-[linear-gradient(140deg,rgba(255,255,255,0.36),rgba(255,255,255,0.06)_30%,rgba(96,200,255,0.3)_68%,rgba(240,168,117,0.34))] p-px shadow-[0_54px_110px_-46px_rgba(0,0,0,0.95),0_26px_70px_-44px_rgba(86,197,255,0.6)]">
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-[33px] bg-[#07111c] sm:aspect-[16/10] lg:aspect-[5/4]">
+                    <HeroBackdrop />
+                    <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(118%_118%_at_50%_46%,transparent_58%,rgba(4,10,18,0.4)_100%)]" />
+                    <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-[#06101b]/55 to-transparent" />
+                    <div aria-hidden className="pointer-events-none absolute inset-0 rounded-[33px] ring-1 ring-inset ring-white/12" />
+                  </div>
+                </div>
               </div>
+            </div>
+          </div>
 
-              <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2.5">
-                {["10% flat platform fee on tariff", "Currency reserve capped at 1.5%", "Refundable $500 hold (demo)"].map((t) => (
-                  <span key={t} className="inline-flex items-center gap-1.5 text-[12.5px] text-[#6f5d4c]">
-                    <BadgeCheck size={14} className="text-[#b9502b]" /> {t}
+          {/* editorial ticker */}
+          <div className="relative z-10 border-y border-[#3a2c22]/15 bg-[#2a1e16] py-3.5 text-[#f3e7d3]">
+            <div className="marquee-mask flex">
+              <div className="marquee-track flex items-center gap-7 pr-7 font-mono text-[10.5px] uppercase tracking-[0.2em]">
+                {[...TICKER, ...TICKER].map((t, i) => (
+                  <span key={`${t}-${i}`} className="flex shrink-0 items-center gap-7">
+                    <span>{t}</span>
+                    <span aria-hidden className="text-[#e08b58]">/</span>
                   </span>
                 ))}
               </div>
             </div>
-
-            <div className="animate-fade-up relative mx-auto w-full max-w-[600px]" style={{ animationDelay: "120ms" }}>
-              <div className="relative h-[440px] sm:h-[520px] lg:h-[608px]">
-                <div aria-hidden className="absolute inset-3 -rotate-[2.4deg] rounded-[42px] border border-[#3a2c22]/12 bg-[#efe3ce]/70" />
-                <div className="absolute inset-0 overflow-hidden rounded-[38px] border border-[#3a2c22]/30 bg-[#090604] shadow-[0_46px_90px_-46px_rgba(50,28,12,0.82),0_12px_26px_-16px_rgba(50,28,12,0.45)]">
-                  <div aria-hidden className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(72%_58%_at_50%_0%,rgba(226,150,92,0.1),transparent_62%)]" />
-                  <div aria-hidden className="pointer-events-none absolute inset-0 z-[1] rounded-[38px] ring-1 ring-inset ring-[#f5e7d2]/10" />
-                  <HeroGlobe />
-                </div>
-                <PaperSeal />
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* editorial ticker */}
-        <div className="relative mt-10 border-y border-[#3a2c22]/15 bg-[#2a1e16] py-3.5 text-[#f3e7d3] sm:mt-14">
-          <div className="marquee-mask flex">
-            <div className="marquee-track flex items-center gap-7 pr-7 font-mono text-[10.5px] uppercase tracking-[0.2em]">
-              {[...TICKER, ...TICKER].map((t, i) => (
-                <span key={`${t}-${i}`} className="flex shrink-0 items-center gap-7">
-                  <span>{t}</span>
-                  <span aria-hidden className="text-[#e08b58]">/</span>
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* stats ledger */}
-        <div className="relative mx-auto mt-0 max-w-[1240px] px-5 sm:px-8">
-          <div className="grid grid-cols-2 gap-x-8 gap-y-8 py-10 lg:grid-cols-4">
-            {HERO_STATS.map((s, i) => (
-              <div key={s.l} className="border-t border-[#3a2c22]/14 pt-4">
-                <div className="font-mono text-[10px] tracking-[0.16em] text-[#a5461f]">/ 0{i + 1}</div>
-                <div className="font-display mt-2 text-[46px] leading-[0.9] text-[#2b211a] sm:text-[54px]">{s.k}</div>
-                <div className="mt-3 text-[13px] font-bold text-[#a5461f]">{s.l}</div>
-                <div className="mt-1 max-w-[250px] text-[12.5px] leading-relaxed text-[#75624f]">{s.s}</div>
-              </div>
-            ))}
           </div>
         </div>
       </section>
