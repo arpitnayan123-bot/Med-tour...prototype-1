@@ -15,7 +15,7 @@ function check(name, cond, extra = "") {
 async function j(res) { try { return await res.json(); } catch { return null; } }
 function cookieOf(res) {
   const sc = res.headers.getSetCookie?.() ?? [];
-  const c = sc.find((x) => x.startsWith("nexura_session="));
+  const c = sc.find((x) => /^(?:__Host-)?nexura_session=/.test(x));
   return c ? c.split(";")[0] : null;
 }
 async function login(email, password = "NexuraDemo#2026") {
@@ -32,6 +32,7 @@ check("home has hero copy", homeHtml.includes("Nexura turns one international ca
 check("home has no application error", !homeHtml.includes("Application error"));
 const csp = home.headers.get("content-security-policy") || "";
 check("CSP header present and locks frame-ancestors", csp.includes("default-src 'self'") && csp.includes("frame-ancestors 'none'"), csp);
+check("production CSP upgrades insecure requests", csp.includes("upgrade-insecure-requests"), csp);
 check("X-Content-Type-Options nosniff", home.headers.get("x-content-type-options") === "nosniff");
 check("X-Frame-Options DENY", home.headers.get("x-frame-options") === "DENY");
 check("HSTS, CORP and cross-domain policy headers present", (home.headers.get("strict-transport-security") || "").includes("max-age=") && home.headers.get("cross-origin-resource-policy") === "same-origin" && home.headers.get("x-permitted-cross-domain-policies") === "none");
@@ -137,6 +138,12 @@ check("bad password 401", badLogin.res.status === 401);
 
 const ops = await login("ops@nexura.health");
 check("ops login 200", ops.res.status === 200 && !!ops.cookie);
+const opsSetCookie = (ops.res.headers.getSetCookie?.() ?? []).join("\n");
+check(
+  "staff session cookie is __Host- prefixed, HttpOnly, Secure, SameSite=Strict",
+  /__Host-nexura_session=/.test(opsSetCookie) && /HttpOnly/i.test(opsSetCookie) && /Secure/i.test(opsSetCookie) && /SameSite=Strict/i.test(opsSetCookie),
+  opsSetCookie.slice(0, 160),
+);
 const fin = await login("finance@nexura.health");
 const adm = await login("admin@nexura.health");
 const partner = await login("partner@demo-clinic.health");
@@ -360,13 +367,25 @@ const casePage = await fetch(`${BASE}/staff/cases/${REF}`, { headers: { cookie: 
 const casePageHtml = await casePage.text();
 check("staff case page renders shell", casePage.status === 200 && (casePageHtml.includes("CaseDetailClient") || casePageHtml.includes("All cases") || casePageHtml.includes("staff")));
 const loginPage = await fetch(`${BASE}/staff/login`);
+const loginPageHtml = await loginPage.text();
 check("login page 200", loginPage.status === 200);
+check(
+  "login page is private: no-store and noindex headers",
+  (loginPage.headers.get("cache-control") || "").includes("no-store") && (loginPage.headers.get("x-robots-tag") || "").includes("noindex"),
+  `${loginPage.headers.get("cache-control")} | ${loginPage.headers.get("x-robots-tag")}`,
+);
+check("demo mode login page shows demo accounts", loginPageHtml.includes("Demo accounts") && loginPageHtml.includes("ops@nexura.health"));
 const notFoundPage = await fetch(`${BASE}/case/NX-0000-999?token=${"a".repeat(48)}`);
 check("nonexistent case page 404", notFoundPage.status === 404);
+check(
+  "case pages send no-referrer so private tokens stay out of Referer",
+  notFoundPage.headers.get("referrer-policy") === "no-referrer" && (notFoundPage.headers.get("cache-control") || "").includes("no-store"),
+  `${notFoundPage.headers.get("referrer-policy")} | ${notFoundPage.headers.get("cache-control")}`,
+);
 
 // logout
 const lo = await fetch(`${BASE}/api/auth/logout`, { method: "POST", headers: { cookie: adm.cookie, "content-type": "application/json" }, body: "{}" });
-check("logout 200 and clears cookie", lo.status === 200 && (lo.headers.getSetCookie?.() ?? []).some((c) => c.startsWith("nexura_session=;") || c.includes("Max-Age=0")));
+check("logout 200 and clears cookie", lo.status === 200 && (lo.headers.getSetCookie?.() ?? []).some((c) => /^(?:__Host-)?nexura_session=;/.test(c) && /Max-Age=0/i.test(c)));
 check("logout response is no-store", (lo.headers.get("cache-control") || "").includes("no-store"));
 const afterLogout = await fetch(`${BASE}/api/staff/cases`, { headers: { cookie: adm.cookie } });
 check("session invalid after logout 401", afterLogout.status === 401);

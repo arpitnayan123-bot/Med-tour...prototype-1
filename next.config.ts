@@ -16,6 +16,7 @@ const csp = [
   "base-uri 'self'",
   "form-action 'self'",
   "object-src 'none'",
+  ...(isDev ? [] : ["upgrade-insecure-requests"]),
 ].join("; ");
 
 const securityHeaders = [
@@ -31,10 +32,25 @@ const securityHeaders = [
   { key: "X-DNS-Prefetch-Control", value: "off" },
 ];
 
+// Staff console, patient case files and API responses must never be cached by a CDN,
+// indexed by search engines, or leak private-link tokens through the Referer header.
+const noStoreNoIndex = [
+  { key: "Cache-Control", value: "no-store, max-age=0" },
+  { key: "X-Robots-Tag", value: "noindex, nofollow" },
+];
+const casePrivate = [...noStoreNoIndex, { key: "Referrer-Policy", value: "no-referrer" }];
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   async headers() {
-    return [{ source: "/(.*)", headers: securityHeaders }];
+    return [
+      { source: "/(.*)", headers: securityHeaders },
+      { source: "/staff", headers: noStoreNoIndex },
+      { source: "/staff/:path*", headers: noStoreNoIndex },
+      { source: "/case", headers: casePrivate },
+      { source: "/case/:path*", headers: casePrivate },
+      { source: "/api/:path*", headers: noStoreNoIndex },
+    ];
   },
 };
 

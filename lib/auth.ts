@@ -1,12 +1,12 @@
 import { cookies } from "next/headers";
-import { verifySessionCookie, securityConstants } from "./security";
+import { verifySessionCookie, sessionCookieName } from "./security";
 import { getSessionUser, type StaffUser } from "./db";
 
 export type StaffRole = "admin" | "ops" | "finance";
 
 export async function currentStaff(): Promise<(StaffUser & { id: string }) | null> {
   const jar = await cookies();
-  const raw = jar.get(securityConstants.SESSION_COOKIE)?.value;
+  const raw = jar.get(sessionCookieName())?.value;
   const parsed = verifySessionCookie(raw);
   if (!parsed) return null;
   const user = getSessionUser(parsed.sid, parsed.uid);

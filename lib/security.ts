@@ -14,8 +14,66 @@ export function safeEqual(a: string, b: string) {
 const SESSION_COOKIE = "nexura_session";
 const SESSION_TTL_MS = 1000 * 60 * 60 * 12;
 
+/** Public demo credentials shipped in the repository. Never valid outside demo mode. */
+export const DEMO_STAFF_EMAILS = new Set([
+  "admin@nexura.health",
+  "ops@nexura.health",
+  "finance@nexura.health",
+  "partner@demo-clinic.health",
+]);
+
+const DEMO_SESSION_SECRET = "nexura-prototype-demo-secret-change-me-before-production-2026";
+const MIN_SESSION_SECRET_LENGTH = 32;
+
+/**
+ * Demo mode controls seeded demo cases/accounts and the demo credentials panel on the staff
+ * login page. Production defaults to OFF; local dev/test default to ON. Set NEXURA_DEMO_MODE
+ * explicitly (true/false) to override — e.g. on a public preview deployment that should show
+ * the seeded demo console.
+ */
+export function isDemoMode() {
+  const raw = (process.env.NEXURA_DEMO_MODE || "").trim().toLowerCase();
+  if (["1", "true", "yes", "on"].includes(raw)) return true;
+  if (["0", "false", "no", "off"].includes(raw)) return false;
+  return process.env.NODE_ENV !== "production";
+}
+
+/**
+ * Signing secret for staff session cookies.
+ * In production a missing, short or placeholder secret is a hard configuration error:
+ * the app refuses to sign or accept sessions with a publicly known default.
+ */
 export function sessionSecret() {
-  return process.env.SESSION_SECRET || "nexura-prototype-demo-secret-change-me-before-production-2026";
+  const secret = (process.env.SESSION_SECRET || "").trim();
+  if (process.env.NODE_ENV === "production") {
+    const placeholder = secret === DEMO_SESSION_SECRET || /replace|change.?me/i.test(secret);
+    if (!secret || secret.length < MIN_SESSION_SECRET_LENGTH || placeholder) {
+      throw new Error(
+        `SESSION_SECRET must be set to a random value of at least ${MIN_SESSION_SECRET_LENGTH} characters in production.`,
+      );
+    }
+    return secret;
+  }
+  return secret || DEMO_SESSION_SECRET;
+}
+
+/**
+ * Cookie name for the staff session. Production uses the `__Host-` prefix so a sibling
+ * subdomain cannot overwrite the cookie and the browser enforces Secure + Path=/ + no Domain.
+ */
+export function sessionCookieName() {
+  return process.env.NODE_ENV === "production" ? `__Host-${SESSION_COOKIE}` : SESSION_COOKIE;
+}
+
+/** Attributes shared by session issue and revocation cookies. */
+export function sessionCookieOptions(maxAgeSeconds: number) {
+  return {
+    httpOnly: true,
+    sameSite: "strict" as const,
+    secure: process.env.NODE_ENV === "production",
+    path: "/",
+    maxAge: maxAgeSeconds,
+  };
 }
 
 export function hashPassword(password: string) {

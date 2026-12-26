@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { computeQuote } from "@/lib/pricing";
-import { createBookingIdempotent, rateLimit } from "@/lib/db";
+import { createBookingIdempotent, rateLimit, bookingOrgId } from "@/lib/db";
 import { clientIp, sha256Hex } from "@/lib/security";
 import { ok, fail, readJson, rateLimited } from "@/lib/http";
 
@@ -28,6 +28,7 @@ export async function POST(req: Request) {
   const ip = clientIp(req);
   const rl = rateLimit(`booking:${ip}`, 8, 10 * 60_000);
   if (!rl.ok) return rateLimited("Too many requests from this network. Try again in a few minutes.", rl.retryAfter);
+  if (!bookingOrgId()) return fail("not_configured", "Online booking is not open yet. Please contact the care team.", 503);
 
   const body = await readJson(req);
   const parsed = BookingSchema.safeParse(body);

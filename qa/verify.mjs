@@ -12,6 +12,7 @@ import { spawn } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { randomBytes } from "node:crypto";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -79,9 +80,17 @@ process.on("SIGTERM", () => {
 });
 
 try {
+  // The isolated production-mode server gets its own throwaway signing secret and
+  // demo mode explicitly enabled so the seeded demo accounts are valid for the contract tests.
   server = spawn(process.execPath, [nextBin, "start", "-p", String(PORT), "-H", "127.0.0.1"], {
     cwd: ROOT,
-    env: { ...process.env, NEXURA_DB_PATH: dbPath, NODE_ENV: "production" },
+    env: {
+      ...process.env,
+      NEXURA_DB_PATH: dbPath,
+      NODE_ENV: "production",
+      NEXURA_DEMO_MODE: "true",
+      SESSION_SECRET: process.env.NEXURA_VERIFY_SESSION_SECRET || randomBytes(32).toString("hex"),
+    },
     stdio: ["ignore", "pipe", "pipe"],
   });
   server.stdout.on("data", (d) => (serverLog += d.toString()));

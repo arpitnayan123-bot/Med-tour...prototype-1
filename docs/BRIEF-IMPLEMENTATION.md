@@ -114,17 +114,20 @@ Commands run locally (Node/Next):
 
 ```bash
 npm run typecheck
-npm test                # 44 unit tests, incl. price-comparison + care-pathways
+npm test                # 51 unit tests, incl. price-comparison + care-pathways + production-mode
 npm run build
 NEXURA_BASE=http://localhost:3005 node qa/e2e.mjs
 BASE=http://localhost:3005 LABEL=after node qa/hero-matrix.mjs
-npm run verify:api      # isolated server + temp DB: 142 API/page checks
+npm run verify:api      # isolated server + temp DB: 147 API/page checks
 ```
 
-Latest local results: typecheck clean; build clean; 44/44 unit tests; 48/48 browser e2e checks (with two expected
+Latest local results: typecheck clean; build clean; 51/51 unit tests; 48/48 browser e2e checks (with two expected
 console responses from the invalid-token 404 and unauthorised-staff 403 test cases); 15/15 hero matrix runs with zero
-overflow, overlap or video failures; 142/142 API/page verifier checks. Preview served on `http://localhost:3005` with
+overflow, overlap or video failures; 147/147 API/page verifier checks. Preview served on `http://localhost:3005` with
 `/`, `/pricing` and `/care` returning 200.
+
+Production hardening applied after the brief implementation (session-secret fail-fast, demo-mode isolation, admin
+bootstrap, private-route headers, CI) is documented in [`docs/PRODUCTION-AUDIT.md`](PRODUCTION-AUDIT.md).
 
 New test coverage:
 

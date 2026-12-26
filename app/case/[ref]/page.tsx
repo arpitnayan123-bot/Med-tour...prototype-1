@@ -44,6 +44,11 @@ function fmt(iso: string) {
 
 export const dynamic = "force-dynamic";
 
+export const metadata = {
+  title: "Your care file · Nexura",
+  robots: { index: false, follow: false },
+};
+
 export default async function CasePage({
   params,
   searchParams,

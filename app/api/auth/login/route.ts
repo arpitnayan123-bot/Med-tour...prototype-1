@@ -1,7 +1,18 @@
 import { z } from "zod";
 import { NextResponse } from "next/server";
 import { getStaffByEmail, createSession, addAudit, rateLimit } from "@/lib/db";
-import { verifyPassword, signSession, clientIp, sameOrigin, securityConstants, hashPassword } from "@/lib/security";
+import {
+  verifyPassword,
+  signSession,
+  clientIp,
+  sameOrigin,
+  hashPassword,
+  isDemoMode,
+  sessionCookieName,
+  sessionCookieOptions,
+  securityConstants,
+  DEMO_STAFF_EMAILS,
+} from "@/lib/security";
 import { fail, readJson, isJsonRequest, rateLimited } from "@/lib/http";
 
 const LoginSchema = z.object({
@@ -28,7 +39,9 @@ export async function POST(req: Request) {
     return rateLimited("Too many sign-in attempts. Please wait a few minutes.", Math.max(ipLimit.retryAfter, acctLimit.retryAfter));
   }
 
-  const user = getStaffByEmail(email);
+  // Seeded demo accounts are never valid when demo mode is off, even if an old database still has them.
+  const demoBlocked = !isDemoMode() && DEMO_STAFF_EMAILS.has(email);
+  const user = demoBlocked ? undefined : getStaffByEmail(email);
   const valid = verifyPassword(parsed.data.password, user?.password_hash ?? DUMMY_HASH);
   if (!user || !valid) {
     if (user) addAudit(user.org_id, { id: user.id, email: user.email }, "auth.login_failed", "user", user.id, { reason: "bad_credentials" }, ip);
@@ -41,12 +54,10 @@ export async function POST(req: Request) {
     { ok: true, data: { id: user.id, name: user.name, email: user.email, role: user.role, orgName: user.org_name } },
     { headers: { "cache-control": "no-store" } },
   );
-  res.cookies.set(securityConstants.SESSION_COOKIE, signSession(session.id, user.id, session.exp), {
-    httpOnly: true,
-    sameSite: "strict",
-    secure: process.env.NODE_ENV === "production",
-    path: "/",
-    maxAge: Math.floor(securityConstants.SESSION_TTL_MS / 1000),
-  });
+  res.cookies.set(
+    sessionCookieName(),
+    signSession(session.id, user.id, session.exp),
+    sessionCookieOptions(Math.floor(securityConstants.SESSION_TTL_MS / 1000)),
+  );
   return res;
 }

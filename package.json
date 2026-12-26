@@ -12,7 +12,11 @@
     "verify:api": "node qa/verify.mjs",
     "verify": "npm run typecheck && npm test && npm run build && node qa/verify.mjs",
     "qa:e2e": "node qa/e2e.mjs",
-    "qa:hero": "node qa/hero-matrix.mjs"
+    "qa:hero": "node qa/hero-matrix.mjs",
+    "admin:create": "node --import ./tests/register.mjs scripts/create-admin.ts"
+  },
+  "engines": {
+    "node": ">=22.13.0"
   },
   "keywords": [],
   "author": "",

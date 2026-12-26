@@ -4,7 +4,7 @@ import path from "node:path";
 import { randomBytes } from "node:crypto";
 import { CORRIDORS, DEFAULT_DOCUMENTS, STAGES, getCorridor, getHospital, getProcedure, type StageId, type TravelTier } from "./catalog";
 import { computeQuote, type Quote, type QuoteInput } from "./pricing";
-import { hashPassword, newId, newToken, safeEqual, securityConstants } from "./security";
+import { hashPassword, newId, newToken, safeEqual, securityConstants, isDemoMode } from "./security";
 import { AUDIT_GENESIS, computeAuditHash, verifyAuditChain, type AuditChainRow } from "./audit-chain";
 import { nextRefundStatus, REFUND_FLOW, type TransitionOutcome } from "./refunds";
 
@@ -552,7 +552,9 @@ export function getDb() {
     db.exec("PRAGMA busy_timeout = 5000;");
     db.exec(SCHEMA);
     const seeded = db.prepare("SELECT COUNT(*) AS n FROM orgs").get() as Row;
-    if (Number(seeded.n) === 0) seed(db);
+    // Seeded demo cases and shared-password demo staff exist ONLY in demo mode.
+    // A production database starts empty and is bootstrapped with `npm run admin:create`.
+    if (Number(seeded.n) === 0 && isDemoMode()) seed(db);
     migrate(db);
     globalForDb.__nexuraDb = db;
   }
@@ -570,6 +572,55 @@ export function getStaffByEmail(email: string) {
 export function getStaffById(id: string) {
   const db = getDb();
   return db.prepare("SELECT u.id, u.org_id, u.email, u.name, u.role, o.name AS org_name FROM users u JOIN orgs o ON o.id = u.org_id WHERE u.id = ?").get(id) as (Row & StaffUser) | undefined;
+}
+
+/**
+ * Organisation that owns public care requests. Demo mode prefers the seeded `org_nexura`;
+ * a bootstrapped production database has a single primary organisation (the first created).
+ */
+function defaultOrgId(db: DatabaseSync): string | null {
+  const preferred = db.prepare("SELECT id FROM orgs WHERE id = 'org_nexura'").get() as Row | undefined;
+  if (preferred) return String(preferred.id);
+  const first = db.prepare("SELECT id FROM orgs ORDER BY created_at ASC, id ASC LIMIT 1").get() as Row | undefined;
+  return first ? String(first.id) : null;
+}
+
+/** True when an organisation exists to receive public bookings (production requires bootstrap). */
+export function bookingOrgId() {
+  return defaultOrgId(getDb());
+}
+
+/**
+ * Create an administrator (and the primary organisation on a fresh database).
+ * Used by `scripts/create-admin.ts` (`npm run admin:create`) — never reachable over HTTP.
+ */
+export function createAdmin(input: { orgName?: string; email: string; name: string; password: string }) {
+  const db = getDb();
+  const email = input.email.trim().toLowerCase();
+  const name = input.name.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error("Enter a valid email address");
+  if (!name) throw new Error("Enter a name for the administrator");
+  if (input.password.length < 12) throw new Error("Admin password must be at least 12 characters");
+  const orgName = (input.orgName || "Nexura Health").trim();
+  return tx(db, () => {
+    const now = new Date().toISOString();
+    let orgId: string;
+    const existing = db.prepare("SELECT id FROM orgs ORDER BY created_at ASC, id ASC LIMIT 1").get() as Row | undefined;
+    if (existing) {
+      orgId = String(existing.id);
+    } else {
+      orgId = newId("org_");
+      db.prepare("INSERT INTO orgs (id, name, created_at) VALUES (?,?,?)").run(orgId, orgName, now);
+    }
+    const dup = db.prepare("SELECT id FROM users WHERE lower(email) = lower(?)").get(email) as Row | undefined;
+    if (dup) throw new Error("A staff account with this email already exists");
+    const id = newId("usr_");
+    db.prepare("INSERT INTO users (id, org_id, email, name, role, password_hash, created_at) VALUES (?,?,?,?,?,?,?)").run(
+      id, orgId, email, name, "admin", hashPassword(input.password), now,
+    );
+    insertAuditRow(db, orgId, { id, email }, "admin.created", "user", id, { source: "bootstrap" }, "local", now);
+    return { id, orgId, email };
+  });
 }
 
 export function createSession(userId: string) {
@@ -754,7 +805,8 @@ export function createBookingIdempotent(input: BookingInput, idem?: IdempotencyI
     const id = `case-${newId()}`;
     const ref = makeRef(db, now);
     const token = newToken(24);
-    const orgId = input.orgId || "org_nexura";
+    const orgId = input.orgId || defaultOrgId(db);
+    if (!orgId) throw new Error("No organisation is configured for bookings — run `npm run admin:create` first");
     const q = input.quote;
     const p = input.patient;
     db.prepare(
