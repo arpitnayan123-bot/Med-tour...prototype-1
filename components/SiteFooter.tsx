@@ -10,11 +10,11 @@ export default function SiteFooter() {
           <div>
             <Wordmark onDark />
             <p className="mt-5 max-w-xs text-[13.5px] leading-relaxed text-[#b6cad9]">
-              Care coordination infrastructure for international patients travelling to India. Built from the 466-page
-              Nexura OS v2.0 architecture; this site is an investor-facing prototype.
+              One care file, all the way through. Care coordination infrastructure for planned treatment abroad — built from
+              the Nexura OS v2.0 architecture. This site is an investor-facing prototype.
             </p>
             <div className="stamp mt-6 !border-[#e8a273]/40 !bg-[#d9e7f1]/[0.04] !text-[#e8b48d]">
-              Prototype · demo data only · not a medical provider
+              Prototype · synthetic data only · not a medical provider
             </div>
           </div>
 
@@ -23,8 +23,9 @@ export default function SiteFooter() {
             <ul className="mt-5 space-y-3 text-[13.5px] text-[#c9d9e3]">
               <li><Link className="transition-colors hover:text-[#f6fbfe]" href="/book">Plan my care</Link></li>
               <li><Link className="transition-colors hover:text-[#f6fbfe]" href="/case">Track a care request</Link></li>
+              <li><Link className="transition-colors hover:text-[#f6fbfe]" href="/care">Care pathways</Link></li>
+              <li><Link className="transition-colors hover:text-[#f6fbfe]" href="/pricing">UK · Turkey · India prices</Link></li>
               <li><a className="transition-colors hover:text-[#f6fbfe]" href="/#corridors">Corridors &amp; visas</a></li>
-              <li><a className="transition-colors hover:text-[#f6fbfe]" href="/#pricing">Pricing transparency</a></li>
             </ul>
           </div>
 
@@ -34,17 +35,19 @@ export default function SiteFooter() {
               <li><Link className="transition-colors hover:text-[#f6fbfe]" href="/staff/login">Staff console</Link></li>
               <li><Link className="transition-colors hover:text-[#f6fbfe]" href="/#platform">Five working parts</Link></li>
               <li><Link className="transition-colors hover:text-[#f6fbfe]" href="/#trust">Security controls</Link></li>
-              <li><Link className="transition-colors hover:text-[#f6fbfe]" href="/#evidence">Architecture &amp; evidence</Link></li>
+              <li><Link className="transition-colors hover:text-[#f6fbfe]" href="/pricing#workflow">Price approval workflow</Link></li>
+              <li><Link className="transition-colors hover:text-[#f6fbfe]" href="/pricing#verification">Verification register</Link></li>
             </ul>
           </div>
 
           <div>
             <div className="mono-label text-[#e3a67c]">Governance</div>
-            <ul className="mt-5 space-y-3 text-[13.5px] text-[#a9bcc9]">
-              <li>Privacy notice &amp; consent</li>
-              <li>Grievance officer (demo)</li>
-              <li>Refund policy</li>
-              <li>AI use policy</li>
+            <ul className="mt-5 space-y-3 text-[13.5px] text-[#c9d9e3]">
+              <li><Link className="transition-colors hover:text-[#f6fbfe]" href="/#faq">Privacy, consent &amp; FAQ</Link></li>
+              <li><Link className="transition-colors hover:text-[#f6fbfe]" href="/pricing#rules">Pricing rules</Link></li>
+              <li><Link className="transition-colors hover:text-[#f6fbfe]" href="/care#pathways">Care pathway principles</Link></li>
+              <li><Link className="transition-colors hover:text-[#f6fbfe]" href="/care">Safeguarding &amp; escalation</Link></li>
+              <li><Link className="transition-colors hover:text-[#f6fbfe]" href="/#evidence">Outcome reporting standard</Link></li>
             </ul>
           </div>
         </div>
@@ -59,9 +62,12 @@ export default function SiteFooter() {
           status: PROPOSED · NOT APPROVED · NOT IMPLEMENTED — investor demo
         </p>
         <p className="mt-6 max-w-4xl text-[11.5px] leading-relaxed text-[#8ea3b2]">
-          Nexura does not provide medical advice, diagnosis or treatment, does not issue visas, and does not hold or pool patient funds.
-          Clinical decisions rest with registered medical practitioners and the treating hospital. Payments in production route through a
-          licensed payment partner with split settlement. All patient records shown here are synthetic.
+          Nexura coordinates planned care only. It does not provide medical advice, diagnosis or treatment, does not issue
+          visas, and does not hold or pool patient funds. Clinical decisions rest with registered medical practitioners and
+          the treating hospital. Payments in production route through a licensed payment partner with split settlement.
+          Complication cover is offered only where a licensed insurer or TPA underwrites it. Prices are indicative until a
+          treating clinician and provider confirm a final quote from records. If you think you are having a medical
+          emergency, contact your local emergency services immediately. All patient records shown here are synthetic.
         </p>
       </div>
     </footer>

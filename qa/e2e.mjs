@@ -161,7 +161,7 @@ check(
 );
 await shot(mp, "08-mobile-home");
 
-// mobile menu: opens a frosted sheet with the five links and both actions, closes on Escape
+// mobile menu: opens a frosted sheet with all core links and both actions, closes on Escape
 await mp.getByRole("button", { name: "Open menu" }).click();
 await mp.waitForSelector("#site-mobile-menu");
 await mp.waitForTimeout(350);
@@ -172,8 +172,8 @@ const mobileMenu = await mp.evaluate(() => {
   return { links, expands: document.querySelector('header button[aria-controls="site-mobile-menu"]')?.getAttribute("aria-expanded") };
 });
 check(
-  "mobile menu shows the five section links plus staff and booking actions",
-  !!mobileMenu && ["Journey", "Platform", "Corridors", "Trust", "Evidence"].every((l) => mobileMenu.links.some((x) => x.endsWith(l))) && mobileMenu.links.some((x) => /Staff console/.test(x)) && mobileMenu.links.some((x) => /Plan my care/.test(x)) && mobileMenu.expands === "true",
+  "mobile menu shows all eight links (incl. Care and Pricing) plus staff and booking actions",
+  !!mobileMenu && ["Journey", "Care", "Platform", "Pricing", "Trust", "Evidence", "Corridors", "FAQ"].every((l) => mobileMenu.links.some((x) => x.endsWith(l))) && mobileMenu.links.some((x) => /Staff console/.test(x)) && mobileMenu.links.some((x) => /Plan my care/.test(x)) && mobileMenu.expands === "true",
   JSON.stringify(mobileMenu)
 );
 await overflow(mp, "mobile-menu-open");
@@ -226,6 +226,264 @@ check(
   `media=${reducedMedia.join(",")}`
 );
 await rctx.close();
+
+// ============================================================ 1b. pricing transparency
+const prctx = await browser.newContext({ viewport: { width: 1440, height: 950 }, deviceScaleFactor: 1 });
+const prp = await prctx.newPage();
+attach(prp, "pricing");
+await prp.goto(`${BASE}/pricing`, { waitUntil: "networkidle" });
+await prp.waitForTimeout(900);
+await overflow(prp, "pricing");
+
+const pricingHero = await prp.locator("main > section").first().innerText();
+check(
+  "pricing hero carries the indicative disclaimer and the request-quote policy",
+  /indicative prices — final quote after clinical review\./i.test(pricingHero) &&
+    /13\s*procedures mapped/i.test(pricingHero) &&
+    /0\s*\/\s*39/.test(pricingHero) &&
+    /request a verified quote/i.test(pricingHero),
+  pricingHero.slice(0, 500)
+);
+
+const pricingTable = await prp.evaluate(() => {
+  const rows = Array.from(document.querySelectorAll("table.compare-table tbody tr[data-condition]"));
+  const cells = rows.flatMap((r) => Array.from(r.querySelectorAll("td[data-country-col] .price-cell")));
+  const actionLinks = rows.map((r) => r.querySelector('a[href^="/book?procedure="]')?.getAttribute("href") || "");
+  return {
+    rows: rows.length,
+    cells: cells.length,
+    states: cells.map((c) => c.getAttribute("data-price-state")),
+    texts: cells.map((c) => c.querySelector(".price-amount")?.textContent?.trim() || ""),
+    hasDigits: cells.map((c) => /[0-9]/.test(c.querySelector(".price-amount")?.textContent || "")),
+    amountLeak: cells.map((c) => c.textContent || "").filter((t) => /[£$₹₺]\s?\d/.test(t)),
+    headers: Array.from(document.querySelectorAll("table.compare-table thead th")).map((th) => th.textContent.replace(/\s+/g, " ").trim()),
+    order: rows.map((r) => r.getAttribute("data-condition")),
+    actionLinks,
+  };
+});
+check(
+  "pricing table covers 13 procedures × UK/Turkey/India and every cell reads Request a verified quote",
+  pricingTable.rows === 13 &&
+    pricingTable.cells === 39 &&
+    pricingTable.states.length === 39 &&
+    pricingTable.states.every((s) => s === "request") &&
+    pricingTable.texts.length === 39 &&
+    pricingTable.texts.every((t) => t === "Request a verified quote") &&
+    !pricingTable.hasDigits.some(Boolean),
+  JSON.stringify({ rows: pricingTable.rows, cells: pricingTable.cells, sample: pricingTable.texts.slice(0, 4) })
+);
+check(
+  "pricing table names all three markets with original currency and no numeric price literals",
+  ["United Kingdom", "GBP", "Turkey", "TRY", "India", "INR"].every((t) => pricingTable.headers.some((h) => h.includes(t))) &&
+    pricingTable.amountLeak.length === 0 &&
+    pricingTable.order.includes("knee-replacement") &&
+    pricingTable.order.includes("autism-support") &&
+    pricingTable.order.includes("learning-disability"),
+  JSON.stringify(pricingTable.headers)
+);
+check(
+  "each procedure row links to a verified-quote request and no competitor reference prices are published",
+  pricingTable.actionLinks.length === 13 && pricingTable.actionLinks.every((h) => h.startsWith("/book?procedure=")) &&
+    !/TMTC|Med Tour to Cure|£3,399|£13,999|£4,599/.test(await prp.locator("main").innerText())
+);
+
+const lockedFilters = await prp.evaluate(() => ({
+  currency: document.querySelector("#price-currency")?.disabled,
+  priceType: document.querySelector("#price-type")?.disabled,
+}));
+check("currency and price-type filters stay locked until verified prices exist", lockedFilters.currency === true && lockedFilters.priceType === true, JSON.stringify(lockedFilters));
+
+await prp.locator("#price-search").fill("knee");
+await prp.waitForTimeout(350);
+const searchState = await prp.evaluate(() => ({
+  rows: document.querySelectorAll("table.compare-table tbody tr[data-condition]").length,
+  live: (document.querySelector('[role="status"]')?.textContent || "").replace(/\s+/g, " ").trim(),
+  clear: Array.from(document.querySelectorAll("button")).some((b) => /Clear filters/.test(b.textContent || "")),
+}));
+check(
+  "pricing search narrows the table, announces the count and offers a reset",
+  searchState.rows === 1 && /Showing 1 of 13 procedures/.test(searchState.live) && searchState.clear,
+  JSON.stringify(searchState)
+);
+await prp.getByRole("button", { name: "Clear filters" }).click();
+await prp.waitForTimeout(300);
+const resetState = await prp.evaluate(() => ({
+  rows: document.querySelectorAll("table.compare-table tbody tr[data-condition]").length,
+  value: document.querySelector("#price-search")?.value,
+}));
+check("clear filters restores all 13 procedures", resetState.rows === 13 && resetState.value === "", JSON.stringify(resetState));
+
+await prp.selectOption("#price-specialty", "Orthopaedics");
+await prp.waitForTimeout(300);
+const orthoRows = await prp.locator("table.compare-table tbody tr[data-condition]").count();
+check("specialty filter narrows to the two orthopaedic procedures", orthoRows === 2, `rows=${orthoRows}`);
+await prp.getByRole("button", { name: "Clear filters" }).click();
+await prp.waitForTimeout(250);
+await prp.selectOption("#price-status", "pilot");
+await prp.waitForTimeout(300);
+const pilotRows = await prp.locator("table.compare-table tbody tr[data-condition]").count();
+check("pathway-stage filter narrows to the single pilot candidate", pilotRows === 1, `rows=${pilotRows}`);
+await prp.getByRole("button", { name: "Clear filters" }).click();
+await prp.waitForTimeout(250);
+
+const rulesText = await prp.locator("#rules").innerText();
+check(
+  "pricing rules publish scope, type, currency/date, request-not-zero, savings and eligibility limits",
+  [
+    "Same procedure, same scope",
+    "Never mix product types",
+    "Show currency and date",
+    "Missing means request, not zero",
+    "Savings need verified comparability",
+    "Complex care never implies eligibility",
+    "Indicative until confirmed",
+  ].every((t) => rulesText.includes(t))
+);
+const workflowText = await prp.locator("#workflow").innerText();
+check(
+  "price approval workflow separates clinical, finance, legal and publication with expiry fallback",
+  ["Clinical scope review", "Finance validation", "Legal & privacy check", "Time-boxed publication", "Scheduled re-review", "Expiry"].every((t) => workflowText.includes(t)) &&
+    workflowText.includes("Request a verified quote")
+);
+const registerText = await prp.locator("#verification").innerText();
+check(
+  "verification register lists pending UK/Turkey/India sources and required date/verification fields",
+  ["REG-IN-01", "REG-UK-01", "REG-TR-01"].every((t) => registerText.includes(t)) &&
+    /pending capture/i.test(registerText) &&
+    ["date_published", "date_accessed", "verification_status", "next_review_date"].every((t) => registerText.includes(t))
+);
+await prp.locator("#comparison-heading").scrollIntoViewIfNeeded();
+await prp.waitForTimeout(600);
+await shot(prp, "33-pricing-comparison");
+await prp.locator("#workflow").scrollIntoViewIfNeeded();
+await prp.waitForTimeout(600);
+await shot(prp, "33b-pricing-workflow");
+await prctx.close();
+
+// ============================================================ 1c. care pathways
+const crctx = await browser.newContext({ viewport: { width: 1440, height: 950 }, deviceScaleFactor: 1 });
+const crp = await crctx.newPage();
+attach(crp, "care");
+await crp.goto(`${BASE}/care`, { waitUntil: "networkidle" });
+await crp.waitForTimeout(900);
+await overflow(crp, "care");
+const careHero = await crp.locator("main > section").first().innerText();
+check(
+  "care hero states pilot focus and that this is pathway design, not a live clinical service",
+  careHero.includes("Care,") &&
+    careHero.includes("continued.") &&
+    careHero.includes("East Africa → Bengaluru / Chennai") &&
+    /pilot build/i.test(careHero) &&
+    /not a claim that a clinical service is live/i.test(careHero),
+  careHero.slice(0, 500)
+);
+check("care explorer renders four selectable pathways", (await crp.locator("#pathways button[aria-pressed]").count()) === 4);
+
+const surgicalPanel = await crp.locator("#pathway-panel-surgical").innerText();
+check(
+  "surgical pathway covers admission, recovery, clinician-signed fit-to-fly and home follow-up",
+  ["Partner-confirmed dates", "Fit-to-fly", "Home follow-up", "Outcome review"].every((t) => surgicalPanel.includes(t)) &&
+    /licensed, privileged clinician/i.test(surgicalPanel)
+);
+
+await crp.getByRole("button", { name: /Recovery & fit-to-fly/ }).click();
+await crp.waitForTimeout(450);
+const recoveryPanel = await crp.locator("#pathway-panel-recovery").innerText();
+check(
+  "recovery pathway is partner-first, assigns observations and fit-to-fly to licensed clinicians and cover to insurer/TPA",
+  recoveryPanel.includes("does not lease a recovery building") &&
+    recoveryPanel.includes("Licensed clinical observations") &&
+    recoveryPanel.includes("Fit-to-fly sign-off") &&
+    recoveryPanel.includes("licensed insurer or TPA") &&
+    recoveryPanel.includes("emergency guidance first")
+);
+await shot(crp, "35-care-recovery");
+
+await crp.getByRole("button", { name: /Child development & mental health/ }).click();
+await crp.waitForTimeout(450);
+const childPanel = await crp.locator("#pathway-panel-child").innerText();
+check(
+  "child development & mental-health pathway requires a verified partner, guardian consent, child assent and safeguarding",
+  childPanel.includes("verified multidisciplinary partner") &&
+    childPanel.includes("Guardian consent + child assent") &&
+    childPanel.includes("Safeguarding & crisis escalation") &&
+    childPanel.includes("school collaboration only with specific consent") &&
+    childPanel.includes("named safeguarding lead")
+);
+await shot(crp, "35b-care-child-pathway");
+
+const careMain = await crp.locator("main").innerText();
+check(
+  "care page publishes red lines, stop/expand gates and exception handling",
+  [
+    /A coordinator is not a clinician/i,
+    /No AI diagnosis, prescription or automated decisions/i,
+    /Partner-first before any building/i,
+    /One validated thing at a time/i,
+    /Stop \/ expand gates/i,
+    /Any critical safety or privacy failure pauses rollout immediately/i,
+    /we are calling you/i,
+    /licensed insurer or TPA/i,
+  ].every((re) => re.test(careMain))
+);
+await crp.locator("#pathways").scrollIntoViewIfNeeded();
+await crp.waitForTimeout(500);
+await shot(crp, "35c-care-pathways");
+await crctx.close();
+
+// ============================================================ 1d. pricing + care mobile
+const prmctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+const prm = await prmctx.newPage();
+attach(prm, "pricing-mobile");
+await prm.goto(`${BASE}/pricing`, { waitUntil: "networkidle" });
+await prm.waitForTimeout(900);
+await overflow(prm, "pricing-mobile");
+const mobilePricing = await prm.evaluate(() => {
+  const cards = Array.from(document.querySelectorAll("[data-condition-card]"));
+  const visibleCards = cards.filter((c) => c.getBoundingClientRect().height > 0);
+  const table = document.querySelector(".compare-table");
+  const tableVisible = !!table && table.getBoundingClientRect().height > 0;
+  const cells = cards.flatMap((c) => Array.from(c.querySelectorAll(".price-cell")));
+  const amounts = cells.map((c) => c.querySelector(".price-amount")?.textContent.trim());
+  const ctasVisible = cards.every((c) => {
+    const l = c.querySelector('a[href^="/book?procedure="]');
+    return !!l && l.getBoundingClientRect().height > 0;
+  });
+  return {
+    cards: cards.length,
+    visibleCards: visibleCards.length,
+    tableVisible,
+    cells: cells.length,
+    allRequest: amounts.length === 39 && amounts.every((t) => t === "Request a verified quote"),
+    ctasVisible,
+  };
+});
+check(
+  "pricing mobile swaps the table for 13 procedure cards, all in request state with a booking CTA",
+  mobilePricing.cards === 13 &&
+    mobilePricing.visibleCards === 13 &&
+    mobilePricing.tableVisible === false &&
+    mobilePricing.cells === 39 &&
+    mobilePricing.allRequest &&
+    mobilePricing.ctasVisible,
+  JSON.stringify(mobilePricing)
+);
+await shot(prm, "34-mobile-pricing");
+
+await prm.goto(`${BASE}/care`, { waitUntil: "networkidle" });
+await prm.waitForTimeout(900);
+await overflow(prm, "care-mobile");
+await prm.getByRole("button", { name: /Child development & mental health/ }).click();
+await prm.waitForTimeout(450);
+const mobileCarePanel = await prm.locator("#pathway-panel-child").innerText();
+check(
+  "care mobile explorer keeps all pathways reachable and the child-safeguarding content visible",
+  (await prm.locator("#pathways button[aria-pressed]").count()) === 4 &&
+    mobileCarePanel.includes("verified multidisciplinary partner") &&
+    mobileCarePanel.includes("Guardian consent + child assent")
+);
+await shot(prm, "34b-mobile-care");
+await prmctx.close();
 
 // ============================================================ 2. booking flow
 const bctx = await browser.newContext({ viewport: { width: 1440, height: 980 }, deviceScaleFactor: 1 });

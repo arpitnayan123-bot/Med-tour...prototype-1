@@ -28,7 +28,7 @@ const H = (c) => ({ cookie: c, "content-type": "application/json" });
 const home = await fetch(`${BASE}/`);
 const homeHtml = await home.text();
 check("GET / 200", home.status === 200);
-check("home has hero copy", homeHtml.includes("The operating system for"));
+check("home has hero copy", homeHtml.includes("Nexura turns one international care enquiry") && homeHtml.includes("all the way through."));
 check("home has no application error", !homeHtml.includes("Application error"));
 const csp = home.headers.get("content-security-policy") || "";
 check("CSP header present and locks frame-ancestors", csp.includes("default-src 'self'") && csp.includes("frame-ancestors 'none'"), csp);
@@ -38,6 +38,17 @@ check("HSTS, CORP and cross-domain policy headers present", (home.headers.get("s
 check("no x-powered-by header", !home.headers.get("x-powered-by"));
 const bookPage = await fetch(`${BASE}/book`);
 check("GET /book 200", bookPage.status === 200);
+const pricingPage = await fetch(`${BASE}/pricing`);
+const pricingHtml = await pricingPage.text();
+check("GET /pricing 200", pricingPage.status === 200);
+check(
+  "pricing page carries disclaimer and request state",
+  pricingHtml.includes("Request a verified quote") && pricingHtml.includes("Indicative prices — final quote after clinical review."),
+);
+const carePage = await fetch(`${BASE}/care`);
+const careHtml = await carePage.text();
+check("GET /care 200", carePage.status === 200);
+check("care page carries pathway design caveat", careHtml.includes("Care,") && careHtml.includes("not a live clinical service"));
 
 // 2. health (public, aggregate only)
 const health = await fetch(`${BASE}/api/health`);

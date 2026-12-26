@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { CORRIDORS, HOSPITALS, PROCEDURES, getCorridor, getHospital, getOffering, getProcedure, hospitalsForProcedure, type TravelTier } from "@/lib/catalog";
 import { computeQuote } from "@/lib/pricing";
+import { PRICE_DISCLAIMER } from "@/lib/price-comparison";
 
 const usd = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;
 
@@ -387,13 +388,16 @@ export default function BookingWizard() {
             <div className="glass-strong rounded-[26px] p-6 sm:p-7">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <div className="mono-label text-[#a5461f]">Your itemised care plan</div>
+                  <div className="mono-label text-[#a5461f]">Your itemised care plan · Quote v1</div>
                   <h2 className="font-display mt-2 text-[32px] leading-none text-[#152531]">
                     {procedure.shortName} · {hospital.shortName}
                   </h2>
                   <p className="mt-2 text-[13px] text-[#4c6070]">
                     {corridor.name} corridor · {departureCity || corridor.cities[0]?.name} → {hospital.city} · {travelTier} travel ·{" "}
                     {companions === 0 ? "travelling solo" : `${companions} companion${companions > 1 ? "s" : ""}`}
+                  </p>
+                  <p className="mt-1.5 text-[11.5px] font-medium leading-relaxed text-[#8a5a00]">
+                    {PRICE_DISCLAIMER}
                   </p>
                 </div>
                 <span className="chip !border-[#b9502b]/30 !text-[#a5461f]">
@@ -454,7 +458,8 @@ export default function BookingWizard() {
               <b className="text-[#96580f]">Price protection.</b> The currency reserve is capped at {quote.fxCapPct}% of the total and
               any unused part is refunded after final settlement. The quote covers the hospital package only as listed by the hospital; if
               the surgeon recommends a different implant or a longer stay after reviewing your reports, the revision is issued as a
-              new quote version before you pay. This is a planning estimate, not a medical offer.
+              new quote version before you pay. This is an indicative planning estimate; the final quote is issued after
+              clinical review of your records, not a medical offer.
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-3">

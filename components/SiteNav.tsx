@@ -6,10 +6,17 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 
 const LINKS = [
   { href: "/#journey", label: "Journey" },
+  { href: "/care", label: "Care" },
   { href: "/#platform", label: "Platform" },
-  { href: "/#corridors", label: "Corridors" },
+  { href: "/pricing", label: "Pricing" },
   { href: "/#trust", label: "Trust" },
   { href: "/#evidence", label: "Evidence" },
+];
+
+const MENU_LINKS = [
+  ...LINKS,
+  { href: "/#corridors", label: "Corridors" },
+  { href: "/#faq", label: "FAQ" },
 ];
 
 export function Wordmark({ onDark = false }: { onDark?: boolean }) {
@@ -74,9 +81,9 @@ export default function SiteNav() {
 
         <div className="nav-pill hidden items-center lg:flex lg:justify-self-center">
           {LINKS.map((l) => (
-            <a key={l.href} href={l.href} className="nav-link">
+            <Link key={l.href} href={l.href} className="nav-link">
               {l.label}
-            </a>
+            </Link>
           ))}
         </div>
 
@@ -104,19 +111,19 @@ export default function SiteNav() {
       {open && (
         <div id="site-mobile-menu" className="menu-panel border-t border-white/70 bg-[#eef5fa]/95 backdrop-blur-2xl lg:hidden">
           <div className="mx-auto max-w-[640px] px-5 pb-8 pt-1 sm:px-8">
-            {LINKS.map((l, i) => (
-              <a
+            {MENU_LINKS.map((l, i) => (
+              <Link
                 key={l.href}
                 href={l.href}
                 onClick={() => setOpen(false)}
-                className="group flex items-baseline gap-4 border-b border-[#152531]/[0.08] py-4"
+                className="group flex items-baseline gap-4 border-b border-[#152531]/[0.08] py-3.5"
               >
                 <span className="font-mono text-[10px] font-medium tracking-[0.18em] text-[#a5461f]">0{i + 1}</span>
-                <span className="font-display text-[28px] leading-none text-[#152531] transition-transform duration-200 group-hover:translate-x-1">
+                <span className="font-display text-[27px] leading-none text-[#152531] transition-transform duration-200 group-hover:translate-x-1">
                   {l.label}
                 </span>
                 <ArrowUpRight size={15} className="ml-auto self-center text-[#7b90a0] opacity-0 transition-opacity duration-200 group-hover:opacity-100" />
-              </a>
+              </Link>
             ))}
             <div className="mt-7 grid gap-3">
               <Link href="/staff/login" className="btn-ghost btn-lg w-full" onClick={() => setOpen(false)}>
