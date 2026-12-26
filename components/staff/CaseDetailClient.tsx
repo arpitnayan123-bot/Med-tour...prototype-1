@@ -194,15 +194,15 @@ export default function CaseDetailClient({ refCode }: { refCode: string }) {
         <div className="mt-3 flex flex-wrap items-start justify-between gap-4">
           <div>
             <div className="flex flex-wrap items-center gap-2.5">
-              <h1 className="font-display text-[38px] leading-none text-[#2b211a]">{c.patient_name}</h1>
-              <span className="rounded-full border border-[#3a2c22]/12 bg-[#3a2c22]/[0.04] px-2.5 py-1 font-mono text-[11.5px] text-[#33281f]">{c.ref}</span>
+              <h1 className="font-display text-[38px] leading-none text-[#152531]">{c.patient_name}</h1>
+              <span className="rounded-full border border-[#152531]/12 bg-[#152531]/[0.04] px-2.5 py-1 font-mono text-[11.5px] text-[#1b2c38]">{c.ref}</span>
               {c.priority === "high" && <span className="rounded-full bg-[#aa4136]/15 px-2.5 py-1 text-[10.5px] font-semibold text-[#8c3229]">High priority</span>}
             </div>
-            <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13px] text-[#5a493b]">
+            <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13px] text-[#3c5060]">
               <span>{c.nationality} · {c.corridor}</span>
-              <span className="text-[#9b8872]">•</span>
+              <span className="text-[#687d8d]">•</span>
               <span>{procedure?.shortName} · {c.hospital_name}, {getHospitalCity(c.hospital_id)}</span>
-              <span className="text-[#9b8872]">•</span>
+              <span className="text-[#687d8d]">•</span>
               <span>Coordinator {c.coordinator}</span>
             </div>
           </div>
@@ -226,7 +226,7 @@ export default function CaseDetailClient({ refCode }: { refCode: string }) {
       </div>
 
       {flash && (
-        <div className={`flex items-center gap-2.5 rounded-2xl border px-4 py-3 text-[13px] ${flash.tone === "ok" ? "border-[#b9502b]/30 bg-[#b9502b]/[0.08] text-[#2f6149]" : "border-[#aa4136]/30 bg-[#aa4136]/10 text-[#8c3229]"}`} role="status">
+        <div className={`flex items-center gap-2.5 rounded-2xl border px-4 py-3 text-[13px] ${flash.tone === "ok" ? "border-[#b9502b]/30 bg-[#b9502b]/[0.08] text-[#1f6b57]" : "border-[#aa4136]/30 bg-[#aa4136]/10 text-[#8c3229]"}`} role="status">
           {flash.tone === "ok" ? <CheckCircle2 size={15} className="shrink-0" /> : <AlertTriangle size={15} className="shrink-0" />}
           {flash.msg}
         </div>
@@ -239,11 +239,11 @@ export default function CaseDetailClient({ refCode }: { refCode: string }) {
             const done = i < stageIndex;
             const current = i === stageIndex;
             return (
-              <div key={s.id} className={`flex flex-1 items-center gap-2 rounded-xl border px-3 py-2.5 ${current ? "border-[#b9502b]/60 bg-[#b9502b]/[0.12]" : done ? "border-[#b9502b]/20 bg-[#b9502b]/[0.04]" : "border-[#3a2c22]/8 bg-[#3a2c22]/[0.015]"}`}>
-                <span className={`grid h-5 w-5 shrink-0 place-items-center rounded-full font-mono text-[10px] ${current ? "bg-[#b9502b] text-[#fdf8ee]" : done ? "bg-[#b9502b]/25 text-[#a5461f]" : "bg-[#3a2c22]/8 text-[#8d7a65]"}`}>
+              <div key={s.id} className={`flex flex-1 items-center gap-2 rounded-xl border px-3 py-2.5 ${current ? "border-[#b9502b]/60 bg-[#b9502b]/[0.12]" : done ? "border-[#b9502b]/20 bg-[#b9502b]/[0.04]" : "border-[#152531]/8 bg-[#152531]/[0.015]"}`}>
+                <span className={`grid h-5 w-5 shrink-0 place-items-center rounded-full font-mono text-[10px] ${current ? "bg-[#b9502b] text-[#f9fcfe]" : done ? "bg-[#b9502b]/25 text-[#a5461f]" : "bg-[#152531]/8 text-[#5c7181]"}`}>
                   {done ? <Check size={11} strokeWidth={3} /> : i + 1}
                 </span>
-                <span className={`whitespace-nowrap text-[12px] font-semibold ${current ? "text-[#2b211a]" : done ? "text-[#7a5a3e]" : "text-[#8d7a65]"}`}>{s.label}</span>
+                <span className={`whitespace-nowrap text-[12px] font-semibold ${current ? "text-[#152531]" : done ? "text-[#54697a]" : "text-[#5c7181]"}`}>{s.label}</span>
               </div>
             );
           })}
@@ -256,8 +256,8 @@ export default function CaseDetailClient({ refCode }: { refCode: string }) {
           {/* quote */}
           <section className="card p-6">
             <div className="flex items-center justify-between">
-              <h2 className="text-[15.5px] font-semibold text-[#2b211a]">Quote</h2>
-              <span className="mono-label text-[#7f6c58]">10% fee · currency cap {Number(c.fx_usd) > 0 ? "1.5%" : "n/a"}</span>
+              <h2 className="text-[15.5px] font-semibold text-[#152531]">Quote</h2>
+              <span className="mono-label text-[#5b7080]">10% fee · currency cap {Number(c.fx_usd) > 0 ? "1.5%" : "n/a"}</span>
             </div>
             <div className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3">
               {[
@@ -271,12 +271,12 @@ export default function CaseDetailClient({ refCode }: { refCode: string }) {
                 ["Projected contribution", usd(c.contribution_usd)],
               ].map(([k, v]) => (
                 <div key={k}>
-                  <div className="mono-label !text-[9.5px] text-[#8d7a65]">{k}</div>
-                  <div className="mt-1 font-mono text-[13px] text-[#2b211a]">{v}</div>
+                  <div className="mono-label !text-[9.5px] text-[#5c7181]">{k}</div>
+                  <div className="mt-1 font-mono text-[13px] text-[#152531]">{v}</div>
                 </div>
               ))}
             </div>
-            <div className="mt-4 flex flex-wrap gap-2 border-t border-[#3a2c22]/8 pt-3.5 text-[11.5px] text-[#6f5d4c]">
+            <div className="mt-4 flex flex-wrap gap-2 border-t border-[#152531]/8 pt-3.5 text-[11.5px] text-[#4c6070]">
               <span className="chip">Travel tier: {c.travel_tier}</span>
               <span className="chip">Companions: {c.companions}</span>
               <span className="chip">From {c.departure_city || "—"}</span>
@@ -287,23 +287,23 @@ export default function CaseDetailClient({ refCode }: { refCode: string }) {
           {/* documents */}
           <section className="card p-6">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-[15.5px] font-semibold text-[#2b211a]">Documents</h2>
-              <span className="font-mono text-[11px] text-[#6f5d4c]">{data.documents.filter((d: any) => d.status === "verified").length}/{data.documents.length} verified</span>
+              <h2 className="text-[15.5px] font-semibold text-[#152531]">Documents</h2>
+              <span className="font-mono text-[11px] text-[#4c6070]">{data.documents.filter((d: any) => d.status === "verified").length}/{data.documents.length} verified</span>
             </div>
             {requiredOpen > 0 && (
-              <p className="mt-3 rounded-xl border border-[#a0661a]/20 bg-[#a0661a]/[0.05] px-3.5 py-2 text-[11.5px] leading-relaxed text-[#6d4b20]">
+              <p className="mt-3 rounded-xl border border-[#96580f]/20 bg-[#96580f]/[0.05] px-3.5 py-2 text-[11.5px] leading-relaxed text-[#6b4a1c]">
                 {requiredOpen} required document{requiredOpen > 1 ? "s are" : " is"} not verified yet. Wait for the patient to upload or re-upload before promising a travel date.
               </p>
             )}
             <ul className="mt-4 space-y-2">
               {data.documents.map((d: any) => (
-                <li key={d.id} className={`rounded-2xl border px-4 py-3 ${d.status === "rejected" ? "border-[#aa4136]/25 bg-[#aa4136]/[0.03]" : "border-[#3a2c22]/8 bg-[#3a2c22]/[0.02]"}`}>
+                <li key={d.id} className={`rounded-2xl border px-4 py-3 ${d.status === "rejected" ? "border-[#aa4136]/25 bg-[#aa4136]/[0.03]" : "border-[#152531]/8 bg-[#152531]/[0.02]"}`}>
                   <div className="flex flex-wrap items-center gap-3">
                     <span className="min-w-0 flex-1">
-                      <span className="block text-[13px] font-medium text-[#2b211a]">
-                        {d.name} {!d.required && <span className="text-[11px] text-[#8d7a65]">(optional)</span>}
+                      <span className="block text-[13px] font-medium text-[#152531]">
+                        {d.name} {!d.required && <span className="text-[11px] text-[#5c7181]">(optional)</span>}
                       </span>
-                      <span className="mt-0.5 block text-[11px] text-[#7f6c58]">
+                      <span className="mt-0.5 block text-[11px] text-[#5b7080]">
                         {d.category}
                         {d.uploaded_at ? ` · uploaded ${fmt(d.uploaded_at)}` : " · not uploaded yet"}
                         {d.verified_by && d.status === "verified" ? ` · verified by ${d.verified_by}` : ""}
@@ -311,9 +311,9 @@ export default function CaseDetailClient({ refCode }: { refCode: string }) {
                     </span>
                     <span className={`rounded-full border px-2.5 py-0.5 text-[10.5px] font-medium ${
                       d.status === "verified" ? "border-[#b9502b]/35 bg-[#b9502b]/10 text-[#a5461f]"
-                      : d.status === "uploaded" ? "border-[#a0661a]/35 bg-[#a0661a]/10 text-[#a0661a]"
+                      : d.status === "uploaded" ? "border-[#96580f]/35 bg-[#96580f]/10 text-[#96580f]"
                       : d.status === "rejected" ? "border-[#aa4136]/35 bg-[#aa4136]/10 text-[#aa4136]"
-                      : "border-[#3a2c22]/12 text-[#6f5d4c]"
+                      : "border-[#152531]/12 text-[#4c6070]"
                     }`}>
                       {d.status}
                     </span>
@@ -339,7 +339,7 @@ export default function CaseDetailClient({ refCode }: { refCode: string }) {
                       </>
                     )}
                     {can("verify") && d.status === "pending" && (
-                      <span className="whitespace-nowrap text-[11px] text-[#9b8872]">awaiting patient upload</span>
+                      <span className="whitespace-nowrap text-[11px] text-[#687d8d]">awaiting patient upload</span>
                     )}
                   </div>
                   {d.status === "rejected" && (
@@ -367,7 +367,7 @@ export default function CaseDetailClient({ refCode }: { refCode: string }) {
                 </li>
               ))}
             </ul>
-            {!can("verify") && <p className="mt-3 text-[11.5px] text-[#8d7a65]">Your role ({role}) can view documents but cannot verify or reject them.</p>}
+            {!can("verify") && <p className="mt-3 text-[11.5px] text-[#5c7181]">Your role ({role}) can view documents but cannot verify or reject them.</p>}
           </section>
 
           {/* messages */}
@@ -380,15 +380,15 @@ export default function CaseDetailClient({ refCode }: { refCode: string }) {
               onSent={load}
               note={`Reply to ${c.patient_name.split(" ")[0]} as ${data.viewer.name}…`}
             />
-            <p className="mt-3 text-[11px] leading-relaxed text-[#8d7a65]">
+            <p className="mt-3 text-[11px] leading-relaxed text-[#5c7181]">
               You are writing to the patient in your own name. Do not give clinical advice or interpret results — route clinical questions to the treating surgeon.
             </p>
           </section>
 
           {/* notes */}
           <section className="card p-6">
-            <h2 className="text-[15.5px] font-semibold text-[#2b211a]">Internal coordinator notes</h2>
-            <p className="mt-1 text-[11.5px] text-[#8d7a65]">Visible to staff only — never sent to the patient.</p>
+            <h2 className="text-[15.5px] font-semibold text-[#152531]">Internal coordinator notes</h2>
+            <p className="mt-1 text-[11.5px] text-[#5c7181]">Visible to staff only — never sent to the patient.</p>
             {can("note") ? (
               <form onSubmit={addNote} className="mt-4">
                 <textarea
@@ -406,17 +406,17 @@ export default function CaseDetailClient({ refCode }: { refCode: string }) {
                 </div>
               </form>
             ) : (
-              <p className="mt-2 text-[12px] text-[#8d7a65]">Your role ({role}) cannot add notes.</p>
+              <p className="mt-2 text-[12px] text-[#5c7181]">Your role ({role}) cannot add notes.</p>
             )}
             <ul className="mt-4 space-y-3">
-              {data.notes.length === 0 && <li className="text-[12.5px] text-[#7f6c58]">No notes yet.</li>}
+              {data.notes.length === 0 && <li className="text-[12.5px] text-[#5b7080]">No notes yet.</li>}
               {data.notes.map((n: any) => (
-                <li key={n.id} className="rounded-2xl border border-[#3a2c22]/8 bg-[#3a2c22]/[0.02] px-4 py-3">
-                  <div className="flex items-center justify-between gap-3 text-[11px] text-[#7f6c58]">
-                    <span className="font-semibold text-[#5e4c3d]">{n.author}</span>
+                <li key={n.id} className="rounded-2xl border border-[#152531]/8 bg-[#152531]/[0.02] px-4 py-3">
+                  <div className="flex items-center justify-between gap-3 text-[11px] text-[#5b7080]">
+                    <span className="font-semibold text-[#415564]">{n.author}</span>
                     <span className="font-mono">{fmt(n.created_at)}</span>
                   </div>
-                  <p className="mt-1.5 whitespace-pre-wrap text-[13px] leading-relaxed text-[#33281f]">{n.body}</p>
+                  <p className="mt-1.5 whitespace-pre-wrap text-[13px] leading-relaxed text-[#1b2c38]">{n.body}</p>
                 </li>
               ))}
             </ul>
@@ -424,19 +424,19 @@ export default function CaseDetailClient({ refCode }: { refCode: string }) {
 
           {/* timeline */}
           <section className="card p-6">
-            <h2 className="text-[15.5px] font-semibold text-[#2b211a]">Timeline <span className="ml-1 text-[11px] font-normal text-[#8d7a65]">permanent</span></h2>
+            <h2 className="text-[15.5px] font-semibold text-[#152531]">Timeline <span className="ml-1 text-[11px] font-normal text-[#5c7181]">permanent</span></h2>
             <ol className="mt-4 space-y-0">
               {data.events.map((e: any, i: number, arr: any[]) => (
                 <li key={e.id} className="relative flex gap-3.5 pb-4 last:pb-0">
-                  {i < arr.length - 1 && <span className="absolute left-[4px] top-3 h-full w-px bg-[#3a2c22]/10" />}
-                  <span className={`relative mt-1.5 h-[9px] w-[9px] shrink-0 rounded-full ${i === 0 ? "bg-[#b9502b]" : "bg-[#3a2c22]/20"}`} />
+                  {i < arr.length - 1 && <span className="absolute left-[4px] top-3 h-full w-px bg-[#152531]/10" />}
+                  <span className={`relative mt-1.5 h-[9px] w-[9px] shrink-0 rounded-full ${i === 0 ? "bg-[#b9502b]" : "bg-[#152531]/20"}`} />
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-                      <span className="text-[13px] font-medium text-[#2b211a]">{e.title}</span>
-                      <span className="font-mono text-[10.5px] text-[#8d7a65]">{fmt(e.created_at)}</span>
+                      <span className="text-[13px] font-medium text-[#152531]">{e.title}</span>
+                      <span className="font-mono text-[10.5px] text-[#5c7181]">{fmt(e.created_at)}</span>
                     </div>
-                    {e.detail && <p className="mt-0.5 text-[12px] leading-relaxed text-[#6f5d4c]">{e.detail}</p>}
-                    <div className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.1em] text-[#9b8872]">{e.actor} · {e.type}</div>
+                    {e.detail && <p className="mt-0.5 text-[12px] leading-relaxed text-[#4c6070]">{e.detail}</p>}
+                    <div className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.1em] text-[#687d8d]">{e.actor} · {e.type}</div>
                   </div>
                 </li>
               ))}
@@ -448,15 +448,15 @@ export default function CaseDetailClient({ refCode }: { refCode: string }) {
         <div className="space-y-5">
           {/* payments */}
           <section className="card p-6">
-            <h2 className="text-[15.5px] font-semibold text-[#2b211a]">Payments</h2>
+            <h2 className="text-[15.5px] font-semibold text-[#152531]">Payments</h2>
             <ul className="mt-4 space-y-2.5">
               {data.payments.map((p: any) => (
-                <li key={p.id} className="rounded-2xl border border-[#3a2c22]/8 bg-[#3a2c22]/[0.02] px-4 py-3">
+                <li key={p.id} className="rounded-2xl border border-[#152531]/8 bg-[#152531]/[0.02] px-4 py-3">
                   <div className="flex items-center justify-between gap-3">
-                    <span className="text-[13px] font-medium text-[#2b211a]">{p.kind.replace(/_/g, " ")}</span>
-                    <span className="font-mono text-[13px] text-[#2b211a]">{usd(p.amount_usd)}</span>
+                    <span className="text-[13px] font-medium text-[#152531]">{p.kind.replace(/_/g, " ")}</span>
+                    <span className="font-mono text-[13px] text-[#152531]">{usd(p.amount_usd)}</span>
                   </div>
-                  <div className="mt-1 flex items-center justify-between gap-3 text-[11px] text-[#7f6c58]">
+                  <div className="mt-1 flex items-center justify-between gap-3 text-[11px] text-[#5b7080]">
                     <span>{p.provider} · <span className="font-mono">{p.reference}</span></span>
                     <span className="rounded-full border border-[#b9502b]/25 px-2 py-0.5 text-[10px] text-[#a5461f]">{p.status.replace(/_/g, " ")}</span>
                   </div>
@@ -468,26 +468,26 @@ export default function CaseDetailClient({ refCode }: { refCode: string }) {
           {/* refunds */}
           <section className="card p-6">
             <div className="flex items-center justify-between">
-              <h2 className="text-[15.5px] font-semibold text-[#2b211a]">Refunds</h2>
+              <h2 className="text-[15.5px] font-semibold text-[#152531]">Refunds</h2>
               <span className="chip"><Undo2 size={12} /> fixed order · incl. failed</span>
             </div>
-            {data.refunds.length === 0 && <p className="mt-3 text-[12.5px] text-[#7f6c58]">No refund requests on this case.</p>}
+            {data.refunds.length === 0 && <p className="mt-3 text-[12.5px] text-[#5b7080]">No refund requests on this case.</p>}
             <ul className="mt-4 space-y-3">
               {data.refunds.map((r: any) => {
                 const failed = r.status === "failed";
                 const i = flow.indexOf(r.status);
                 const stepIdx = failed ? flow.length - 2 : i;
                 return (
-                  <li key={r.id} className={`rounded-2xl border px-4 py-3.5 ${failed ? "border-[#aa4136]/25 bg-[#aa4136]/[0.03]" : "border-[#3a2c22]/8 bg-[#3a2c22]/[0.02]"}`}>
+                  <li key={r.id} className={`rounded-2xl border px-4 py-3.5 ${failed ? "border-[#aa4136]/25 bg-[#aa4136]/[0.03]" : "border-[#152531]/8 bg-[#152531]/[0.02]"}`}>
                     <div className="flex items-center justify-between gap-3">
-                      <span className="font-mono text-[13.5px] text-[#2b211a]">{usd(r.amount_usd)}</span>
-                      <span className={`rounded-full border px-2.5 py-0.5 font-mono text-[10.5px] ${failed ? "border-[#aa4136]/35 bg-[#aa4136]/10 text-[#8c3229]" : "border-[#a0661a]/30 bg-[#a0661a]/10 text-[#a0661a]"}`}>{r.status === "psp_submitted" ? "sent to partner" : r.status.replace(/_/g, " ")}</span>
+                      <span className="font-mono text-[13.5px] text-[#152531]">{usd(r.amount_usd)}</span>
+                      <span className={`rounded-full border px-2.5 py-0.5 font-mono text-[10.5px] ${failed ? "border-[#aa4136]/35 bg-[#aa4136]/10 text-[#8c3229]" : "border-[#96580f]/30 bg-[#96580f]/10 text-[#96580f]"}`}>{r.status === "psp_submitted" ? "sent to partner" : r.status.replace(/_/g, " ")}</span>
                     </div>
-                    <div className="mt-1 text-[12px] text-[#6f5d4c]">{r.reason}</div>
+                    <div className="mt-1 text-[12px] text-[#4c6070]">{r.reason}</div>
                     <div className="mt-3 flex items-center gap-1">
                       {flow.map((f, idx) => (
                         <div key={f} className="flex flex-1 items-center gap-1">
-                          <span className={`h-1.5 flex-1 rounded-full ${failed ? (idx <= 3 ? "bg-[#a0661a]" : "bg-[#aa4136]") : idx <= i ? "bg-[#a0661a]" : "bg-[#3a2c22]/10"}`} title={f} />
+                          <span className={`h-1.5 flex-1 rounded-full ${failed ? (idx <= 3 ? "bg-[#96580f]" : "bg-[#aa4136]") : idx <= i ? "bg-[#96580f]" : "bg-[#152531]/10"}`} title={f} />
                         </div>
                       ))}
                     </div>
@@ -497,7 +497,7 @@ export default function CaseDetailClient({ refCode }: { refCode: string }) {
                       </p>
                     )}
                     <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
-                      <span className="font-mono text-[10.5px] text-[#8d7a65]">refund #{r.id} · {fmt(r.requested_at)}</span>
+                      <span className="font-mono text-[10.5px] text-[#5c7181]">refund #{r.id} · {fmt(r.requested_at)}</span>
                       {can("transition") && !failed && r.status === "psp_submitted" && (
                         <div className="flex flex-wrap items-center gap-1.5">
                           <button
@@ -546,9 +546,9 @@ export default function CaseDetailClient({ refCode }: { refCode: string }) {
             </ul>
 
             {can("refund") ? (
-              <form onSubmit={requestRefund} className="mt-5 border-t border-[#3a2c22]/8 pt-4">
+              <form onSubmit={requestRefund} className="mt-5 border-t border-[#152531]/8 pt-4">
                 <div className="flex items-center justify-between">
-                  <div className="mono-label text-[#7f6c58]">Request a refund</div>
+                  <div className="mono-label text-[#5b7080]">Request a refund</div>
                   <span className="font-mono text-[11px] text-[#a5461f]">Refundable now {usd(refundable)}</span>
                 </div>
                 <div className="mt-2.5 grid grid-cols-[110px_1fr] gap-2.5">
@@ -567,26 +567,26 @@ export default function CaseDetailClient({ refCode }: { refCode: string }) {
                 <button type="submit" disabled={busy !== null || refundable <= 0} className="btn-ghost mt-2.5 w-full !py-2.5 !text-[12.5px] disabled:opacity-50">
                   {busy === "refund" ? <Loader2 size={13} className="animate-spin" /> : <Undo2 size={13} />} {refundable <= 0 ? "Nothing left to refund" : "Create refund request"}
                 </button>
-                <p className="mt-2 text-[11px] leading-relaxed text-[#8d7a65]">
+                <p className="mt-2 text-[11px] leading-relaxed text-[#5c7181]">
                   The request is checked against the refundable balance in one step. It starts as <span className="font-mono">requested</span> and can only
                   move forward through <span className="font-mono">finance review → approved → sent to partner → settled</span>, or <span className="font-mono">failed</span> if the payment partner rejects the payout.
                 </p>
               </form>
             ) : (
-              <p className="mt-4 border-t border-[#3a2c22]/8 pt-3 text-[11.5px] text-[#8d7a65]">Your role ({role}) cannot request refunds.</p>
+              <p className="mt-4 border-t border-[#152531]/8 pt-3 text-[11.5px] text-[#5c7181]">Your role ({role}) cannot request refunds.</p>
             )}
           </section>
 
           {/* ledger */}
           <section className="card p-6">
             <div className="flex items-center justify-between">
-              <h2 className="text-[15.5px] font-semibold text-[#2b211a]">Ledger</h2>
-              <span className="mono-label text-[#7f6c58]">permanent · double-entry</span>
+              <h2 className="text-[15.5px] font-semibold text-[#152531]">Ledger</h2>
+              <span className="mono-label text-[#5b7080]">permanent · double-entry</span>
             </div>
             <div className="scrollbar-thin mt-4 overflow-x-auto">
               <table className="w-full min-w-[420px] text-left text-[11.5px]">
                 <thead>
-                  <tr className="text-[10px] uppercase tracking-[0.1em] text-[#8d7a65]">
+                  <tr className="text-[10px] uppercase tracking-[0.1em] text-[#5c7181]">
                     <th className="pb-2 font-medium">Account</th>
                     <th className="pb-2 font-medium">Memo</th>
                     <th className="pb-2 text-right font-medium">Amount</th>
@@ -594,13 +594,13 @@ export default function CaseDetailClient({ refCode }: { refCode: string }) {
                 </thead>
                 <tbody>
                   {data.ledger.map((l: any) => (
-                    <tr key={l.id} className="border-t border-[#3a2c22]/6">
+                    <tr key={l.id} className="border-t border-[#152531]/6">
                       <td className="py-2.5 pr-2 align-top">
-                        <div className="font-mono text-[10.5px] text-[#5e4c3d]">{l.account}</div>
-                        <div className={`mt-0.5 inline-block rounded px-1.5 py-0.5 font-mono text-[9.5px] ${l.direction === "debit" ? "bg-[#a5461f]/10 text-[#a5461f]" : "bg-[#a0661a]/10 text-[#a0661a]"}`}>{l.direction}</div>
+                        <div className="font-mono text-[10.5px] text-[#415564]">{l.account}</div>
+                        <div className={`mt-0.5 inline-block rounded px-1.5 py-0.5 font-mono text-[9.5px] ${l.direction === "debit" ? "bg-[#a5461f]/10 text-[#a5461f]" : "bg-[#96580f]/10 text-[#96580f]"}`}>{l.direction}</div>
                       </td>
-                      <td className="py-2.5 pr-2 align-top text-[#6f5d4c]">{l.memo}</td>
-                      <td className="whitespace-nowrap py-2.5 text-right align-top font-mono text-[#2b211a]">{usd(l.amount_usd)}</td>
+                      <td className="py-2.5 pr-2 align-top text-[#4c6070]">{l.memo}</td>
+                      <td className="whitespace-nowrap py-2.5 text-right align-top font-mono text-[#152531]">{usd(l.amount_usd)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -610,11 +610,11 @@ export default function CaseDetailClient({ refCode }: { refCode: string }) {
 
           {/* privacy */}
           <section className="card p-6">
-            <h2 className="text-[15.5px] font-semibold text-[#2b211a]">Privacy & data rights</h2>
-            <div className="mt-3 space-y-2 text-[12.5px] text-[#5a493b]">
-              <div className="flex justify-between gap-3"><span className="text-[#7f6c58]">Consent</span><span>{data.consents[0]?.version ?? "—"} · {data.consents[0] ? fmt(data.consents[0].granted_at) : "—"}</span></div>
-              <div className="flex justify-between gap-3"><span className="text-[#7f6c58]">Purposes</span><span className="max-w-[70%] text-right">{data.consents[0]?.purposes ?? "—"}</span></div>
-              <div className="flex justify-between gap-3"><span className="text-[#7f6c58]">Patient contact</span><span className="font-mono text-[11px]">{c.email} · {c.phone}</span></div>
+            <h2 className="text-[15.5px] font-semibold text-[#152531]">Privacy & data rights</h2>
+            <div className="mt-3 space-y-2 text-[12.5px] text-[#3c5060]">
+              <div className="flex justify-between gap-3"><span className="text-[#5b7080]">Consent</span><span>{data.consents[0]?.version ?? "—"} · {data.consents[0] ? fmt(data.consents[0].granted_at) : "—"}</span></div>
+              <div className="flex justify-between gap-3"><span className="text-[#5b7080]">Purposes</span><span className="max-w-[70%] text-right">{data.consents[0]?.purposes ?? "—"}</span></div>
+              <div className="flex justify-between gap-3"><span className="text-[#5b7080]">Patient contact</span><span className="font-mono text-[11px]">{c.email} · {c.phone}</span></div>
             </div>
             {role === "admin" ? (
               <button type="button" onClick={erase} disabled={busy !== null || c.patient_name === "[erased]"} className="btn-danger mt-4 w-full !rounded-xl !py-2.5 !text-[12.5px] disabled:opacity-40">
@@ -622,25 +622,25 @@ export default function CaseDetailClient({ refCode }: { refCode: string }) {
                 {c.patient_name === "[erased]" ? "Identifiers already erased" : "Process erasure request"}
               </button>
             ) : (
-              <p className="mt-4 text-[11.5px] leading-relaxed text-[#8d7a65]">Only an admin can process erasure. Export is available to every role that can read the case.</p>
+              <p className="mt-4 text-[11.5px] leading-relaxed text-[#5c7181]">Only an admin can process erasure. Export is available to every role that can read the case.</p>
             )}
-            <p className="mt-3 text-[11px] leading-relaxed text-[#8d7a65]">
+            <p className="mt-3 text-[11px] leading-relaxed text-[#5c7181]">
               Erasure replaces name, contact and free-text notes with a pseudonym, removes messages, then writes an erasure
               entry to the audit log. Financial entries remain under the case reference.
             </p>
           </section>
 
           {/* capabilities, decided by the server for this viewer */}
-          <section className="rounded-2xl border border-[#3a2c22]/8 bg-[#3a2c22]/[0.02] p-4">
-            <div className="mono-label text-[#7f6c58]">What you can do here</div>
+          <section className="rounded-2xl border border-[#152531]/8 bg-[#152531]/[0.02] p-4">
+            <div className="mono-label text-[#5b7080]">What you can do here</div>
             <div className="mt-2 flex flex-wrap gap-1.5">
               {(Object.keys(CAP) as CapKey[]).map((k) => (
-                <span key={k} className={`rounded-full border px-2.5 py-0.5 text-[10.5px] ${can(k) ? "border-[#b9502b]/30 bg-[#b9502b]/10 text-[#a5461f]" : "border-[#3a2c22]/8 text-[#9b8872] line-through"}`}>
+                <span key={k} className={`rounded-full border px-2.5 py-0.5 text-[10.5px] ${can(k) ? "border-[#b9502b]/30 bg-[#b9502b]/10 text-[#a5461f]" : "border-[#152531]/8 text-[#687d8d] line-through"}`}>
                   {CAP_LABEL[k]}
                 </span>
               ))}
             </div>
-            <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-[#7f6c58]">
+            <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-[#5b7080]">
               <span className="inline-flex items-center gap-1"><Download size={11} /> export record: allowed</span>
               <span className="inline-flex items-center gap-1"><ChevronRight size={11} /> signed in as {data.viewer.name} ({role})</span>
             </div>

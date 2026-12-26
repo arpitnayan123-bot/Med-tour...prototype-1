@@ -9,8 +9,8 @@ export default function NotFound() {
         <span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl border border-[#b9502b]/30 bg-[#b9502b]/10 text-[#a5461f]">
           <FileQuestion size={21} />
         </span>
-        <h1 className="font-display mt-5 text-[40px] leading-none text-[#2b211a]">This page isn't in the file.</h1>
-        <p className="mx-auto mt-3 max-w-[380px] text-[14px] leading-relaxed text-[#5a493b]">
+        <h1 className="font-display mt-5 text-[40px] leading-none text-[#152531]">This page isn't in the file.</h1>
+        <p className="mx-auto mt-3 max-w-[380px] text-[14px] leading-relaxed text-[#3c5060]">
           The link may have expired, or the care request reference and private token don't match. For your privacy we don't reveal
           which one. Check your confirmation message, or start a new care plan.
         </p>

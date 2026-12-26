@@ -121,7 +121,7 @@ export const CORRIDORS: Corridor[] = [
     visaFeeUsd: 150,
     fxCapPct: 1.5,
     languages: ["English", "Arabic"],
-    accent: "#a0661a",
+    accent: "#96580f",
     summary: "High-acuity, family-funded demand with a strong preference for cardiac and joint replacement packages.",
     dataPoint: "Iraq is the largest non-Bangladesh source: 30,989 arrivals in 2025. Regional demand softened 25–30% in early 2026.",
     visa: {
@@ -151,7 +151,7 @@ export const CORRIDORS: Corridor[] = [
     visaFeeUsd: 130,
     fxCapPct: 1.5,
     languages: ["English", "Russian"],
-    accent: "#7c7a4a",
+    accent: "#3f7a68",
     summary: "Sponsor- and agency-funded cardiac and orthopaedic demand, with strong value sensitivity and Russian-language support needs.",
     dataPoint: "Uzbekistan sent 13,699 and Turkmenistan 10,231 medical travellers to India in 2025.",
     visa: {
@@ -181,7 +181,7 @@ export const CORRIDORS: Corridor[] = [
     visaFeeUsd: 80,
     fxCapPct: 1.5,
     languages: ["English", "Bengali", "Hindi"],
-    accent: "#5f7a4a",
+    accent: "#3b7a66",
     summary: "Large, price-sensitive volume corridor. Best used as a cash-flow bridge and a proof of operational throughput, not the whole thesis.",
     dataPoint: "Bangladesh fell 32.6% in 2025 to 325,127 arrivals but remains India's largest single source market.",
     visa: {

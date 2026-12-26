@@ -107,49 +107,50 @@ export default function LandingPage() {
 
       {/* ============================================================ HERO */}
       <section className="relative overflow-hidden">
-        {/* Warm-paper stage with a powder-sky bloom. The organ film emerges
-            straight from the top of the page on the right (above the copy on
-            phones and tablets) as an unboxed, masked wash — never a card and
-            never behind the words. HeroBackdrop swaps the film for the poster
-            below 1024px and for reduced-motion visitors. */}
+        {/* Powder-blue stage with a sunrise warmth on the copy side and a sky
+            bloom behind the organ film. On phones and tablets the film spans
+            the full width below the nav with breathing room, the copy follows.
+            On desktop the copy is centred in the left column while the film
+            hangs from just under the nav, larger and masked into the paper. The
+            film is unboxed — never a card, never behind the words. */}
         <div className="hero-stage relative isolate overflow-hidden">
-          <div className="hero-stage-main relative z-10 mx-auto grid w-full max-w-[1240px] grid-cols-1 lg:grid-cols-[1.04fr_0.96fr] lg:items-center lg:gap-8 lg:px-8">
+          <div className="hero-stage-main relative z-10 mx-auto grid w-full max-w-[1240px] grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-8 lg:px-8 xl:grid-cols-[0.82fr_1.18fr]">
             <div className="hero-visual order-1 lg:order-2">
               <HeroBackdrop />
             </div>
 
-            <div className="hero-copy order-2 px-5 pb-8 pt-1 sm:px-8 sm:pb-10 lg:order-1 lg:px-0 lg:py-0">
+            <div className="hero-copy order-2 px-5 pb-12 pt-4 sm:px-8 sm:pb-14 lg:order-1 lg:px-0 lg:py-0">
               <div className="animate-fade-up">
-                <div className="inline-flex items-center gap-2.5 rounded-full border border-[#3a2c22]/12 bg-white/50 py-1.5 pl-3 pr-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_10px_22px_-20px_rgba(74,46,24,0.4)] backdrop-blur-md">
+                <div className="inline-flex items-center gap-2.5 rounded-full border border-white/70 bg-white/55 py-1.5 pl-3 pr-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_12px_26px_-22px_rgba(10,38,60,0.5)] backdrop-blur-md">
                   <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-[#b9502b] shadow-[0_0_0_3px_rgba(185,80,43,0.16)]" />
-                  <span className="text-[12.5px] font-medium text-[#5a493b]">Trusted medical travel, coordinated end to end</span>
+                  <span className="text-[12px] font-medium tracking-[0.005em] text-[#3c5060]">Trusted medical travel, coordinated end to end</span>
                 </div>
 
-                <h1 className="font-display mt-7 max-w-[600px] text-[54px] leading-[0.94] tracking-[-0.025em] text-[#2b211a] sm:text-[70px] lg:text-[64px] xl:text-[78px]">
+                <h1 className="hero-title mt-7 max-w-[600px] text-[#152531]">
                   The operating system for <span className="text-gradient italic">trusted medical travel.</span>
                 </h1>
 
-                <p className="mt-6 max-w-[540px] text-[16px] leading-[1.72] text-[#5a493b] sm:text-[17px]">
+                <p className="lede mt-6 max-w-[500px]">
                   Nexura turns one international care enquiry into a coordinated journey — an itemised quote, clinical review,
                   visa file, payments through a licensed partner, and follow-up — inside one secure care file.
                 </p>
 
-                <div className="mt-8 flex flex-wrap items-center gap-3">
-                  <Link href="/book" className="btn-primary !px-6 !py-3.5 !text-[15px]">
+                <div className="mt-7 flex flex-wrap items-center gap-3 sm:mt-8">
+                  <Link href="/book" className="btn-primary btn-lg">
                     Plan my care <ArrowRight size={17} strokeWidth={2.4} />
                   </Link>
-                  <a href="#platform" className="btn-ghost !px-6 !py-3.5 !text-[15px]">
+                  <a href="#platform" className="btn-ghost btn-lg">
                     See the platform
                   </a>
-                  <Link href="/staff/login" className="group px-2 text-[13.5px] font-semibold text-[#9c3f1d] underline-offset-4 hover:text-[#7e3114] hover:underline">
+                  <Link href="/staff/login" className="group px-1 text-[13px] font-semibold text-[#9c3f1d] underline-offset-4 hover:text-[#7e3114] hover:underline">
                     Open the staff console <span className="inline-block transition-transform duration-200 group-hover:translate-x-0.5">→</span>
                   </Link>
                 </div>
 
-                <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2.5">
+                <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2.5 sm:mt-7">
                   {["10% flat fee on your hospital quote", "Refundable $500 booking hold", "One care team, from enquiry to follow-up"].map((t) => (
-                    <span key={t} className="inline-flex items-center gap-1.5 text-[12.5px] text-[#5a493b]">
-                      <BadgeCheck size={14} className="text-[#b9502b]" /> {t}
+                    <span key={t} className="inline-flex items-center gap-1.5 text-[12px] font-medium tracking-[0.002em] text-[#3c5060]">
+                      <BadgeCheck size={14} className="shrink-0 text-[#b9502b]" /> {t}
                     </span>
                   ))}
                 </div>
@@ -157,15 +158,23 @@ export default function LandingPage() {
             </div>
           </div>
 
-          {/* editorial ticker — warm glass strip, same paper tone as the page */}
-          <div className="relative z-10 border-y border-[#3a2c22]/10 bg-[#fbf7ee]/55 py-3.5 text-[#5a493b] backdrop-blur-xl">
+          {/* editorial ticker — blue-white glass strip, the same paper as the page */}
+          <div className="relative z-10 border-y border-[#152531]/[0.08] bg-white/40 py-4 text-[#3c5060] backdrop-blur-xl">
             <div className="marquee-mask flex">
-              <div className="marquee-track flex items-center gap-7 pr-7 font-mono text-[10.5px] uppercase tracking-[0.2em]">
-                {[...TICKER, ...TICKER].map((t, i) => (
-                  <span key={`${t}-${i}`} className="flex shrink-0 items-center gap-7">
-                    <span>{t}</span>
-                    <span aria-hidden className="text-[#b9502b]">/</span>
-                  </span>
+              <div className="marquee-track flex w-max">
+                {[0, 1].map((half) => (
+                  <div
+                    key={half}
+                    aria-hidden={half === 1 ? true : undefined}
+                    className="flex shrink-0 items-center gap-9 pr-9 font-mono text-[10px] font-medium uppercase tracking-[0.22em]"
+                  >
+                    {TICKER.map((t) => (
+                      <span key={`${half}-${t}`} className="flex shrink-0 items-center gap-9">
+                        <span>{t}</span>
+                        <span aria-hidden className="text-[#b9502b]">/</span>
+                      </span>
+                    ))}
+                  </div>
                 ))}
               </div>
             </div>
@@ -174,44 +183,44 @@ export default function LandingPage() {
       </section>
 
       {/* ============================================================ PROBLEM */}
-      <section className="relative mx-auto max-w-[1240px] px-5 py-20 sm:px-8 sm:py-28">
-        <div className="max-w-[760px]">
+      <section className="relative mx-auto max-w-[1240px] px-5 py-24 sm:px-8 sm:py-32">
+        <div className="max-w-[780px]">
           <div className="mono-label text-[#a5461f]">01 · Why this exists</div>
-          <h2 className="font-display mt-4 text-[42px] leading-[1.02] text-[#2b211a] sm:text-[56px]">
-            Medical travel runs on trust. Today it runs on <span className="italic text-[#a0661a]">screenshots.</span>
+          <h2 className="display-section mt-5 text-[#152531]">
+            Medical travel runs on trust. Today it runs on <span className="italic text-[#96580f]">screenshots.</span>
           </h2>
-          <p className="mt-5 max-w-[640px] text-[15.5px] leading-relaxed text-[#5a493b]">
+          <p className="lede mt-6 max-w-[640px]">
             India received 5.07 lakh medical travellers in 2025 and the market is projected to grow from $26.95B in 2026 to
             $77.40B by 2035. Yet the patient journey is still coordinated through personal phones, forwarded PDFs and
             untraceable payments. That gap is the product.
           </p>
         </div>
 
-        <div className="mt-12 grid gap-5 md:grid-cols-3">
+        <div className="mt-14 grid gap-5 md:grid-cols-3">
           {PROBLEMS.map((p, i) => (
-            <div key={p.n} className="card card-hover relative overflow-hidden p-7">
+            <div key={p.n} className="card card-hover relative overflow-hidden p-7 sm:p-8">
               <div className="flex items-center justify-between gap-3">
-                <span className="font-mono text-[11px] tracking-[0.14em] text-[#a5461f]">/ {p.n}</span>
+                <span className="font-mono text-[10.5px] font-medium tracking-[0.16em] text-[#a5461f]">/ {p.n}</span>
                 {i === 1 && <span className="stamp -rotate-2">the trust gap</span>}
               </div>
-              <h3 className="font-display relative mt-8 max-w-[270px] text-[31px] leading-[1.03] text-[#2b211a]">{p.title}</h3>
-              <p className="relative mt-3 text-[14px] leading-relaxed text-[#6b5948]">{p.body}</p>
+              <h3 className="font-display relative mt-8 max-w-[270px] text-[31px] leading-[1.04] text-[#152531]">{p.title}</h3>
+              <p className="relative mt-3.5 text-[13.5px] leading-[1.7] text-[#4c6070]">{p.body}</p>
             </div>
           ))}
         </div>
       </section>
 
       {/* ============================================================ JOURNEY */}
-      <section id="journey" className="band-warm relative border-y border-[#3a2c22]/12 py-20 sm:py-28">
+      <section id="journey" className="band-warm relative border-y border-[#152531]/[0.08] py-24 sm:py-32">
         <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-[640px]">
               <div className="mono-label text-[#a5461f]">02 · The patient journey</div>
-              <h2 className="font-display mt-4 text-[42px] leading-[1.02] text-[#2b211a] sm:text-[56px]">
+              <h2 className="display-section mt-5 text-[#152531]">
                 Seven stages. One continuous file.
               </h2>
             </div>
-            <p className="max-w-[360px] text-[14px] leading-relaxed text-[#6f5d4c]">
+            <p className="max-w-[380px] text-[14px] leading-[1.72] text-[#4c6070]">
               Tap a stage to see what the patient sees, what Nexura does, what the hospital does — and the exact entry
               written to the permanent history.
             </p>
@@ -219,8 +228,8 @@ export default function LandingPage() {
           <div className="mt-12">
             <JourneyRail />
           </div>
-          <div className="mt-8 flex justify-end">
-            <Link href="/book" className="btn-primary">
+          <div className="mt-9 flex justify-end">
+            <Link href="/book" className="btn-primary btn-md">
               Experience it as a patient <ArrowRight size={16} />
             </Link>
           </div>
@@ -228,13 +237,13 @@ export default function LandingPage() {
       </section>
 
       {/* ============================================================ PLATFORM */}
-      <section id="platform" className="relative mx-auto max-w-[1240px] px-5 py-20 sm:px-8 sm:py-28">
-        <div className="max-w-[760px]">
+      <section id="platform" className="relative mx-auto max-w-[1240px] px-5 py-24 sm:px-8 sm:py-32">
+        <div className="max-w-[780px]">
           <div className="mono-label text-[#a5461f]">03 · The platform</div>
-          <h2 className="font-display mt-4 text-[42px] leading-[1.02] text-[#2b211a] sm:text-[56px]">
+          <h2 className="display-section mt-5 text-[#152531]">
             Five parts. <span className="italic text-[#a5461f]">Every one of them runs here.</span>
           </h2>
-          <p className="mt-5 max-w-[640px] text-[15.5px] leading-relaxed text-[#5a493b]">
+          <p className="lede mt-6 max-w-[640px]">
             The blueprint narrows a 123-screen catalogue to a 22-screen pilot. This prototype implements the same five
             working parts, so every claim on this page maps to running code.
           </p>
@@ -244,27 +253,27 @@ export default function LandingPage() {
         </div>
 
         {/* engineering under the hood */}
-        <div className="mt-16 grid gap-8 lg:grid-cols-[1fr_1.05fr] lg:items-center">
+        <div className="mt-20 grid gap-10 lg:grid-cols-[1fr_1.05fr] lg:items-center">
           <div className="flex flex-col justify-center">
-            <div className="mono-label text-[#a0661a]">Under the hood</div>
-            <h3 className="font-display mt-4 text-[38px] leading-[1.04] text-[#2b211a] sm:text-[46px]">
+            <div className="mono-label text-[#96580f]">Under the hood</div>
+            <h3 className="display-sub mt-5 text-[#152531]">
               A demo is a feature. <br />
-              <span className="italic text-[#a0661a]">A product is a set of rules.</span>
+              <span className="italic text-[#96580f]">A product is a set of rules.</span>
             </h3>
-            <p className="mt-5 max-w-[480px] text-[15px] leading-relaxed text-[#5a493b]">
+            <p className="lede mt-5 max-w-[500px]">
               Every screen is backed by rules the database and the API enforce — not by copy on a slide. Three examples
               from the running codebase:
             </p>
-            <ul className="mt-7 space-y-4">
+            <ul className="mt-8 space-y-5">
               {[
                 ["Money follows one fixed order", "A refund cannot skip finance review, cannot exceed what was paid (checked in one transaction), and cannot alter the ledger. A failed payout reverses its own entry."],
                 ["History cannot be rewritten", "The database refuses edits or deletions on the audit trail, case history and ledger. Each record carries a fingerprint of the one before it, so a single edited row is caught and shown in the console."],
                 ["Retrying cannot duplicate a case", "Every booking carries a one-time key, prices are recalculated on the server, and an out-of-date stage change is refused instead of overwriting a colleague's work."],
               ].map(([t, d]) => (
-                <li key={t} className="flex gap-3.5 border-t border-[#3a2c22]/10 pt-4">
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#a0661a]" />
-                  <span className="text-[13.5px] leading-relaxed text-[#5a493b]">
-                    <b className="font-semibold text-[#2b211a]">{t}.</b> {d}
+                <li key={t} className="flex gap-3.5 border-t border-[#152531]/[0.08] pt-4">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#96580f]" />
+                  <span className="text-[13.5px] leading-[1.7] text-[#3c5060]">
+                    <b className="font-semibold text-[#152531]">{t}.</b> {d}
                   </span>
                 </li>
               ))}
@@ -272,11 +281,11 @@ export default function LandingPage() {
           </div>
 
           <div className="ink-panel overflow-hidden">
-            <div className="flex items-center justify-between gap-3 border-b border-[#f5e7d2]/10 px-5 py-3.5">
-              <span className="mono-label !text-[9.5px] text-[#efb083]">What the database enforces</span>
-              <span className="font-mono text-[10.5px] tracking-[0.08em] text-[#b9a288]">schema v3 · SQLite</span>
+            <div className="flex items-center justify-between gap-3 border-b border-[#d9e7f1]/10 px-5 py-4">
+              <span className="mono-label text-[#efb083]">What the database enforces</span>
+              <span className="font-mono text-[10.5px] tracking-[0.08em] text-[#93a8b7]">schema v3 · SQLite</span>
             </div>
-            <pre className="scrollbar-thin overflow-x-auto px-5 py-5 font-mono text-[12px] leading-[1.78] text-[#e9dcc7]">
+            <pre className="scrollbar-thin overflow-x-auto px-5 py-5 font-mono text-[12px] leading-[1.78] text-[#d5e3ee]">
               <code>{`-- Append-only: history cannot be edited, even by a bug
 CREATE TRIGGER audit_log_no_update
 BEFORE UPDATE ON audit_log
@@ -302,7 +311,7 @@ WHERE c.org_id = ?      // other org = 404, not 403
 -- Pricing: server recomputes, never trusts client
 const quote = computeQuote(input);`}</code>
             </pre>
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 border-t border-[#f5e7d2]/10 px-5 py-4 font-mono text-[10.5px] tracking-[0.08em] text-[#bba58c]">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 border-t border-[#d9e7f1]/10 px-5 py-4 font-mono text-[10.5px] tracking-[0.08em] text-[#9db1bf]">
               <span className="text-[#efb083]">✓ 5 parts running</span>
               <span>✓ tamper-evident audit trail</span>
               <span>✓ balanced ledger</span>
@@ -316,16 +325,16 @@ const quote = computeQuote(input);`}</code>
       </section>
 
       {/* ============================================================ CORRIDORS */}
-      <section id="corridors" className="band-warm relative border-y border-[#3a2c22]/12 py-20 sm:py-28">
+      <section id="corridors" className="band-warm relative border-y border-[#152531]/[0.08] py-24 sm:py-32">
         <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-[640px]">
               <div className="mono-label text-[#a5461f]">04 · Corridors</div>
-              <h2 className="font-display mt-4 text-[42px] leading-[1.02] text-[#2b211a] sm:text-[56px]">
+              <h2 className="display-section mt-5 text-[#152531]">
                 One corridor to prove it. Six to scale it.
               </h2>
             </div>
-            <p className="max-w-[380px] text-[14px] leading-relaxed text-[#6f5d4c]">
+            <p className="max-w-[380px] text-[14px] leading-[1.72] text-[#4c6070]">
               The pilot starts with East Africa into Bengaluru and Chennai. Every corridor carries its own dated visa rules,
               travel economics and language support.
             </p>
@@ -335,32 +344,32 @@ const quote = computeQuote(input);`}</code>
             {CORRIDORS.map((c, i) => (
               <div key={c.id} className={`card card-hover relative overflow-hidden p-6 ${i === 0 ? "!border-[#b9502b]/45" : ""}`}>
                 {i === 0 && (
-                  <div className="absolute right-5 top-5 rounded-full bg-gradient-to-b from-[#c65a32] to-[#a8441f] px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-[0.08em] text-[#fdf8ee]">PILOT</div>
+                  <div className="absolute right-5 top-5 rounded-full bg-gradient-to-b from-[#c65a32] to-[#a8441f] px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-[0.08em] text-[#f9fcfe]">PILOT</div>
                 )}
                 <div className="flex items-center gap-2.5">
                   <span className="h-2.5 w-2.5 rounded-full" style={{ background: c.accent }} />
-                  <h3 className="font-display text-[28px] leading-none text-[#2b211a]">{c.name}</h3>
+                  <h3 className="font-display text-[28px] leading-none text-[#152531]">{c.name}</h3>
                 </div>
-                <div className="mt-2 font-mono text-[10.5px] tracking-[0.08em] text-[#8d7a65]">{c.short}</div>
-                <p className="mt-4 min-h-[72px] text-[13px] leading-relaxed text-[#5a493b]">{c.summary}</p>
-                <div className="mt-5 grid grid-cols-2 gap-3 border-t border-[#3a2c22]/10 pt-4">
+                <div className="mt-2 font-mono text-[10.5px] tracking-[0.08em] text-[#5c7181]">{c.short}</div>
+                <p className="mt-4 min-h-[72px] text-[13px] leading-[1.68] text-[#3c5060]">{c.summary}</p>
+                <div className="mt-5 grid grid-cols-2 gap-3 border-t border-[#152531]/[0.08] pt-4">
                   <div>
-                    <div className="mono-label !text-[9.5px] text-[#8d7a65]">Typical quote</div>
-                    <div className="mt-1 text-[15px] font-semibold text-[#2b211a]">{usd(c.typicalQuoteUsd)}</div>
+                    <div className="mono-label text-[#5c7181]">Typical quote</div>
+                    <div className="mt-1 text-[15px] font-semibold text-[#152531]">{usd(c.typicalQuoteUsd)}</div>
                   </div>
                   <div>
-                    <div className="mono-label !text-[9.5px] text-[#8d7a65]">Visa</div>
+                    <div className="mono-label text-[#5c7181]">Visa</div>
                     <div className="mt-1 text-[13px] font-semibold text-[#a5461f]">{c.visa.required ? c.visa.type : "Not required"}</div>
                   </div>
                 </div>
-                <div className="mt-4 flex items-start gap-2 rounded-xl border border-[#3a2c22]/10 bg-[#3a2c22]/[0.045] px-3 py-2.5">
-                  <Waypoints size={13} className="mt-0.5 shrink-0 text-[#a0661a]" />
-                  <p className="text-[11.5px] leading-relaxed text-[#6b5948]">{c.dataPoint}</p>
+                <div className="mt-4 flex items-start gap-2 rounded-xl border border-[#152531]/[0.08] bg-[#152531]/[0.035] px-3 py-2.5">
+                  <Waypoints size={13} className="mt-0.5 shrink-0 text-[#96580f]" />
+                  <p className="text-[11.5px] leading-[1.65] text-[#465a6a]">{c.dataPoint}</p>
                 </div>
               </div>
             ))}
           </div>
-          <p className="mt-5 text-[11.5px] leading-relaxed text-[#8d7a65]">
+          <p className="mt-5 max-w-[720px] text-[11.5px] leading-relaxed text-[#5c7181]">
             Corridor facts come from the v2.0 source register (S-01 to S-15), accessed 22 Dec 2026. Typical quote values are
             illustrative planning figures, not offers.
           </p>
@@ -368,35 +377,35 @@ const quote = computeQuote(input);`}</code>
       </section>
 
       {/* ============================================================ PRICING */}
-      <section id="pricing" className="relative mx-auto max-w-[1240px] px-5 py-20 sm:px-8 sm:py-28">
+      <section id="pricing" className="relative mx-auto max-w-[1240px] px-5 py-24 sm:px-8 sm:py-32">
         <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
           <div>
             <div className="mono-label text-[#a5461f]">05 · Transparent pricing</div>
-            <h2 className="font-display mt-4 text-[42px] leading-[1.02] text-[#2b211a] sm:text-[56px]">
-              The quote is the <span className="italic text-[#a0661a]">product.</span>
+            <h2 className="display-section mt-5 text-[#152531]">
+              The quote is the <span className="italic text-[#96580f]">product.</span>
             </h2>
-            <p className="mt-5 max-w-[480px] text-[15px] leading-relaxed text-[#5a493b]">
+            <p className="lede mt-6 max-w-[480px]">
               Patients see every rupee of the journey before they commit: the hospital's published package, Nexura's 10%
               coordination fee, travel at cost plus 6%, visa fees, and a currency reserve that is capped at 1.5% and refunded
               if unused. The hospital's 10% partner commission is disclosed but never added to the patient's total.
             </p>
-            <div className="mt-8 grid gap-3 sm:grid-cols-2">
+            <div className="mt-9 grid gap-3 sm:grid-cols-2">
               {[
                 { icon: Stethoscope, t: "Procedure packages", d: "Cardiac & orthopaedic, four hospitals, named surgeons" },
                 { icon: Plane, t: "Travel & stay", d: "Two tiers, companions, airport pickup, hotel near the hospital" },
                 { icon: FileCheck2, t: "Visa & documents", d: "Dated rules, checklist, a human check on every document" },
                 { icon: Banknote, t: "Payments", d: "Licensed payment partner, permanent records, traceable refunds" },
               ].map((x) => (
-                <div key={x.t} className="rounded-2xl border border-[#3a2c22]/10 bg-[#fbf7ee]/55 p-4">
+                <div key={x.t} className="rounded-2xl border border-[#152531]/[0.08] bg-[#f7fbfd]/70 p-4">
                   <span className="grid h-9 w-9 place-items-center rounded-xl border border-[#b9502b]/20 bg-[#b9502b]/[0.07] text-[#a5461f]">
                     <x.icon size={16} />
                   </span>
-                  <div className="mt-3 text-[13.5px] font-semibold text-[#2b211a]">{x.t}</div>
-                  <div className="mt-1 text-[12px] leading-relaxed text-[#75624f]">{x.d}</div>
+                  <div className="mt-3 text-[13.5px] font-semibold text-[#152531]">{x.t}</div>
+                  <div className="mt-1 text-[12px] leading-[1.65] text-[#566b7b]">{x.d}</div>
                 </div>
               ))}
             </div>
-            <Link href="/book" className="btn-primary mt-8">
+            <Link href="/book" className="btn-primary btn-md mt-9">
               Build a live quote <ArrowRight size={16} />
             </Link>
           </div>
@@ -406,10 +415,10 @@ const quote = computeQuote(input);`}</code>
             <div className="flex items-start justify-between gap-4">
               <div>
                 <div className="mono-label text-[#a5461f]">Example · calculated live</div>
-                <h3 className="font-display mt-2 text-[25px] leading-[1.05] text-[#2b211a]">
+                <h3 className="font-display mt-2.5 text-[25px] leading-[1.06] text-[#152531]">
                   CABG at {EXAMPLE.hospitalName.replace("Vaidya Institute of Cardiac Sciences", "Vaidya Cardiac")}, Bengaluru
                 </h3>
-                <p className="mt-1.5 text-[12.5px] text-[#75624f]">East Africa corridor · Essential travel · 1 companion</p>
+                <p className="mt-2 text-[12.5px] text-[#566b7b]">East Africa corridor · Essential travel · 1 companion</p>
               </div>
               <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl border border-[#aa4136]/25 bg-[#aa4136]/[0.07] text-[#aa4136]">
                 <HeartPulse size={19} />
@@ -418,12 +427,12 @@ const quote = computeQuote(input);`}</code>
 
             <div className="mt-6">
               {EXAMPLE.lines.map((l) => (
-                <div key={l.key} className={`flex items-start justify-between gap-6 border-t border-dashed border-[#3a2c22]/16 py-3.5 ${l.kind === "info" ? "opacity-60" : ""}`}>
+                <div key={l.key} className={`flex items-start justify-between gap-6 border-t border-dashed border-[#152531]/[0.14] py-3.5 ${l.kind === "info" ? "opacity-60" : ""}`}>
                   <div>
-                    <div className="text-[13.5px] font-semibold text-[#3c2f25]">{l.label}</div>
-                    <div className="mt-0.5 text-[11.5px] leading-relaxed text-[#8d7a65]">{l.detail}</div>
+                    <div className="text-[13.5px] font-semibold text-[#22343f]">{l.label}</div>
+                    <div className="mt-0.5 text-[11.5px] leading-relaxed text-[#5c7181]">{l.detail}</div>
                   </div>
-                  <div className="whitespace-nowrap font-mono text-[13px] text-[#2b211a]">
+                  <div className="whitespace-nowrap font-mono text-[13px] text-[#152531]">
                     {l.kind === "info" ? "included" : usd(l.amountUsd)}
                   </div>
                 </div>
@@ -432,30 +441,30 @@ const quote = computeQuote(input);`}</code>
 
             <div className="flex items-end justify-between gap-4 border-t border-[#b9502b]/40 pt-5">
               <div>
-                <div className="mono-label text-[#8d7a65]">Total, all-in</div>
-                <div className="mt-1 text-[12px] text-[#75624f]">
+                <div className="mono-label text-[#5c7181]">Total, all-in</div>
+                <div className="mt-1.5 text-[12px] text-[#566b7b]">
                   Refundable hold today {usd(EXAMPLE.dueNowUsd)} · demo
                 </div>
               </div>
               <div className="text-right">
-                <div className="font-display text-[50px] leading-none text-[#2b211a]">{usd(EXAMPLE.totalUsd)}</div>
-                <div className="mt-1 font-mono text-[11px] text-[#a5461f]">Currency reserve capped at {EXAMPLE.fxCapPct}%</div>
+                <div className="font-display text-[50px] leading-none text-[#152531]">{usd(EXAMPLE.totalUsd)}</div>
+                <div className="mt-1.5 font-mono text-[10.5px] font-medium tracking-[0.02em] text-[#a5461f]">Currency reserve capped at {EXAMPLE.fxCapPct}%</div>
               </div>
             </div>
 
-            <div className="mt-6 grid grid-cols-3 gap-3 border-t border-dashed border-[#3a2c22]/16 pt-5">
+            <div className="mt-6 grid grid-cols-3 gap-3 border-t border-dashed border-[#152531]/[0.14] pt-5">
               {[
                 ["Nexura contribution", usd(EXAMPLE.contributionUsd)],
                 ["Hospital commission", usd(EXAMPLE.commissionUsd)],
                 ["Travel & visa", usd(EXAMPLE.travelTotalUsd + EXAMPLE.visaUsd)],
               ].map(([k, v]) => (
                 <div key={k}>
-                  <div className="mono-label !text-[9px] text-[#8d7a65]">{k}</div>
-                  <div className="mt-1 font-mono text-[12.5px] text-[#3c2f25]">{v}</div>
+                  <div className="mono-label text-[#5c7181]">{k}</div>
+                  <div className="mt-1.5 font-mono text-[12.5px] text-[#22343f]">{v}</div>
                 </div>
               ))}
             </div>
-            <p className="mt-4 text-[11px] leading-relaxed text-[#8d7a65]">
+            <p className="mt-5 text-[11px] leading-[1.7] text-[#5c7181]">
               How contribution is derived: platform fee + hospital commission + travel handling + currency reserve − variable
               cost (4.1% of quote). A Comfort-tier example in the Gulf corridor prices at {usd(premium.totalUsd)} for a knee
               replacement with two companions.
@@ -465,16 +474,16 @@ const quote = computeQuote(input);`}</code>
       </section>
 
       {/* ============================================================ TRUST */}
-      <section id="trust" className="band-warm relative border-y border-[#3a2c22]/12 py-20 sm:py-28">
+      <section id="trust" className="band-warm relative border-y border-[#152531]/[0.08] py-24 sm:py-32">
         <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-[660px]">
               <div className="mono-label text-[#a5461f]">06 · Trust by design</div>
-              <h2 className="font-display mt-4 text-[42px] leading-[1.02] text-[#2b211a] sm:text-[56px]">
+              <h2 className="display-section mt-5 text-[#152531]">
                 Trust is a control, not a promise.
               </h2>
             </div>
-            <p className="max-w-[380px] text-[14px] leading-relaxed text-[#6f5d4c]">
+            <p className="max-w-[380px] text-[14px] leading-[1.72] text-[#4c6070]">
               These controls run in the prototype today, not on a roadmap. Before real patient data enters, production adds
               managed infrastructure with row-level access controls, formal privacy notices, a data protection officer and an
               independent security audit.
@@ -482,38 +491,38 @@ const quote = computeQuote(input);`}</code>
           </div>
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {TRUST.map((t) => (
-              <div key={t.title} className="card card-hover p-6">
+              <div key={t.title} className="card card-hover p-7">
                 <span className="grid h-11 w-11 place-items-center rounded-2xl border border-[#b9502b]/20 bg-[#b9502b]/[0.07] text-[#a5461f]">
                   <t.icon size={18} strokeWidth={1.8} />
                 </span>
-                <h3 className="mt-5 text-[15.5px] font-bold text-[#2b211a]">{t.title}</h3>
-                <p className="mt-2 text-[13.5px] leading-relaxed text-[#6b5948]">{t.body}</p>
+                <h3 className="mt-5 text-[15px] font-bold tracking-[-0.005em] text-[#152531]">{t.title}</h3>
+                <p className="mt-2.5 text-[13.5px] leading-[1.7] text-[#465a6a]">{t.body}</p>
               </div>
             ))}
           </div>
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2.5 rounded-2xl border border-[#aa4136]/20 bg-[#aa4136]/[0.05] px-5 py-4">
+          <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 rounded-2xl border border-[#aa4136]/20 bg-[#aa4136]/[0.05] px-5 py-4">
             <span className="mono-label text-[#aa4136]">Red lines</span>
             {SAFEGUARDS.map((s) => (
-              <span key={s} className="text-[12.5px] text-[#6e4b45]">✕ {s}</span>
+              <span key={s} className="text-[12.5px] text-[#75494c]">✕ {s}</span>
             ))}
           </div>
         </div>
       </section>
 
       {/* ============================================================ EVIDENCE */}
-      <section id="evidence" className="relative mx-auto max-w-[1240px] px-5 py-20 sm:px-8 sm:py-28">
-        <div className="grid gap-10 lg:grid-cols-[1fr_1.05fr]">
+      <section id="evidence" className="relative mx-auto max-w-[1240px] px-5 py-24 sm:px-8 sm:py-32">
+        <div className="grid gap-12 lg:grid-cols-[1fr_1.05fr]">
           <div>
             <div className="mono-label text-[#a5461f]">07 · The evidence base</div>
-            <h2 className="font-display mt-4 text-[42px] leading-[1.02] text-[#2b211a] sm:text-[54px]">
-              The numbers were rebuilt before the <span className="italic text-[#a0661a]">screens.</span>
+            <h2 className="display-section mt-5 text-[#152531]">
+              The numbers were rebuilt before the <span className="italic text-[#96580f]">screens.</span>
             </h2>
-            <p className="mt-5 max-w-[500px] text-[15px] leading-relaxed text-[#5a493b]">
+            <p className="lede mt-6 max-w-[500px]">
               The v2.0 edition re-derived every financial claim in the original 410-page baseline from primary sources, dated
               each one, and logged 15 defects in the baseline. The result is a stricter plan: more cases to break even, lower
               margin, and a pilot designed to fail cheaply if the unit economics don't hold.
             </p>
-            <div className="mt-8 grid grid-cols-2 gap-y-4 rounded-2xl border border-[#3a2c22]/10 bg-[#fbf7ee]/90 px-5 py-5 sm:grid-cols-5 sm:divide-x sm:divide-[#3a2c22]/10">
+            <div className="mt-9 grid grid-cols-2 gap-y-5 rounded-2xl border border-[#152531]/[0.08] bg-[#f7fbfd]/85 px-5 py-5 sm:grid-cols-5 sm:divide-x sm:divide-[#152531]/[0.08]">
               {[
                 ["466", "pages, v2.0"],
                 ["410", "baseline pages kept"],
@@ -522,17 +531,17 @@ const quote = computeQuote(input);`}</code>
                 ["36", "claims restated"],
               ].map(([n, l]) => (
                 <div key={l} className="px-1 sm:px-4 sm:first:pl-0 sm:last:pr-0">
-                  <div className="font-display text-[28px] leading-none text-[#2b211a]">{n}</div>
-                  <div className="mt-1.5 text-[11.5px] leading-snug text-[#75624f]">{l}</div>
+                  <div className="font-display text-[30px] leading-none text-[#152531]">{n}</div>
+                  <div className="mt-2 text-[11.5px] leading-snug text-[#566b7b]">{l}</div>
                 </div>
               ))}
             </div>
-            <div className="mt-8 rounded-2xl border border-[#3a2c22]/10 bg-[#fbf7ee]/60 p-5">
+            <div className="mt-4 rounded-2xl border border-[#152531]/[0.08] bg-[#f7fbfd]/70 p-6">
               <div className="flex items-center gap-2.5">
                 <Globe2 size={16} className="text-[#b9502b]" />
-                <span className="text-[13px] font-bold text-[#2b211a]">Market context · sourced and dated</span>
+                <span className="text-[13px] font-bold text-[#152531]">Market context · sourced and dated</span>
               </div>
-              <div className="mt-4 grid gap-x-6 gap-y-4 sm:grid-cols-2">
+              <div className="mt-5 grid gap-x-6 gap-y-5 sm:grid-cols-2">
                 {[
                   ["$26.95B", "India medical tourism market, 2026 (IMARC)"],
                   ["12.06%", "projected CAGR 2027–2035"],
@@ -540,12 +549,12 @@ const quote = computeQuote(input);`}</code>
                   ["1 year", "e-Medical visa validity · multiple entry · 171 countries"],
                 ].map(([v, l]) => (
                   <div key={l}>
-                    <div className="font-display text-[30px] leading-none text-[#2b211a]">{v}</div>
-                    <div className="mt-1 text-[12px] leading-relaxed text-[#75624f]">{l}</div>
+                    <div className="font-display text-[30px] leading-none text-[#152531]">{v}</div>
+                    <div className="mt-1.5 text-[12px] leading-[1.6] text-[#566b7b]">{l}</div>
                   </div>
                 ))}
               </div>
-              <p className="mt-4 text-[11px] leading-relaxed text-[#8d7a65]">
+              <p className="mt-5 text-[11px] leading-relaxed text-[#5c7181]">
                 Sources: IMARC Group; CNBC-TV18; The Hindu; ET TravelWorld — accessed 22 Dec 2026. Full register in the master PDF.
               </p>
             </div>
@@ -554,27 +563,27 @@ const quote = computeQuote(input);`}</code>
           <div className="flex flex-col gap-4">
             <div className="grid gap-4 sm:grid-cols-2">
               {EVIDENCE.map((e, i) => (
-                <div key={e.l} className="card relative overflow-hidden p-6">
-                  <div className="mono-label !text-[9px] text-[#a5461f]">/ 0{i + 1}</div>
-                  <div className="font-display mt-4 text-[46px] leading-none text-[#2b211a]">{e.k}</div>
-                  <div className="mt-2.5 text-[13px] font-bold text-[#a5461f]">{e.l}</div>
-                  <p className="mt-1.5 text-[12.5px] leading-relaxed text-[#75624f]">{e.s}</p>
+                <div key={e.l} className="card card-hover relative overflow-hidden p-6">
+                  <div className="mono-label text-[#a5461f]">/ 0{i + 1}</div>
+                  <div className="font-display mt-4 text-[46px] leading-none text-[#152531]">{e.k}</div>
+                  <div className="mt-3 text-[13px] font-bold text-[#a5461f]">{e.l}</div>
+                  <p className="mt-1.5 text-[12.5px] leading-[1.65] text-[#566b7b]">{e.s}</p>
                 </div>
               ))}
             </div>
             <div className="card flex flex-col gap-5 p-6 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-center gap-4">
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-[#a0661a]/30 bg-[#a0661a]/[0.08] text-[#a0661a]">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-[#96580f]/25 bg-[#96580f]/[0.08] text-[#96580f]">
                   <Clock3 size={19} />
                 </span>
                 <div>
-                  <div className="text-[14px] font-bold text-[#2b211a]">From blueprint to evidence in one pilot</div>
-                  <div className="mt-0.5 text-[12.5px] text-[#75624f]">
+                  <div className="text-[14px] font-bold text-[#152531]">From blueprint to evidence in one pilot</div>
+                  <div className="mt-1 text-[12.5px] leading-relaxed text-[#566b7b]">
                     90–120 days · 50–100 accepted cases · gates G0 → G3 · stop rule if unit economics miss
                   </div>
                 </div>
               </div>
-              <Link href="/book" className="btn-ghost shrink-0">
+              <Link href="/book" className="btn-ghost btn-sm shrink-0">
                 Try the flow <ArrowUpRight size={15} />
               </Link>
             </div>
@@ -585,9 +594,9 @@ const quote = computeQuote(input);`}</code>
                 { n: String(HOSPITALS.length), l: "hospitals" },
                 { n: "7", l: "stages, one file" },
               ].map((x) => (
-                <div key={x.l} className="rounded-2xl border border-[#3a2c22]/10 bg-[#fbf7ee]/60 px-4 py-4 text-center">
-                  <div className="font-display text-[32px] leading-none text-[#2b211a]">{x.n}</div>
-                  <div className="mt-1.5 text-[11.5px] text-[#75624f]">{x.l}</div>
+                <div key={x.l} className="rounded-2xl border border-[#152531]/[0.08] bg-[#f7fbfd]/70 px-4 py-5 text-center">
+                  <div className="font-display text-[32px] leading-none text-[#152531]">{x.n}</div>
+                  <div className="mt-2 text-[11.5px] text-[#566b7b]">{x.l}</div>
                 </div>
               ))}
             </div>
@@ -596,34 +605,34 @@ const quote = computeQuote(input);`}</code>
       </section>
 
       {/* ============================================================ CTA */}
-      <section className="band-espresso relative overflow-hidden">
-        {/* Warm luminous tornado embedded in the dark CTA band, centred behind
-            the copy. A soft radial scrim above it keeps the headline crisp while
-            the funnel glows through the band and fades at the edges. */}
+      <section className="band-deep relative overflow-hidden">
+        {/* Luminous ice-blue tornado embedded in the deep navy CTA band, centred
+            behind the copy. A soft radial scrim above it keeps the headline crisp
+            while the funnel glows through the band and fades at the edges. */}
         <InkBandVortex />
-        <div aria-hidden className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(48%_58%_at_50%_50%,rgba(31,22,16,0.66),transparent_78%)]" />
-        <div aria-hidden className="pointer-events-none absolute -left-24 top-1/2 z-[2] hidden h-[440px] w-[440px] -translate-y-1/2 rounded-full border border-[#f5e7d2]/10 md:block" />
-        <div aria-hidden className="pointer-events-none absolute -left-10 top-1/2 z-[2] hidden h-[310px] w-[310px] -translate-y-1/2 rounded-full border border-dashed border-[#f5e7d2]/12 md:block" />
+        <div aria-hidden className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(48%_58%_at_50%_50%,rgba(6,18,28,0.7),transparent_78%)]" />
+        <div aria-hidden className="pointer-events-none absolute -left-24 top-1/2 z-[2] hidden h-[440px] w-[440px] -translate-y-1/2 rounded-full border border-[#d9e7f1]/10 md:block" />
+        <div aria-hidden className="pointer-events-none absolute -left-10 top-1/2 z-[2] hidden h-[310px] w-[310px] -translate-y-1/2 rounded-full border border-dashed border-[#d9e7f1]/[0.12] md:block" />
         <div aria-hidden className="pointer-events-none absolute -right-28 top-1/2 z-[2] hidden h-[400px] w-[400px] -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(226,150,92,0.22),transparent_66%)] md:block" />
 
         <div className="relative z-10 mx-auto max-w-[1240px] px-5 py-24 text-center sm:px-8 sm:py-32">
-          <div className="mono-label text-[#e8b48d]">Start a care plan</div>
-          <h2 className="font-display mx-auto mt-5 max-w-[820px] text-[46px] leading-[0.98] text-[#fdf6e8] sm:text-[68px]">
+          <div className="mono-label text-[#e3a67c]">Start a care plan</div>
+          <h2 className="font-display mx-auto mt-6 max-w-[840px] text-[44px] leading-[0.98] tracking-[-0.022em] text-[#f6fbfe] sm:text-[66px]">
             See the whole journey for <span className="text-gradient-cream italic">one patient,</span> right now.
           </h2>
-          <p className="mx-auto mt-6 max-w-[520px] text-[15.5px] leading-relaxed text-[#d9c8b2]">
+          <p className="mx-auto mt-6 max-w-[520px] text-[15.5px] leading-[1.72] text-[#c7d8e3]">
             Build a live itemised quote in under two minutes. No account needed — you'll get a private case link you can
             return to on any device.
           </p>
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-            <Link href="/book" className="btn-cream !px-7 !py-4 !text-[15px]">
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+            <Link href="/book" className="btn-cream btn-lg">
               Plan my care <ArrowRight size={17} />
             </Link>
-            <Link href="/staff/login" className="btn-ghost-cream !py-4">
+            <Link href="/staff/login" className="btn-ghost-cream btn-lg">
               Explore the staff console
             </Link>
           </div>
-          <div className="mx-auto mt-10 flex max-w-[640px] flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[12px] text-[#c9b6a0]">
+          <div className="mx-auto mt-11 flex max-w-[660px] flex-wrap items-center justify-center gap-x-7 gap-y-2.5 text-[12px] text-[#b6cad9]">
             <span className="inline-flex items-center gap-1.5"><ScanLine size={13} className="text-[#e8a273]" /> Synthetic data only</span>
             <span className="inline-flex items-center gap-1.5"><Banknote size={13} className="text-[#e8a273]" /> No real payment is taken</span>
             <span className="inline-flex items-center gap-1.5"><Stethoscope size={13} className="text-[#e8a273]" /> No clinical advice given</span>

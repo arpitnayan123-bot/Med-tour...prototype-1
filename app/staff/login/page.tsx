@@ -50,17 +50,17 @@ export default function StaffLoginPage() {
       <div className="hero-glow pointer-events-none absolute inset-0 opacity-60" />
       <header className="relative z-10 mx-auto flex w-full max-w-[1120px] items-center justify-between px-5 py-5 sm:px-8">
         <Link href="/"><Wordmark /></Link>
-        <Link href="/" className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#5a493b] hover:text-[#2b211a]">
+        <Link href="/" className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#3c5060] hover:text-[#152531]">
           <ArrowLeft size={14} /> Back to site
         </Link>
       </header>
       <div className="relative z-10 mx-auto grid w-full max-w-[1120px] flex-1 items-center gap-10 px-5 pb-16 pt-6 sm:px-8 lg:grid-cols-[0.95fr_1.05fr]">
         <div>
           <div className="mono-label text-[#a5461f]">Staff console · pilot operations</div>
-          <h1 className="font-display mt-4 text-[48px] leading-[1.0] text-[#2b211a] sm:text-[62px]">
+          <h1 className="font-display mt-4 text-[48px] leading-[1.0] text-[#152531] sm:text-[62px]">
             Run the corridor <span className="italic text-[#a5461f]">from one screen.</span>
           </h1>
-          <p className="mt-5 max-w-[440px] text-[15px] leading-relaxed text-[#5a493b]">
+          <p className="mt-5 max-w-[440px] text-[15px] leading-relaxed text-[#3c5060]">
             One workspace for coordinators, finance and admins: the case pipeline, document checks, the permanent ledger and
             refund approvals, and an audit trail that cannot be edited.
           </p>
@@ -72,7 +72,7 @@ export default function StaffLoginPage() {
             ].map(([t, d]) => (
               <div key={t} className="flex items-start gap-3">
                 <ShieldCheck size={16} className="mt-0.5 shrink-0 text-[#b9502b]" />
-                <div className="text-[13.5px] leading-relaxed text-[#5a493b]"><b className="text-[#2b211a]">{t}.</b> {d}</div>
+                <div className="text-[13.5px] leading-relaxed text-[#3c5060]"><b className="text-[#152531]">{t}.</b> {d}</div>
               </div>
             ))}
           </div>
@@ -80,16 +80,16 @@ export default function StaffLoginPage() {
 
         <div className="glass-strong rounded-[28px] p-6 sm:p-8">
           <div className="flex items-center justify-between">
-            <h2 className="text-[17px] font-semibold text-[#2b211a]">Sign in to the console</h2>
+            <h2 className="text-[17px] font-semibold text-[#152531]">Sign in to the console</h2>
             <span className="chip"><LockKeyhole size={12} className="text-[#a5461f]" /> hashed passwords · signed sessions</span>
           </div>
           <form onSubmit={submit} className="mt-6 space-y-4">
             <div>
-              <label htmlFor="email" className="mono-label text-[#6f5d4c]">Work email</label>
+              <label htmlFor="email" className="mono-label text-[#4c6070]">Work email</label>
               <input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} className="field mt-2" autoComplete="username" required />
             </div>
             <div>
-              <label htmlFor="password" className="mono-label text-[#6f5d4c]">Password</label>
+              <label htmlFor="password" className="mono-label text-[#4c6070]">Password</label>
               <input id="password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} className="field mt-2" autoComplete="current-password" required />
             </div>
             {error && <div className="rounded-xl border border-[#aa4136]/30 bg-[#aa4136]/10 px-4 py-3 text-[13px] text-[#8c3229]">{error}</div>}
@@ -98,8 +98,8 @@ export default function StaffLoginPage() {
             </button>
           </form>
 
-          <div className="mt-7 border-t border-[#3a2c22]/8 pt-5">
-            <div className="mono-label text-[#7f6c58]">Demo accounts · password <span className="text-[#33281f]">NexuraDemo#2026</span></div>
+          <div className="mt-7 border-t border-[#152531]/8 pt-5">
+            <div className="mono-label text-[#5b7080]">Demo accounts · password <span className="text-[#1b2c38]">NexuraDemo#2026</span></div>
             <div className="mt-3 grid gap-2">
               {DEMO.map((d) => (
                 <button
@@ -110,10 +110,10 @@ export default function StaffLoginPage() {
                     email === d.email ? "is-active" : ""
                   }`}
                 >
-                  <span className="w-[86px] shrink-0 text-[12px] font-semibold text-[#2b211a]">{d.role}</span>
+                  <span className="w-[86px] shrink-0 text-[12px] font-semibold text-[#152531]">{d.role}</span>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate font-mono text-[11px] text-[#a5461f]">{d.email}</span>
-                    <span className="block truncate text-[11px] text-[#7f6c58]">{d.desc}</span>
+                    <span className="block truncate text-[11px] text-[#5b7080]">{d.desc}</span>
                   </span>
                 </button>
               ))}
@@ -121,7 +121,7 @@ export default function StaffLoginPage() {
           </div>
         </div>
       </div>
-      <p className="relative z-10 pb-6 text-center text-[11.5px] text-[#9b8872]">
+      <p className="relative z-10 pb-6 text-center text-[11.5px] text-[#687d8d]">
         Prototype environment · synthetic data · not connected to real patients, hospitals or payment rails
       </p>
     </main>

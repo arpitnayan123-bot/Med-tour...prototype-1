@@ -85,14 +85,14 @@ export default function FinanceClient() {
     <div className="space-y-6">
       <div>
         <div className="mono-label text-[#a5461f]">Money rail · S3</div>
-        <h1 className="font-display mt-2 text-[38px] leading-none text-[#2b211a]">Finance & ledger</h1>
-        <p className="mt-2 text-[13.5px] text-[#6f5d4c]">
+        <h1 className="font-display mt-2 text-[38px] leading-none text-[#152531]">Finance & ledger</h1>
+        <p className="mt-2 text-[13.5px] text-[#4c6070]">
           Demo settlement through a licensed payment partner. Every money event is a permanent ledger entry — debits must equal credits.
         </p>
       </div>
 
       {flash && (
-        <div className={`flex items-center gap-2.5 rounded-2xl border px-4 py-3 text-[13px] ${flash.tone === "ok" ? "border-[#b9502b]/30 bg-[#b9502b]/[0.08] text-[#2f6149]" : "border-[#aa4136]/30 bg-[#aa4136]/10 text-[#8c3229]"}`}>
+        <div className={`flex items-center gap-2.5 rounded-2xl border px-4 py-3 text-[13px] ${flash.tone === "ok" ? "border-[#b9502b]/30 bg-[#b9502b]/[0.08] text-[#1f6b57]" : "border-[#aa4136]/30 bg-[#aa4136]/10 text-[#8c3229]"}`}>
           {flash.tone === "ok" ? <CheckCircle2 size={15} /> : <AlertTriangle size={15} />}
           {flash.msg}
         </div>
@@ -107,11 +107,11 @@ export default function FinanceClient() {
         ].map((k) => (
           <div key={k.label} className="card p-5">
             <div className="flex items-center justify-between">
-              <span className="mono-label text-[#7f6c58]">{k.label}</span>
-              <k.icon size={16} className={k.label === "Ledger balance" && !data.totals.balanced ? "text-[#a0661a]" : "text-[#a5461f]"} />
+              <span className="mono-label text-[#5b7080]">{k.label}</span>
+              <k.icon size={16} className={k.label === "Ledger balance" && !data.totals.balanced ? "text-[#96580f]" : "text-[#a5461f]"} />
             </div>
-            <div className="font-display mt-4 text-[34px] leading-none text-[#2b211a]">{k.value}</div>
-            <div className="mt-2 text-[11.5px] leading-relaxed text-[#6f5d4c]">{k.sub}</div>
+            <div className="font-display mt-4 text-[34px] leading-none text-[#152531]">{k.value}</div>
+            <div className="mt-2 text-[11.5px] leading-relaxed text-[#4c6070]">{k.sub}</div>
           </div>
         ))}
       </div>
@@ -120,13 +120,13 @@ export default function FinanceClient() {
       <section className="card p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-[15.5px] font-semibold text-[#2b211a]">Refund queue</h2>
-            <p className="mt-1 text-[12px] text-[#7f6c58]">Requested → finance review → approved → sent to partner → settled, or failed (payout rejected, payable reversed). No skipping, no rewind.</p>
+            <h2 className="text-[15.5px] font-semibold text-[#152531]">Refund queue</h2>
+            <p className="mt-1 text-[12px] text-[#5b7080]">Requested → finance review → approved → sent to partner → settled, or failed (payout rejected, payable reversed). No skipping, no rewind.</p>
           </div>
           {!canTransition && <span className="chip"><ShieldNote /> Read-only for role “{data.viewer.role}”</span>}
         </div>
         {data.refunds.length === 0 ? (
-          <div className="mt-6 rounded-2xl border border-dashed border-[#3a2c22]/10 px-4 py-10 text-center text-[13px] text-[#6f5d4c]">
+          <div className="mt-6 rounded-2xl border border-dashed border-[#152531]/10 px-4 py-10 text-center text-[13px] text-[#4c6070]">
             No refunds requested. Open a case and request one from the case workspace to follow a refund through its steps.
           </div>
         ) : (
@@ -136,16 +136,16 @@ export default function FinanceClient() {
               const i = flow.indexOf(r.status);
               const reached = failed ? flow.length - 2 : i;
               return (
-                <div key={r.id} className={`rounded-2xl border p-4 ${failed ? "border-[#aa4136]/25 bg-[#aa4136]/[0.03]" : "border-[#3a2c22]/8 bg-[#3a2c22]/[0.02]"}`}>
+                <div key={r.id} className={`rounded-2xl border p-4 ${failed ? "border-[#aa4136]/25 bg-[#aa4136]/[0.03]" : "border-[#152531]/8 bg-[#152531]/[0.02]"}`}>
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
                       <div className="flex flex-wrap items-center gap-2.5">
-                        <span className="font-mono text-[14px] font-medium text-[#2b211a]">{usd(r.amount_usd)}</span>
+                        <span className="font-mono text-[14px] font-medium text-[#152531]">{usd(r.amount_usd)}</span>
                         <span className="font-mono text-[11px] text-[#a5461f]">{r.ref}</span>
-                        <span className="text-[12px] text-[#6f5d4c]">{r.patient_name}</span>
-                        <span className={`rounded-full border px-2.5 py-0.5 font-mono text-[10.5px] ${failed ? "border-[#aa4136]/35 bg-[#aa4136]/10 text-[#8c3229]" : "border-[#a0661a]/30 bg-[#a0661a]/10 text-[#a0661a]"}`}>{label(r.status)}</span>
+                        <span className="text-[12px] text-[#4c6070]">{r.patient_name}</span>
+                        <span className={`rounded-full border px-2.5 py-0.5 font-mono text-[10.5px] ${failed ? "border-[#aa4136]/35 bg-[#aa4136]/10 text-[#8c3229]" : "border-[#96580f]/30 bg-[#96580f]/10 text-[#96580f]"}`}>{label(r.status)}</span>
                       </div>
-                      <div className="mt-1.5 text-[12px] text-[#6f5d4c]">{r.reason}</div>
+                      <div className="mt-1.5 text-[12px] text-[#4c6070]">{r.reason}</div>
                       {failed && (
                         <div className="mt-1.5 text-[12px] text-[#8c3229]">
                           Payout failed: {r.failure_reason || "rejected by the payment partner"} — payable reversed, funds owed to the patient&apos;s hold again.
@@ -182,7 +182,7 @@ export default function FinanceClient() {
                         {busy === r.id ? <Loader2 size={13} className="inline animate-spin" /> : `Move to ${label(flow[i + 1])}`}
                       </button>
                     ) : (
-                      <span className="text-[11.5px] text-[#8d7a65]">
+                      <span className="text-[11.5px] text-[#5c7181]">
                         {r.status === "settled" ? "Completed" : failed ? "Closed as failed" : "Awaiting finance role"}
                       </span>
                     )}
@@ -204,8 +204,8 @@ export default function FinanceClient() {
                   <div className="mt-3.5 grid grid-cols-5 gap-1.5">
                     {flow.map((f, idx) => (
                       <div key={f}>
-                        <div className={`h-1.5 rounded-full ${failed ? (idx <= reached ? "bg-[#a0661a]" : "bg-[#aa4136]") : idx <= i ? "bg-[#a0661a]" : "bg-[#3a2c22]/10"}`} />
-                        <div className={`mt-1.5 truncate font-mono text-[9.5px] uppercase tracking-[0.06em] ${failed ? (idx <= reached ? "text-[#5a493b]" : "text-[#aa4136]") : idx === i ? "text-[#a0661a]" : idx < i ? "text-[#5a493b]" : "text-[#9b8872]"}`}>
+                        <div className={`h-1.5 rounded-full ${failed ? (idx <= reached ? "bg-[#96580f]" : "bg-[#aa4136]") : idx <= i ? "bg-[#96580f]" : "bg-[#152531]/10"}`} />
+                        <div className={`mt-1.5 truncate font-mono text-[9.5px] uppercase tracking-[0.06em] ${failed ? (idx <= reached ? "text-[#3c5060]" : "text-[#aa4136]") : idx === i ? "text-[#96580f]" : idx < i ? "text-[#3c5060]" : "text-[#687d8d]"}`}>
                           {idx === 4 && failed ? "failed" : label(f)}
                         </div>
                       </div>
@@ -222,13 +222,13 @@ export default function FinanceClient() {
       <div className="grid gap-5 lg:grid-cols-[1.15fr_0.85fr]">
         <section className="card overflow-hidden p-0">
           <div className="flex items-center justify-between px-6 py-5">
-            <h2 className="text-[15.5px] font-semibold text-[#2b211a]">General ledger</h2>
-            <span className="mono-label text-[#7f6c58]">latest 60 entries · permanent</span>
+            <h2 className="text-[15.5px] font-semibold text-[#152531]">General ledger</h2>
+            <span className="mono-label text-[#5b7080]">latest 60 entries · permanent</span>
           </div>
           <div className="scrollbar-thin max-h-[520px] overflow-auto">
             <table className="w-full min-w-[560px] text-left text-[12px]">
-              <thead className="sticky top-0 bg-[#efe4d0]">
-                <tr className="border-y border-[#3a2c22]/8 text-[10px] uppercase tracking-[0.1em] text-[#7f6c58]">
+              <thead className="sticky top-0 bg-[#d7e5ef]">
+                <tr className="border-y border-[#152531]/8 text-[10px] uppercase tracking-[0.1em] text-[#5b7080]">
                   <th className="px-6 py-2.5 font-medium">Ref</th>
                   <th className="px-3 py-2.5 font-medium">Account</th>
                   <th className="px-3 py-2.5 font-medium">Memo</th>
@@ -238,14 +238,14 @@ export default function FinanceClient() {
               </thead>
               <tbody>
                 {data.ledger.map((l: any) => (
-                  <tr key={l.id} className="border-b border-[#3a2c22]/5 last:border-0">
+                  <tr key={l.id} className="border-b border-[#152531]/5 last:border-0">
                     <td className="whitespace-nowrap px-6 py-2.5 align-top font-mono text-[11px] text-[#a5461f]">{l.ref}</td>
-                    <td className="px-3 py-2.5 align-top font-mono text-[10.5px] text-[#5e4c3d]">{l.account}</td>
-                    <td className="px-3 py-2.5 align-top text-[#6f5d4c]">{l.memo}</td>
+                    <td className="px-3 py-2.5 align-top font-mono text-[10.5px] text-[#415564]">{l.account}</td>
+                    <td className="px-3 py-2.5 align-top text-[#4c6070]">{l.memo}</td>
                     <td className="px-3 py-2.5 align-top">
-                      <span className={`rounded px-1.5 py-0.5 font-mono text-[9.5px] ${l.direction === "debit" ? "bg-[#a5461f]/10 text-[#a5461f]" : "bg-[#a0661a]/10 text-[#a0661a]"}`}>{l.direction}</span>
+                      <span className={`rounded px-1.5 py-0.5 font-mono text-[9.5px] ${l.direction === "debit" ? "bg-[#a5461f]/10 text-[#a5461f]" : "bg-[#96580f]/10 text-[#96580f]"}`}>{l.direction}</span>
                     </td>
-                    <td className="whitespace-nowrap px-6 py-2.5 text-right align-top font-mono text-[#2b211a]">{usd(l.amount_usd)}</td>
+                    <td className="whitespace-nowrap px-6 py-2.5 text-right align-top font-mono text-[#152531]">{usd(l.amount_usd)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -255,13 +255,13 @@ export default function FinanceClient() {
 
         <section className="card overflow-hidden p-0">
           <div className="flex items-center justify-between px-6 py-5">
-            <h2 className="text-[15.5px] font-semibold text-[#2b211a]">Payments</h2>
+            <h2 className="text-[15.5px] font-semibold text-[#152531]">Payments</h2>
             <span className="chip">demo</span>
           </div>
           <div className="scrollbar-thin max-h-[520px] overflow-auto">
             <table className="w-full text-left text-[12px]">
-              <thead className="sticky top-0 bg-[#efe4d0]">
-                <tr className="border-y border-[#3a2c22]/8 text-[10px] uppercase tracking-[0.1em] text-[#7f6c58]">
+              <thead className="sticky top-0 bg-[#d7e5ef]">
+                <tr className="border-y border-[#152531]/8 text-[10px] uppercase tracking-[0.1em] text-[#5b7080]">
                   <th className="px-5 py-2.5 font-medium">Reference</th>
                   <th className="px-2 py-2.5 font-medium">Kind</th>
                   <th className="px-5 py-2.5 text-right font-medium">Amount</th>
@@ -269,13 +269,13 @@ export default function FinanceClient() {
               </thead>
               <tbody>
                 {data.payments.map((p: any) => (
-                  <tr key={p.id} className="border-b border-[#3a2c22]/5 last:border-0">
+                  <tr key={p.id} className="border-b border-[#152531]/5 last:border-0">
                     <td className="px-5 py-2.5 align-top">
-                      <div className="font-mono text-[10.5px] text-[#33281f]">{p.reference}</div>
-                      <div className="mt-0.5 text-[10.5px] text-[#7f6c58]">{p.ref} · {p.status.replace(/_/g, " ")}</div>
+                      <div className="font-mono text-[10.5px] text-[#1b2c38]">{p.reference}</div>
+                      <div className="mt-0.5 text-[10.5px] text-[#5b7080]">{p.ref} · {p.status.replace(/_/g, " ")}</div>
                     </td>
-                    <td className="px-2 py-2.5 align-top text-[11.5px] text-[#5a493b]">{p.kind.replace(/_/g, " ")}</td>
-                    <td className="whitespace-nowrap px-5 py-2.5 text-right align-top font-mono text-[#2b211a]">{usd(p.amount_usd)}</td>
+                    <td className="px-2 py-2.5 align-top text-[11.5px] text-[#3c5060]">{p.kind.replace(/_/g, " ")}</td>
+                    <td className="whitespace-nowrap px-5 py-2.5 text-right align-top font-mono text-[#152531]">{usd(p.amount_usd)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -284,7 +284,7 @@ export default function FinanceClient() {
         </section>
       </div>
 
-      <p className="text-[11.5px] leading-relaxed text-[#8d7a65]">
+      <p className="text-[11.5px] leading-relaxed text-[#5c7181]">
         Prototype note: payments are simulated and labelled “demo”. In production, patient funds settle directly between the licensed
         payment partner and the hospital / travel suppliers; Nexura books only its disclosed fee and commission under a signed MoU.
       </p>
@@ -293,5 +293,5 @@ export default function FinanceClient() {
 }
 
 function ShieldNote() {
-  return <span className="h-1.5 w-1.5 rounded-full bg-[#a0661a]" />;
+  return <span className="h-1.5 w-1.5 rounded-full bg-[#96580f]" />;
 }

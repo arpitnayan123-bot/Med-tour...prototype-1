@@ -18,11 +18,11 @@ export default function AppError({ error, reset }: { error: Error & { digest?: s
         <span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl border border-[#aa4136]/30 bg-[#aa4136]/10 text-[#8c3229]">
           <AlertTriangle size={21} />
         </span>
-        <h1 className="font-display mt-5 text-[38px] leading-none text-[#2b211a]">Something went wrong on our side.</h1>
-        <p className="mx-auto mt-3 max-w-[400px] text-[14px] leading-relaxed text-[#5a493b]">
+        <h1 className="font-display mt-5 text-[38px] leading-none text-[#152531]">Something went wrong on our side.</h1>
+        <p className="mx-auto mt-3 max-w-[400px] text-[14px] leading-relaxed text-[#3c5060]">
           No action was taken on your care file. Try again — if it keeps happening, message your coordinator from your private care link.
         </p>
-        {error.digest && <p className="mt-2 font-mono text-[10.5px] text-[#8d7a65]">reference {error.digest}</p>}
+        {error.digest && <p className="mt-2 font-mono text-[10.5px] text-[#5c7181]">reference {error.digest}</p>}
         <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
           <button type="button" onClick={reset} className="btn-primary"><RotateCcw size={14} /> Try again</button>
           <Link href="/" className="btn-ghost"><ArrowLeft size={14} /> Home</Link>

@@ -178,12 +178,12 @@ export default function BookingWizard() {
                   i === step ? "is-active" : i < step ? "is-done" : "opacity-70"
                 }`}
               >
-                <span className={`grid h-5 w-5 place-items-center rounded-full font-mono text-[10px] ${i <= step ? "bg-[#9c3f1d] text-[#fdf8ee]" : "bg-[#3a2c22]/10"}`}>
+                <span className={`grid h-5 w-5 place-items-center rounded-full font-mono text-[10px] ${i <= step ? "bg-[#9c3f1d] text-[#f9fcfe]" : "bg-[#152531]/10"}`}>
                   {i < step ? <Check size={11} strokeWidth={3} /> : i + 1}
                 </span>
                 {s}
               </button>
-              {i < STEPS.length - 1 && <div className={`h-px flex-1 ${i < step ? "bg-[#b9502b]/50" : "bg-[#3a2c22]/10"}`} />}
+              {i < STEPS.length - 1 && <div className={`h-px flex-1 ${i < step ? "bg-[#b9502b]/50" : "bg-[#152531]/10"}`} />}
             </div>
           ))}
         </div>
@@ -193,8 +193,8 @@ export default function BookingWizard() {
             {/* corridor */}
             <section>
               <div className="flex items-baseline justify-between">
-                <h2 className="text-[15px] font-semibold text-[#2b211a]">Where are you travelling from?</h2>
-                <span className="mono-label text-[#8d7a65]">Step 1 of 5</span>
+                <h2 className="text-[15px] font-semibold text-[#152531]">Where are you travelling from?</h2>
+                <span className="mono-label text-[#5c7181]">Step 1 of 5</span>
               </div>
               <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
                 {CORRIDORS.map((c) => {
@@ -210,8 +210,8 @@ export default function BookingWizard() {
                     >
                       <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: c.accent }} />
                       <span className="flex-1">
-                        <span className="block text-[14px] font-semibold text-[#2b211a]">{c.name}</span>
-                        <span className="mt-0.5 block truncate text-[11.5px] text-[#7f6c58]">{c.countries.join(" · ")}</span>
+                        <span className="block text-[14px] font-semibold text-[#152531]">{c.name}</span>
+                        <span className="mt-0.5 block truncate text-[11.5px] text-[#5b7080]">{c.countries.join(" · ")}</span>
                       </span>
                       {on && <Check size={15} className="text-[#a5461f]" />}
                     </button>
@@ -220,7 +220,7 @@ export default function BookingWizard() {
               </div>
               <div className="mt-3.5 grid gap-3 sm:grid-cols-[1fr_180px]">
                 <div>
-                  <label htmlFor="departure" className="mono-label text-[#7f6c58]">Departure city</label>
+                  <label htmlFor="departure" className="mono-label text-[#5b7080]">Departure city</label>
                   <input id="departure" list="cities" className="field mt-2" value={departureCity} onChange={(e) => setDepartureCity(e.target.value)} placeholder="Start typing a city" />
                   <datalist id="cities">
                     {corridor.cities.map((c) => (
@@ -229,8 +229,8 @@ export default function BookingWizard() {
                   </datalist>
                 </div>
                 <div>
-                  <span className="mono-label text-[#7f6c58]">Visa route</span>
-                  <div className="mt-2 flex h-[42px] items-center gap-2 rounded-xl border border-[#3a2c22]/10 bg-[#3a2c22]/[0.03] px-3 text-[12.5px] text-[#5a493b]">
+                  <span className="mono-label text-[#5b7080]">Visa route</span>
+                  <div className="mt-2 flex h-[42px] items-center gap-2 rounded-xl border border-[#152531]/10 bg-[#152531]/[0.03] px-3 text-[12.5px] text-[#3c5060]">
                     <ShieldCheck size={14} className="text-[#b9502b]" /> {corridor.visa.required ? corridor.visa.type : "Domestic / NRI"}
                   </div>
                 </div>
@@ -240,8 +240,8 @@ export default function BookingWizard() {
             {/* procedure */}
             <section>
               <div className="flex items-baseline justify-between">
-                <h2 className="text-[15px] font-semibold text-[#2b211a]">What care are you looking for?</h2>
-                <span className="mono-label text-[#8d7a65]">Step 2 of 5</span>
+                <h2 className="text-[15px] font-semibold text-[#152531]">What care are you looking for?</h2>
+                <span className="mono-label text-[#5c7181]">Step 2 of 5</span>
               </div>
               <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
                 {PROCEDURES.map((p) => {
@@ -257,13 +257,13 @@ export default function BookingWizard() {
                       }`}
                     >
                       <div className="flex items-center justify-between">
-                        <span className={`grid h-9 w-9 place-items-center rounded-xl ${on ? "bg-[#b9502b] text-[#fdf8ee]" : "bg-[#3a2c22]/[0.06] text-[#a5461f]"}`}>
+                        <span className={`grid h-9 w-9 place-items-center rounded-xl ${on ? "bg-[#b9502b] text-[#f9fcfe]" : "bg-[#152531]/[0.06] text-[#a5461f]"}`}>
                           <Icon size={17} />
                         </span>
-                        <span className="mono-label text-[#7f6c58]">{p.category}</span>
+                        <span className="mono-label text-[#5b7080]">{p.category}</span>
                       </div>
-                      <div className="mt-3 text-[14px] font-semibold text-[#2b211a]">{p.name}</div>
-                      <div className="mt-1 text-[12px] text-[#6f5d4c]">{p.hospitalStay} · {p.recovery}</div>
+                      <div className="mt-3 text-[14px] font-semibold text-[#152531]">{p.name}</div>
+                      <div className="mt-1 text-[12px] text-[#4c6070]">{p.hospitalStay} · {p.recovery}</div>
                     </button>
                   );
                 })}
@@ -273,8 +273,8 @@ export default function BookingWizard() {
             {/* hospital */}
             <section>
               <div className="flex items-baseline justify-between">
-                <h2 className="text-[15px] font-semibold text-[#2b211a]">Choose your hospital</h2>
-                <span className="mono-label text-[#8d7a65]">Step 3 of 5</span>
+                <h2 className="text-[15px] font-semibold text-[#152531]">Choose your hospital</h2>
+                <span className="mono-label text-[#5c7181]">Step 3 of 5</span>
               </div>
               <div className="mt-3 space-y-2.5">
                 {selectableHospitals.map((h) => {
@@ -289,25 +289,25 @@ export default function BookingWizard() {
                         on ? "is-active" : ""
                       }`}
                     >
-                      <span className={`mt-0.5 grid h-10 w-10 shrink-0 place-items-center rounded-xl ${on ? "bg-[#b9502b] text-[#fdf8ee]" : "bg-[#3a2c22]/[0.06] text-[#a5461f]"}`}>
+                      <span className={`mt-0.5 grid h-10 w-10 shrink-0 place-items-center rounded-xl ${on ? "bg-[#b9502b] text-[#f9fcfe]" : "bg-[#152531]/[0.06] text-[#a5461f]"}`}>
                         <Building2 size={18} />
                       </span>
                       <span className="flex-1">
                         <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                          <span className="text-[14.5px] font-semibold text-[#2b211a]">{h.name}</span>
+                          <span className="text-[14.5px] font-semibold text-[#152531]">{h.name}</span>
                           <span className="chip !py-0.5 !text-[10.5px]">{h.city}</span>
                           <span className="chip !py-0.5 !text-[10.5px]">★ {h.rating}</span>
                         </span>
-                        <span className="mt-1 block text-[12px] leading-relaxed text-[#6f5d4c]">
+                        <span className="mt-1 block text-[12px] leading-relaxed text-[#4c6070]">
                           {h.highlight}
                         </span>
-                        <span className="mt-2 block text-[12px] text-[#5e4c3d]">
+                        <span className="mt-2 block text-[12px] text-[#415564]">
                           {offering?.surgeon} · <span className="text-[#a5461f]">{h.languages.join(", ")}</span>
                         </span>
                       </span>
                       <span className="shrink-0 text-right">
-                        <span className="block font-mono text-[15px] font-medium text-[#2b211a]">{usd(offering?.priceUsd ?? 0)}</span>
-                        <span className="mt-0.5 block text-[10.5px] text-[#7f6c58]">hospital tariff</span>
+                        <span className="block font-mono text-[15px] font-medium text-[#152531]">{usd(offering?.priceUsd ?? 0)}</span>
+                        <span className="mt-0.5 block text-[10.5px] text-[#5b7080]">hospital tariff</span>
                       </span>
                     </button>
                   );
@@ -318,8 +318,8 @@ export default function BookingWizard() {
             {/* travel */}
             <section>
               <div className="flex items-baseline justify-between">
-                <h2 className="text-[15px] font-semibold text-[#2b211a]">Travel, stay and companions</h2>
-                <span className="mono-label text-[#8d7a65]">Step 4 of 5</span>
+                <h2 className="text-[15px] font-semibold text-[#152531]">Travel, stay and companions</h2>
+                <span className="mono-label text-[#5c7181]">Step 4 of 5</span>
               </div>
               <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
                 {(["essential", "comfort"] as TravelTier[]).map((t) => {
@@ -334,12 +334,12 @@ export default function BookingWizard() {
                       }`}
                     >
                       <div className="flex items-center justify-between">
-                        <span className="flex items-center gap-2 text-[14px] font-semibold capitalize text-[#2b211a]">
+                        <span className="flex items-center gap-2 text-[14px] font-semibold capitalize text-[#152531]">
                           <Plane size={15} className="text-[#a5461f]" /> {t}
                         </span>
-                        <span className="font-mono text-[12.5px] text-[#33281f]">from {usd(corridor.travelBase[t])}</span>
+                        <span className="font-mono text-[12.5px] text-[#1b2c38]">from {usd(corridor.travelBase[t])}</span>
                       </div>
-                      <p className="mt-2 text-[12px] leading-relaxed text-[#6f5d4c]">
+                      <p className="mt-2 text-[12px] leading-relaxed text-[#4c6070]">
                         {t === "essential"
                           ? "Return economy flights, airport transfers, 7 nights near the hospital, local SIM and coordinator line."
                           : "Flexible return flights, private transfers, 10 nights in a partner hotel, family suite upgrade and companion visa file."}
@@ -348,10 +348,10 @@ export default function BookingWizard() {
                   );
                 })}
               </div>
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#3a2c22]/8 bg-[#3a2c22]/[0.02] px-4 py-3.5">
-                <div className="flex items-center gap-2.5 text-[13.5px] text-[#5a493b]">
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#152531]/8 bg-[#152531]/[0.02] px-4 py-3.5">
+                <div className="flex items-center gap-2.5 text-[13.5px] text-[#3c5060]">
                   <Users size={16} className="text-[#a5461f]" />
-                  Travelling companions <span className="text-[12px] text-[#7f6c58]">(max 2)</span>
+                  Travelling companions <span className="text-[12px] text-[#5b7080]">(max 2)</span>
                 </div>
                 <div className="flex items-center gap-1.5">
                   {[0, 1, 2].map((n) => (
@@ -368,7 +368,7 @@ export default function BookingWizard() {
                   ))}
                 </div>
               </div>
-              <p className="mt-3 text-[11.5px] leading-relaxed text-[#8d7a65]">
+              <p className="mt-3 text-[11.5px] leading-relaxed text-[#5c7181]">
                 Companion travel is estimated at 72% of the primary traveller's fare. Long-haul lodging can be adjusted with your
                 coordinator after the clinical plan is confirmed.
               </p>
@@ -388,10 +388,10 @@ export default function BookingWizard() {
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <div className="mono-label text-[#a5461f]">Your itemised care plan</div>
-                  <h2 className="font-display mt-2 text-[32px] leading-none text-[#2b211a]">
+                  <h2 className="font-display mt-2 text-[32px] leading-none text-[#152531]">
                     {procedure.shortName} · {hospital.shortName}
                   </h2>
-                  <p className="mt-2 text-[13px] text-[#6f5d4c]">
+                  <p className="mt-2 text-[13px] text-[#4c6070]">
                     {corridor.name} corridor · {departureCity || corridor.cities[0]?.name} → {hospital.city} · {travelTier} travel ·{" "}
                     {companions === 0 ? "travelling solo" : `${companions} companion${companions > 1 ? "s" : ""}`}
                   </p>
@@ -403,55 +403,55 @@ export default function BookingWizard() {
 
               <div className="mt-6">
                 {quote.lines.map((l) => (
-                  <div key={l.key} className={`flex items-start justify-between gap-5 border-t border-[#3a2c22]/8 py-3.5 ${l.kind === "info" ? "opacity-60" : ""}`}>
+                  <div key={l.key} className={`flex items-start justify-between gap-5 border-t border-[#152531]/8 py-3.5 ${l.kind === "info" ? "opacity-60" : ""}`}>
                     <div>
-                      <div className="text-[13.5px] font-medium text-[#2b211a]">{l.label}</div>
-                      <div className="mt-0.5 text-[11.5px] leading-relaxed text-[#7f6c58]">{l.detail}</div>
+                      <div className="text-[13.5px] font-medium text-[#152531]">{l.label}</div>
+                      <div className="mt-0.5 text-[11.5px] leading-relaxed text-[#5b7080]">{l.detail}</div>
                     </div>
-                    <div className="whitespace-nowrap font-mono text-[13px] text-[#2b211a]">{l.kind === "info" ? "included" : usd(l.amountUsd)}</div>
+                    <div className="whitespace-nowrap font-mono text-[13px] text-[#152531]">{l.kind === "info" ? "included" : usd(l.amountUsd)}</div>
                   </div>
                 ))}
               </div>
 
               <div className="flex flex-wrap items-end justify-between gap-4 border-t border-[#b9502b]/40 pt-5">
                 <div>
-                  <div className="mono-label text-[#6f5d4c]">Total, all-in</div>
-                  <div className="mt-1.5 inline-flex items-center gap-2 rounded-full border border-[#b9502b]/25 bg-[#b9502b]/[0.07] px-3 py-1.5 text-[12px] text-[#5a493b]">
+                  <div className="mono-label text-[#4c6070]">Total, all-in</div>
+                  <div className="mt-1.5 inline-flex items-center gap-2 rounded-full border border-[#b9502b]/25 bg-[#b9502b]/[0.07] px-3 py-1.5 text-[12px] text-[#3c5060]">
                     <LockKeyhole size={13} className="text-[#a5461f]" />
                     Reserve today {usd(quote.dueNowUsd)} · refundable hold · demo
                   </div>
                 </div>
                 <div className="text-right">
-                  <div className="font-display text-[52px] leading-none text-[#2b211a]">{usd(quote.totalUsd)}</div>
+                  <div className="font-display text-[52px] leading-none text-[#152531]">{usd(quote.totalUsd)}</div>
                   <div className="mt-1 font-mono text-[11px] text-[#a5461f]">≈ INR {(quote.totalUsd * 88).toLocaleString("en-IN", { maximumFractionDigits: 0 })} at demo rate</div>
                 </div>
               </div>
             </div>
 
             <div className="grid gap-3 sm:grid-cols-2">
-              <div className="rounded-2xl border border-[#3a2c22]/8 bg-[#3a2c22]/[0.02] p-4">
-                <div className="text-[13px] font-semibold text-[#2b211a]">What's included</div>
+              <div className="rounded-2xl border border-[#152531]/8 bg-[#152531]/[0.02] p-4">
+                <div className="text-[13px] font-semibold text-[#152531]">What's included</div>
                 <ul className="mt-2.5 space-y-1.5">
                   {quote.inclusions.map((i) => (
-                    <li key={i} className="flex items-start gap-2 text-[12.5px] text-[#5a493b]">
+                    <li key={i} className="flex items-start gap-2 text-[12.5px] text-[#3c5060]">
                       <Check size={13} className="mt-0.5 shrink-0 text-[#b9502b]" /> {i}
                     </li>
                   ))}
                 </ul>
               </div>
-              <div className="rounded-2xl border border-[#3a2c22]/8 bg-[#3a2c22]/[0.02] p-4">
-                <div className="text-[13px] font-semibold text-[#2b211a]">What happens next</div>
-                <ol className="mt-2.5 space-y-1.5 text-[12.5px] leading-relaxed text-[#5a493b]">
-                  <li><b className="text-[#33281f]">1.</b> A named coordinator calls you within one working day.</li>
-                  <li><b className="text-[#33281f]">2.</b> Upload reports for a hospital second opinion.</li>
-                  <li><b className="text-[#33281f]">3.</b> Confirm dates; we prepare your visa file and travel.</li>
-                  <li><b className="text-[#33281f]">4.</b> Pay the hospital package through a licensed payment partner — never to Nexura.</li>
+              <div className="rounded-2xl border border-[#152531]/8 bg-[#152531]/[0.02] p-4">
+                <div className="text-[13px] font-semibold text-[#152531]">What happens next</div>
+                <ol className="mt-2.5 space-y-1.5 text-[12.5px] leading-relaxed text-[#3c5060]">
+                  <li><b className="text-[#1b2c38]">1.</b> A named coordinator calls you within one working day.</li>
+                  <li><b className="text-[#1b2c38]">2.</b> Upload reports for a hospital second opinion.</li>
+                  <li><b className="text-[#1b2c38]">3.</b> Confirm dates; we prepare your visa file and travel.</li>
+                  <li><b className="text-[#1b2c38]">4.</b> Pay the hospital package through a licensed payment partner — never to Nexura.</li>
                 </ol>
               </div>
             </div>
 
-            <div className="rounded-2xl border border-[#a0661a]/25 bg-[#a0661a]/[0.06] px-4 py-3.5 text-[12.5px] leading-relaxed text-[#6d4b20]">
-              <b className="text-[#a0661a]">Price protection.</b> The currency reserve is capped at {quote.fxCapPct}% of the total and
+            <div className="rounded-2xl border border-[#96580f]/25 bg-[#96580f]/[0.06] px-4 py-3.5 text-[12.5px] leading-relaxed text-[#6b4a1c]">
+              <b className="text-[#96580f]">Price protection.</b> The currency reserve is capped at {quote.fxCapPct}% of the total and
               any unused part is refunded after final settlement. The quote covers the hospital package only as listed by the hospital; if
               the surgeon recommends a different implant or a longer stay after reviewing your reports, the revision is issued as a
               new quote version before you pay. This is a planning estimate, not a medical offer.
@@ -478,7 +478,7 @@ export default function BookingWizard() {
                 )}
               </button>
             </div>
-            <p className="text-right font-mono text-[11px] text-[#8d7a65]">
+            <p className="text-right font-mono text-[11px] text-[#5c7181]">
               {verified ? `✓ Price verified by the quote API (${usd(serverQuote!.totalUsd)})` : quoteLoading ? "Recomputing on the server…" : "Waiting for server verification…"}
             </p>
           </div>
@@ -488,42 +488,42 @@ export default function BookingWizard() {
           <form onSubmit={submit} className="animate-fade-up space-y-5" noValidate>
             <div className="glass-strong rounded-[26px] p-6 sm:p-7">
               <div className="mono-label text-[#a5461f]">Almost there</div>
-              <h2 className="font-display mt-2 text-[32px] leading-none text-[#2b211a]">Who is the patient?</h2>
-              <p className="mt-2 text-[13px] text-[#6f5d4c]">We only ask for what the coordinator needs to open your case file. You can add reports after booking.</p>
+              <h2 className="font-display mt-2 text-[32px] leading-none text-[#152531]">Who is the patient?</h2>
+              <p className="mt-2 text-[13px] text-[#4c6070]">We only ask for what the coordinator needs to open your case file. You can add reports after booking.</p>
 
               <div className="mt-6 grid gap-4 sm:grid-cols-2">
                 <div className="sm:col-span-2">
-                  <label htmlFor="name" className="mono-label text-[#6f5d4c]">Full name (as on passport)</label>
+                  <label htmlFor="name" className="mono-label text-[#4c6070]">Full name (as on passport)</label>
                   <input id="name" value={name} onChange={(e) => { setName(e.target.value); clearError("name"); }} className="field mt-2" placeholder="Amina Wanjiku" autoComplete="name" maxLength={120} aria-invalid={!!errors.name} />
                   {errors.name && <p className="mt-1.5 text-[12px] text-[#aa4136]">{errors.name}</p>}
                 </div>
                 <div>
-                  <label htmlFor="email" className="mono-label text-[#6f5d4c]">Email</label>
+                  <label htmlFor="email" className="mono-label text-[#4c6070]">Email</label>
                   <input id="email" type="email" value={email} onChange={(e) => { setEmail(e.target.value); clearError("email"); }} className="field mt-2" placeholder="you@example.com" autoComplete="email" maxLength={180} aria-invalid={!!errors.email} />
                   {errors.email && <p className="mt-1.5 text-[12px] text-[#aa4136]">{errors.email}</p>}
                 </div>
                 <div>
-                  <label htmlFor="phone" className="mono-label text-[#6f5d4c]">Phone / WhatsApp</label>
+                  <label htmlFor="phone" className="mono-label text-[#4c6070]">Phone / WhatsApp</label>
                   <input id="phone" value={phone} onChange={(e) => { setPhone(e.target.value); clearError("phone"); }} className="field mt-2" placeholder="+254 700 000 000" autoComplete="tel" maxLength={40} aria-invalid={!!errors.phone} />
                   {errors.phone && <p className="mt-1.5 text-[12px] text-[#aa4136]">{errors.phone}</p>}
                 </div>
                 <div>
-                  <label htmlFor="nationality" className="mono-label text-[#6f5d4c]">Country of residence</label>
+                  <label htmlFor="nationality" className="mono-label text-[#4c6070]">Country of residence</label>
                   <input id="nationality" value={nationality} onChange={(e) => { setNationality(e.target.value); clearError("nationality"); }} className="field mt-2" placeholder={corridor.countries[0]} autoComplete="country-name" maxLength={80} aria-invalid={!!errors.nationality} />
                   {errors.nationality && <p className="mt-1.5 text-[12px] text-[#aa4136]">{errors.nationality}</p>}
                 </div>
                 <div>
-                  <span className="mono-label text-[#6f5d4c]">Assigned coordinator</span>
-                  <div className="mt-2 flex h-[42px] items-center gap-2 rounded-xl border border-[#3a2c22]/10 bg-[#3a2c22]/[0.03] px-3 text-[13px] text-[#5a493b]">
+                  <span className="mono-label text-[#4c6070]">Assigned coordinator</span>
+                  <div className="mt-2 flex h-[42px] items-center gap-2 rounded-xl border border-[#152531]/10 bg-[#152531]/[0.03] px-3 text-[13px] text-[#3c5060]">
                     Priya Nair · {corridor.languages.join(" / ")}
                   </div>
                 </div>
               </div>
 
-              <label className="mt-6 flex cursor-pointer items-start gap-3 rounded-2xl border border-[#3a2c22]/10 bg-[#3a2c22]/[0.035] p-4">
+              <label className="mt-6 flex cursor-pointer items-start gap-3 rounded-2xl border border-[#152531]/10 bg-[#152531]/[0.035] p-4">
                 <input type="checkbox" checked={consent} onChange={(e) => { setConsent(e.target.checked); clearError("consent"); }} className="mt-0.5 h-4 w-4 accent-[#b9502b]" />
-                <span className="text-[12.5px] leading-relaxed text-[#5a493b]">
-                  <b className="text-[#2b211a]">Consent to care coordination (v2.0-demo).</b> I agree that Nexura may process my health
+                <span className="text-[12.5px] leading-relaxed text-[#3c5060]">
+                  <b className="text-[#152531]">Consent to care coordination (v2.0-demo).</b> I agree that Nexura may process my health
                   information to obtain a hospital opinion, prepare a quote and coordinate travel and visa support. I understand
                   Nexura is not a medical provider, does not give clinical advice, and does not hold my money — payments settle
                   through a licensed payment partner. I can withdraw consent, request a copy of my record or ask for erasure at
@@ -552,7 +552,7 @@ export default function BookingWizard() {
                   )}
                 </button>
               </div>
-              <p className="mt-3 text-right font-mono text-[11px] text-[#8d7a65]">
+              <p className="mt-3 text-right font-mono text-[11px] text-[#5c7181]">
                 Demo only · no card is charged · the hold is simulated through a licensed payment partner
               </p>
             </div>
@@ -563,10 +563,10 @@ export default function BookingWizard() {
       {/* ------------------------------------------------------------ sticky summary */}
       <aside className="lg:sticky lg:top-24 lg:self-start">
         <div className="card overflow-hidden rounded-[26px]">
-          <div className="border-b border-[#3a2c22]/8 px-5 py-4">
-            <div className="mono-label text-[#7f6c58]">Care plan summary</div>
-            <div className="mt-1 text-[15px] font-semibold text-[#2b211a]">{procedure.shortName} · {hospital.shortName}</div>
-            <div className="mt-0.5 text-[12px] text-[#6f5d4c]">{corridor.name} → {hospital.city}</div>
+          <div className="border-b border-[#152531]/8 px-5 py-4">
+            <div className="mono-label text-[#5b7080]">Care plan summary</div>
+            <div className="mt-1 text-[15px] font-semibold text-[#152531]">{procedure.shortName} · {hospital.shortName}</div>
+            <div className="mt-0.5 text-[12px] text-[#4c6070]">{corridor.name} → {hospital.city}</div>
           </div>
           <div className="space-y-3 px-5 py-4 text-[12.5px]">
             {[
@@ -580,33 +580,33 @@ export default function BookingWizard() {
               ["Visa", corridor.visa.required ? `${corridor.visa.type} · ${corridor.visa.validity}` : "Not required"],
             ].map(([k, v]) => (
               <div key={k} className="flex items-start justify-between gap-4">
-                <span className="text-[#7f6c58]">{k}</span>
-                <span className="max-w-[62%] text-right text-[#46372b]">{v}</span>
+                <span className="text-[#5b7080]">{k}</span>
+                <span className="max-w-[62%] text-right text-[#2a3d4b]">{v}</span>
               </div>
             ))}
           </div>
           {quote && (
-            <div className="border-t border-[#3a2c22]/8 bg-[#3a2c22]/[0.045] px-5 py-4">
+            <div className="border-t border-[#152531]/8 bg-[#152531]/[0.045] px-5 py-4">
               <div className="flex items-end justify-between">
                 <div>
-                  <div className="mono-label text-[#7f6c58]">All-in estimate</div>
-                  <div className="mt-0.5 text-[11px] text-[#6f5d4c]">Reserve today {usd(quote.dueNowUsd)} (refundable)</div>
+                  <div className="mono-label text-[#5b7080]">All-in estimate</div>
+                  <div className="mt-0.5 text-[11px] text-[#4c6070]">Reserve today {usd(quote.dueNowUsd)} (refundable)</div>
                 </div>
-                <div className="font-display text-[36px] leading-none text-[#2b211a]">{usd(quote.totalUsd)}</div>
+                <div className="font-display text-[36px] leading-none text-[#152531]">{usd(quote.totalUsd)}</div>
               </div>
-              <div className="mt-3 space-y-1.5 border-t border-[#3a2c22]/8 pt-3 text-[11.5px] text-[#6f5d4c]">
-                <div className="flex justify-between"><span>Hospital tariff</span><span className="font-mono text-[#5a493b]">{usd(quote.tariffUsd)}</span></div>
-                <div className="flex justify-between"><span>Nexura fee (10%)</span><span className="font-mono text-[#5a493b]">{usd(quote.platformFeeUsd)}</span></div>
-                <div className="flex justify-between"><span>Travel + 6% handling</span><span className="font-mono text-[#5a493b]">{usd(quote.travelTotalUsd)}</span></div>
-                <div className="flex justify-between"><span>Visa / document filing</span><span className="font-mono text-[#5a493b]">{usd(quote.visaUsd)}</span></div>
-                <div className="flex justify-between"><span>Currency reserve (cap {quote.fxCapPct}%)</span><span className="font-mono text-[#5a493b]">{usd(quote.fxReserveUsd)}</span></div>
+              <div className="mt-3 space-y-1.5 border-t border-[#152531]/8 pt-3 text-[11.5px] text-[#4c6070]">
+                <div className="flex justify-between"><span>Hospital tariff</span><span className="font-mono text-[#3c5060]">{usd(quote.tariffUsd)}</span></div>
+                <div className="flex justify-between"><span>Nexura fee (10%)</span><span className="font-mono text-[#3c5060]">{usd(quote.platformFeeUsd)}</span></div>
+                <div className="flex justify-between"><span>Travel + 6% handling</span><span className="font-mono text-[#3c5060]">{usd(quote.travelTotalUsd)}</span></div>
+                <div className="flex justify-between"><span>Visa / document filing</span><span className="font-mono text-[#3c5060]">{usd(quote.visaUsd)}</span></div>
+                <div className="flex justify-between"><span>Currency reserve (cap {quote.fxCapPct}%)</span><span className="font-mono text-[#3c5060]">{usd(quote.fxReserveUsd)}</span></div>
               </div>
             </div>
           )}
         </div>
-        <div className="mt-4 flex items-start gap-2.5 rounded-2xl border border-[#3a2c22]/8 bg-[#3a2c22]/[0.02] px-4 py-3.5">
+        <div className="mt-4 flex items-start gap-2.5 rounded-2xl border border-[#152531]/8 bg-[#152531]/[0.02] px-4 py-3.5">
           <ShieldCheck size={15} className="mt-0.5 shrink-0 text-[#b9502b]" />
-          <p className="text-[11.5px] leading-relaxed text-[#6f5d4c]">
+          <p className="text-[11.5px] leading-relaxed text-[#4c6070]">
             No real payment is taken in this prototype. In production, holds and settlements run through a licensed payment
             partner with split settlement; Nexura never holds or pools patient funds.
           </p>

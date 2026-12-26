@@ -78,19 +78,19 @@ export default function JourneyRail() {
             >
               <span
                 className={`w-7 font-display text-[22px] leading-none transition-colors ${
-                  on ? "text-[#b9502b]" : "text-[#a08c76]"
+                  on ? "text-[#b9502b]" : "text-[#687d8d]"
                 }`}
               >
                 {String(i + 1).padStart(2, "0")}
               </span>
               <span className="flex-1">
-                <span className={`block font-display text-[25px] leading-none transition-colors ${on ? "text-[#2b211a]" : "text-[#5a493b]"}`}>
+                <span className={`block font-display text-[25px] leading-none transition-colors ${on ? "text-[#152531]" : "text-[#3c5060]"}`}>
                   {s.patientLabel}
                 </span>
-                <span className="mt-1 block font-mono text-[10px] uppercase tracking-[0.14em] text-[#8d7a65]">{DETAIL[s.id].slice}</span>
+                <span className="mt-1 block font-mono text-[10px] uppercase tracking-[0.14em] text-[#5c7181]">{DETAIL[s.id].slice}</span>
               </span>
               <span
-                className={`h-2 w-2 rounded-full transition-colors ${on ? "bg-[#b9502b]" : "bg-[#3a2c22]/15 group-hover:bg-[#3a2c22]/30"}`}
+                className={`h-2 w-2 rounded-full transition-colors ${on ? "bg-[#b9502b]" : "bg-[#152531]/15 group-hover:bg-[#152531]/30"}`}
               />
             </button>
           );
@@ -102,10 +102,10 @@ export default function JourneyRail() {
           <span className="chip !border-[#b9502b]/25 !bg-[#b9502b]/[0.07] !text-[#a5461f]">
             <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-[#b9502b]" /> Stage {active + 1} of 7
           </span>
-          <span className="mono-label !text-[9.5px] text-[#8d7a65]">{d.slice}</span>
+          <span className="mono-label !text-[9.5px] text-[#5c7181]">{d.slice}</span>
         </div>
-        <h3 className="font-display mt-6 text-[36px] leading-[1.02] text-[#2b211a]">{stage.patientLabel}</h3>
-        <p className="mt-3 text-[14.5px] leading-relaxed text-[#5a493b]">{stage.hint}</p>
+        <h3 className="font-display mt-6 text-[36px] leading-[1.02] text-[#152531]">{stage.patientLabel}</h3>
+        <p className="mt-3 text-[14.5px] leading-relaxed text-[#3c5060]">{stage.hint}</p>
 
         <dl className="mt-7 space-y-4">
           {[
@@ -113,16 +113,16 @@ export default function JourneyRail() {
             ["Nexura does", d.nexura],
             ["Hospital does", d.hospital],
           ].map(([k, v]) => (
-            <div key={k} className="grid grid-cols-[96px_1fr] gap-4 border-t border-[#3a2c22]/10 pt-4">
-              <dt className="mono-label pt-0.5 !text-[9.5px] text-[#8d7a65]">{k}</dt>
-              <dd className="text-[13.5px] leading-relaxed text-[#46372b]">{v}</dd>
+            <div key={k} className="grid grid-cols-[96px_1fr] gap-4 border-t border-[#152531]/10 pt-4">
+              <dt className="mono-label pt-0.5 !text-[9.5px] text-[#5c7181]">{k}</dt>
+              <dd className="text-[13.5px] leading-relaxed text-[#2a3d4b]">{v}</dd>
             </div>
           ))}
         </dl>
 
-        <div className="mt-7 flex flex-wrap items-center gap-2.5 rounded-xl border border-[#a0661a]/25 bg-[#a0661a]/[0.07] px-3.5 py-3">
-          <span className="mono-label !text-[9.5px] text-[#a0661a]">Logged</span>
-          <span className="font-mono text-[11.5px] text-[#6d4b20]">{d.audited}</span>
+        <div className="mt-7 flex flex-wrap items-center gap-2.5 rounded-xl border border-[#96580f]/25 bg-[#96580f]/[0.07] px-3.5 py-3">
+          <span className="mono-label !text-[9.5px] text-[#96580f]">Logged</span>
+          <span className="font-mono text-[11.5px] text-[#6b4a1c]">{d.audited}</span>
         </div>
       </div>
     </div>

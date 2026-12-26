@@ -94,13 +94,13 @@ export default function CaseThread({
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-[16px] font-semibold text-[#2b211a]">Messages{coordinator ? <span className="ml-2 text-[12px] font-normal text-[#6f5d4c]">with {coordinator}</span> : null}</h2>
-        <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] text-[#7f6c58]"><LockKeyhole size={11} /> private thread · {merged.length} message{merged.length === 1 ? "" : "s"}</span>
+        <h2 className="text-[16px] font-semibold text-[#152531]">Messages{coordinator ? <span className="ml-2 text-[12px] font-normal text-[#4c6070]">with {coordinator}</span> : null}</h2>
+        <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] text-[#5b7080]"><LockKeyhole size={11} /> private thread · {merged.length} message{merged.length === 1 ? "" : "s"}</span>
       </div>
 
       <ul ref={listRef} className="scrollbar-thin mt-4 max-h-[380px] space-y-3 overflow-y-auto pr-1" aria-live="polite">
         {merged.length === 0 && (
-          <li className="rounded-2xl border border-dashed border-[#3a2c22]/10 px-4 py-6 text-center text-[12.5px] text-[#6f5d4c]">
+          <li className="rounded-2xl border border-dashed border-[#152531]/10 px-4 py-6 text-center text-[12.5px] text-[#4c6070]">
             No messages yet. Ask about your visa file, travel, appointments or documents — a named coordinator replies, usually within one working day.
           </li>
         )}
@@ -108,15 +108,15 @@ export default function CaseThread({
           const mine = m.sender_role === "patient";
           return (
             <li key={m.id} className={`flex items-end gap-2.5 ${mine ? "flex-row-reverse" : ""}`}>
-              <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full font-mono text-[10px] font-semibold ${mine ? "bg-[#3a2c22]/10 text-[#33281f]" : "bg-[#b9502b]/20 text-[#a5461f]"}`}>
+              <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full font-mono text-[10px] font-semibold ${mine ? "bg-[#152531]/10 text-[#1b2c38]" : "bg-[#b9502b]/20 text-[#a5461f]"}`}>
                 {initials(m.sender_name)}
               </span>
-              <div className={`max-w-[82%] rounded-2xl border px-4 py-3 ${mine ? "rounded-br-md border-[#3a2c22]/10 bg-[#3a2c22]/[0.06]" : "rounded-bl-md border-[#b9502b]/20 bg-[#b9502b]/[0.07]"}`}>
+              <div className={`max-w-[82%] rounded-2xl border px-4 py-3 ${mine ? "rounded-br-md border-[#152531]/10 bg-[#152531]/[0.06]" : "rounded-bl-md border-[#b9502b]/20 bg-[#b9502b]/[0.07]"}`}>
                 <div className={`flex flex-wrap items-baseline gap-x-2 text-[11px] ${mine ? "justify-end" : ""}`}>
-                  <span className="font-semibold text-[#5a493b]">{m.sender_name}</span>
-                  <span className="font-mono text-[10px] text-[#8d7a65]">{fmt(m.created_at)}</span>
+                  <span className="font-semibold text-[#3c5060]">{m.sender_name}</span>
+                  <span className="font-mono text-[10px] text-[#5c7181]">{fmt(m.created_at)}</span>
                 </div>
-                <p className="mt-1 whitespace-pre-wrap text-[13px] leading-relaxed text-[#2b211a]">{m.body}</p>
+                <p className="mt-1 whitespace-pre-wrap text-[13px] leading-relaxed text-[#152531]">{m.body}</p>
               </div>
             </li>
           );
@@ -125,7 +125,7 @@ export default function CaseThread({
       </ul>
 
       {canSend ? (
-        <form onSubmit={send} className="mt-4 border-t border-[#3a2c22]/8 pt-4">
+        <form onSubmit={send} className="mt-4 border-t border-[#152531]/8 pt-4">
           <label htmlFor={`thread-${sendUrl}`} className="sr-only">Write a message</label>
           <textarea
             id={`thread-${sendUrl}`}
@@ -140,7 +140,7 @@ export default function CaseThread({
             }}
           />
           <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
-            <span className="text-[11px] leading-relaxed text-[#8d7a65]">
+            <span className="text-[11px] leading-relaxed text-[#5c7181]">
               {body.length > 0 ? `${body.length}/2000 · ⌘↵ to send` : "Routed to your named coordinator. Not for emergencies — call local emergency services."}
             </span>
             <button type="submit" disabled={busy || body.trim().length === 0} className="btn-ghost !py-2 !text-[12px] disabled:opacity-50">
@@ -150,7 +150,7 @@ export default function CaseThread({
           {error && <p className="mt-2 text-[12px] text-[#aa4136]" role="alert">{error}</p>}
         </form>
       ) : (
-        <p className="mt-3 border-t border-[#3a2c22]/8 pt-3 text-[11.5px] text-[#8d7a65]">Your role can read this thread but cannot send messages.</p>
+        <p className="mt-3 border-t border-[#152531]/8 pt-3 text-[11.5px] text-[#5c7181]">Your role can read this thread but cannot send messages.</p>
       )}
     </div>
   );

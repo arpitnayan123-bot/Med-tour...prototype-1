@@ -18,10 +18,10 @@ export default function BookPage() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <div className="mono-label text-[#a5461f]">Patient booking · demo</div>
-            <h1 className="font-display mt-3 text-[44px] leading-[1.02] text-[#2b211a] sm:text-[58px]">
+            <h1 className="font-display mt-3 text-[44px] leading-[1.02] text-[#152531] sm:text-[58px]">
               Plan your care, <span className="italic text-[#a5461f]">line by line.</span>
             </h1>
-            <p className="mt-3 max-w-[560px] text-[14.5px] leading-relaxed text-[#5a493b]">
+            <p className="mt-3 max-w-[560px] text-[14.5px] leading-relaxed text-[#3c5060]">
               Four questions, one transparent quote and a private link to follow every step. No account, no card, no pressure.
             </p>
           </div>

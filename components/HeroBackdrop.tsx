@@ -13,7 +13,9 @@ const VIDEO_QUERY = "(min-width: 1024px) and (prefers-reduced-motion: no-prefere
  * Media layer for the hero's organ film: the organ loop on large screens, the
  * poster frame everywhere else. The poster <img> is always present for a fast
  * first paint; the <video> is only mounted once the media query matches, so
- * mobile and reduced-motion sessions never fetch the 1.6 MB MP4. It fills the
+ * mobile and reduced-motion sessions never fetch the 5.5 MB MP4. Both files
+ * are re-rendered at 1696×956 (2× of the 848×478 original) so the organ stays
+ * crisp on large displays. It fills the
  * unboxed visual layer and is masked, filtered and placed by the hero stage
  * (see `.hero-visual` in globals.css) so it is never drawn behind the copy.
  */
@@ -53,8 +55,8 @@ export default function HeroBackdrop() {
       <img
         src="/hero-poster.jpg"
         alt=""
-        width={848}
-        height={478}
+        width={1696}
+        height={956}
         fetchPriority="high"
         decoding="async"
         className="absolute inset-0 h-full w-full object-cover object-center"

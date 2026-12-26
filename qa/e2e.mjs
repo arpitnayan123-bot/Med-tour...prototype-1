@@ -59,13 +59,18 @@ const heroGeom = await page.evaluate(() => {
   const c = document.querySelector(".hero-copy")?.getBoundingClientRect();
   const cta = document.querySelector(".hero-copy .btn-primary")?.getBoundingClientRect();
   const tile = document.querySelector("video");
+  const poster = document.querySelector(".hero-visual img");
+  const header = document.querySelector("header");
   return {
-    v: v && { top: Math.round(v.top), left: Math.round(v.left), width: Math.round(v.width), bottom: Math.round(v.bottom) },
+    v: v && { top: Math.round(v.top), left: Math.round(v.left), right: Math.round(v.right), width: Math.round(v.width), height: Math.round(v.height), bottom: Math.round(v.bottom) },
     c: c && { left: Math.round(c.left), right: Math.round(c.right), top: Math.round(c.top) },
     ctaBottom: cta ? Math.round(cta.bottom) : null,
     iw: window.innerWidth,
     ih: window.innerHeight,
     playing: !!tile && !tile.paused && tile.muted && tile.loop && tile.playsInline && tile.readyState >= 2,
+    video: tile ? { w: tile.videoWidth, h: tile.videoHeight } : null,
+    poster: poster ? { w: poster.getAttribute("width"), h: poster.getAttribute("height") } : null,
+    nav: header ? { height: Math.round(header.getBoundingClientRect().height), blur: getComputedStyle(header).backdropFilter || getComputedStyle(header).webkitBackdropFilter } : null,
   };
 });
 check(
@@ -74,10 +79,34 @@ check(
   JSON.stringify({ playing: heroGeom.playing })
 );
 check(
-  "desktop hero film bleeds to the top-right edge without a card and never covers the copy",
-  !!heroGeom.v && heroGeom.v.top === 0 && heroGeom.v.width >= heroGeom.iw * 0.4 && heroGeom.c.left < heroGeom.v.left && heroGeom.v.left >= heroGeom.c.right - 2 && heroGeom.v.bottom <= heroGeom.ih && heroGeom.ctaBottom <= heroGeom.ih,
+  "hero media is 2x re-rendered (1696×956 video + matching poster attributes)",
+  heroGeom.video?.w === 1696 && heroGeom.video?.h === 956 && heroGeom.poster?.w === "1696" && heroGeom.poster?.h === "956",
+  JSON.stringify({ video: heroGeom.video, poster: heroGeom.poster })
+);
+check(
+  "desktop hero film starts just under the nav, larger, bleeds to the right edge and never covers the copy",
+  !!heroGeom.v && heroGeom.v.top >= 72 && heroGeom.v.top <= 96 && heroGeom.v.width >= heroGeom.iw * 0.56 && Math.abs(heroGeom.v.right - heroGeom.iw) <= 1 && heroGeom.c.left < heroGeom.v.left && heroGeom.v.left >= heroGeom.c.right - 2 && heroGeom.v.bottom <= heroGeom.ih && heroGeom.ctaBottom <= heroGeom.ih,
   JSON.stringify(heroGeom)
 );
+check(
+  "floating nav is 72px tall (incl. hairline) and starts clear before frosting on scroll",
+  heroGeom.nav?.height >= 72 && heroGeom.nav?.height <= 73 && /none|^$/.test(heroGeom.nav?.blur || "none"),
+  JSON.stringify(heroGeom.nav)
+);
+await page.evaluate(() => window.scrollTo(0, 320));
+await page.waitForTimeout(350);
+const navScrolled = await page.evaluate(() => {
+  const h = document.querySelector("header");
+  const cs = h ? getComputedStyle(h) : null;
+  return { blur: cs ? cs.backdropFilter || cs.webkitBackdropFilter : null, top: h ? Math.round(h.getBoundingClientRect().top) : null };
+});
+check(
+  "floating nav stays pinned and frosts once the page scrolls",
+  navScrolled.top === 0 && /blur/.test(navScrolled.blur || ""),
+  JSON.stringify(navScrolled)
+);
+await page.evaluate(() => window.scrollTo(0, 0));
+await page.waitForTimeout(200);
 await shot(page, "01-home-hero");
 
 for (const [id, name] of [["journey", "02-home-journey"], ["platform", "03-home-platform"], ["pricing", "04-home-pricing"], ["corridors", "05-home-corridors"], ["trust", "06-home-trust"], ["evidence", "07-home-evidence"]]) {
@@ -110,10 +139,13 @@ await overflow(mp, "mobile-home");
 const mobileGeom = await mp.evaluate(() => {
   const v = document.querySelector(".hero-visual")?.getBoundingClientRect();
   const c = document.querySelector(".hero-copy")?.getBoundingClientRect();
+  const cta = document.querySelector(".hero-copy .btn-primary")?.getBoundingClientRect();
   return {
-    v: v && { top: Math.round(v.top), left: Math.round(v.left), width: Math.round(v.width), bottom: Math.round(v.bottom) },
+    v: v && { top: Math.round(v.top), left: Math.round(v.left), width: Math.round(v.width), height: Math.round(v.height), bottom: Math.round(v.bottom), aspect: +(v.width / v.height).toFixed(3) },
     cTop: c ? Math.round(c.top) : null,
+    ctaBottom: cta ? Math.round(cta.bottom) : null,
     iw: window.innerWidth,
+    ih: window.innerHeight,
     videos: document.querySelectorAll("video").length,
   };
 });
@@ -123,11 +155,32 @@ check(
   `media=${mobileMedia.join(",")} videos=${mobileGeom.videos}`
 );
 check(
-  "mobile hero film spans full width from the very top, with the copy below it",
-  !!mobileGeom.v && mobileGeom.v.top === 0 && mobileGeom.v.left === 0 && mobileGeom.v.width === mobileGeom.iw && mobileGeom.cTop !== null && mobileGeom.v.bottom <= mobileGeom.cTop + 2,
+  "mobile hero film sits below the nav, full-width and larger (1.55), copy below it, primary CTA above the fold",
+  !!mobileGeom.v && mobileGeom.v.top >= 88 && mobileGeom.v.top <= 104 && mobileGeom.v.left === 0 && mobileGeom.v.width === mobileGeom.iw && Math.abs(mobileGeom.v.aspect - 1.55) <= 0.03 && mobileGeom.cTop !== null && mobileGeom.v.bottom <= mobileGeom.cTop + 2 && mobileGeom.ctaBottom <= mobileGeom.ih,
   JSON.stringify(mobileGeom)
 );
 await shot(mp, "08-mobile-home");
+
+// mobile menu: opens a frosted sheet with the five links and both actions, closes on Escape
+await mp.getByRole("button", { name: "Open menu" }).click();
+await mp.waitForSelector("#site-mobile-menu");
+await mp.waitForTimeout(350);
+const mobileMenu = await mp.evaluate(() => {
+  const panel = document.querySelector("#site-mobile-menu");
+  if (!panel) return null;
+  const links = Array.from(panel.querySelectorAll("a")).map((a) => a.textContent.trim());
+  return { links, expands: document.querySelector('header button[aria-controls="site-mobile-menu"]')?.getAttribute("aria-expanded") };
+});
+check(
+  "mobile menu shows the five section links plus staff and booking actions",
+  !!mobileMenu && ["Journey", "Platform", "Corridors", "Trust", "Evidence"].every((l) => mobileMenu.links.some((x) => x.endsWith(l))) && mobileMenu.links.some((x) => /Staff console/.test(x)) && mobileMenu.links.some((x) => /Plan my care/.test(x)) && mobileMenu.expands === "true",
+  JSON.stringify(mobileMenu)
+);
+await overflow(mp, "mobile-menu-open");
+await shot(mp, "08c-mobile-menu");
+await mp.keyboard.press("Escape");
+await mp.waitForTimeout(300);
+check("mobile menu closes on Escape", (await mp.locator("#site-mobile-menu").count()) === 0);
 await mp.locator("#platform").scrollIntoViewIfNeeded();
 await mp.waitForTimeout(600);
 await shot(mp, "08b-mobile-platform");
@@ -145,6 +198,16 @@ check(
   "tablet (820px) hero loads poster only, no film request",
   tabletMedia.includes("hero-poster.jpg") && !tabletMedia.includes("hero-loop.mp4") && (await tp.locator("video").count()) === 0,
   `media=${tabletMedia.join(",")}`
+);
+const tabletGeom = await tp.evaluate(() => {
+  const v = document.querySelector(".hero-visual")?.getBoundingClientRect();
+  const c = document.querySelector(".hero-copy")?.getBoundingClientRect();
+  return v && c ? { top: Math.round(v.top), left: Math.round(v.left), width: Math.round(v.width), height: Math.round(v.height), bottom: Math.round(v.bottom), aspect: +(v.width / v.height).toFixed(3), cTop: Math.round(c.top), iw: window.innerWidth } : null;
+});
+check(
+  "tablet hero film starts below the nav, spans full width at 1.55 with copy beneath it",
+  !!tabletGeom && tabletGeom.top >= 88 && tabletGeom.top <= 104 && tabletGeom.left === 0 && tabletGeom.width === tabletGeom.iw && Math.abs(tabletGeom.aspect - 1.55) <= 0.03 && tabletGeom.bottom <= tabletGeom.cTop + 2,
+  JSON.stringify(tabletGeom)
 );
 await overflow(tp, "tablet-home");
 await tctx.close();

@@ -32,7 +32,7 @@ export default function HeroGlobe() {
     <div ref={hostRef} className="absolute inset-0">
       <TerraDusk
         size={size}
-        background="#090604"
+        background="#050d14"
         stars={5}
         drag
         hover={6.8}
@@ -41,21 +41,21 @@ export default function HeroGlobe() {
       />
 
       {/* HUD overlay: engineered, not decorative. Pointer events pass through to the globe. */}
-      <div className="pointer-events-none absolute left-1/2 top-4 z-10 hidden -translate-x-1/2 items-center gap-2 rounded-full border border-[#f5e7d2]/15 bg-[#120d0a]/70 px-3.5 py-1.5 shadow-[inset_0_1px_0_rgba(255,235,210,0.08),0_16px_30px_-22px_rgba(0,0,0,0.8)] backdrop-blur-md sm:flex">
+      <div className="pointer-events-none absolute left-1/2 top-4 z-10 hidden -translate-x-1/2 items-center gap-2 rounded-full border border-[#d9e7f1]/15 bg-[#07121b]/70 px-3.5 py-1.5 shadow-[inset_0_1px_0_rgba(214,234,248,0.08),0_16px_30px_-22px_rgba(0,0,0,0.8)] backdrop-blur-md sm:flex">
         <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-[#e08b58]" />
-        <span className="mono-label whitespace-nowrap !text-[10px] text-[#e3d3bd]">Earth from orbit · drag to spin</span>
+        <span className="mono-label whitespace-nowrap !text-[10px] text-[#cfdde7]">Earth from orbit · drag to spin</span>
       </div>
 
       <div className="pointer-events-none absolute bottom-4 left-4 right-4 z-10 flex flex-col items-start gap-2 sm:flex-row sm:items-end sm:justify-between sm:gap-3">
-        <div className="rounded-xl border border-[#f5e7d2]/12 bg-[#120d0a]/78 px-3 py-2 shadow-[inset_0_1px_0_rgba(255,235,210,0.07)] backdrop-blur-md">
-          <div className="mono-label !text-[9.5px] text-[#b9a288]">Quote engine</div>
-          <div className="mt-0.5 font-mono text-[11px] text-[#efe3d1]">
+        <div className="rounded-xl border border-[#d9e7f1]/12 bg-[#07121b]/78 px-3 py-2 shadow-[inset_0_1px_0_rgba(214,234,248,0.07)] backdrop-blur-md">
+          <div className="mono-label !text-[9.5px] text-[#93a8b7]">Quote engine</div>
+          <div className="mt-0.5 font-mono text-[11px] text-[#e4eef5]">
             <span className="text-[#e8a273]">server-recomputed</span> · never trusted
           </div>
         </div>
-        <div className="rounded-xl border border-[#f5e7d2]/12 bg-[#120d0a]/78 px-3 py-2 shadow-[inset_0_1px_0_rgba(255,235,210,0.07)] backdrop-blur-md sm:text-right">
-          <div className="mono-label !text-[9.5px] text-[#b9a288]">Trust posture</div>
-          <div className="mt-0.5 font-mono text-[11px] text-[#efe3d1]">
+        <div className="rounded-xl border border-[#d9e7f1]/12 bg-[#07121b]/78 px-3 py-2 shadow-[inset_0_1px_0_rgba(214,234,248,0.07)] backdrop-blur-md sm:text-right">
+          <div className="mono-label !text-[9.5px] text-[#93a8b7]">Trust posture</div>
+          <div className="mt-0.5 font-mono text-[11px] text-[#e4eef5]">
             RBAC <span className="text-[#e8a273]">on</span> · ledger <span className="text-[#e3b878]">append-only</span>
           </div>
         </div>

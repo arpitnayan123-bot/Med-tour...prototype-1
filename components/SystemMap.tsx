@@ -48,8 +48,8 @@ const SLICES = [
 
 const LAYERS = [
   { label: "Interface", value: "Next.js · TypeScript · Tailwind · live Three.js corridor map", tone: "#b9502b" },
-  { label: "App rules", value: "Quote engine · refund steps · consent · hospital isolation · rate limiting · input validation", tone: "#a0661a" },
-  { label: "Security", value: "Protected history · tamper-evident audit trail · hashed passwords & signed sessions · licensed payment partner (demo)", tone: "#5f6f47" },
+  { label: "App rules", value: "Quote engine · refund steps · consent · hospital isolation · rate limiting · input validation", tone: "#96580f" },
+  { label: "Security", value: "Protected history · tamper-evident audit trail · hashed passwords & signed sessions · licensed payment partner (demo)", tone: "#2f6b58" },
 ];
 
 export default function SystemMap() {
@@ -76,17 +76,17 @@ export default function SystemMap() {
                 className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl border transition-colors ${
                   on
                     ? "border-[#b9502b]/25 bg-[#b9502b]/10 text-[#a5461f]"
-                    : "border-[#3a2c22]/12 bg-[#fbf7ee]/70 text-[#8d7a65]"
+                    : "border-[#152531]/12 bg-[#f7fbfd]/70 text-[#5c7181]"
                 }`}
               >
                 <x.icon size={18} strokeWidth={1.8} />
               </span>
               <span className="flex-1">
                 <span className="flex items-baseline gap-2.5">
-                  <span className={`font-mono text-[10px] tracking-[0.12em] ${on ? "text-[#a5461f]" : "text-[#8d7a65]"}`}>{x.id}</span>
-                  <span className={`font-display text-[25px] leading-none ${on ? "text-[#2b211a]" : "text-[#5a493b]"}`}>{x.name}</span>
+                  <span className={`font-mono text-[10px] tracking-[0.12em] ${on ? "text-[#a5461f]" : "text-[#5c7181]"}`}>{x.id}</span>
+                  <span className={`font-display text-[25px] leading-none ${on ? "text-[#152531]" : "text-[#3c5060]"}`}>{x.name}</span>
                 </span>
-                <span className="mt-1 block text-[12.5px] text-[#75624f]">{x.tagline}</span>
+                <span className="mt-1 block text-[12.5px] text-[#566b7b]">{x.tagline}</span>
               </span>
             </button>
           );
@@ -100,12 +100,12 @@ export default function SystemMap() {
             <span className="chip !border-[#b9502b]/25 !bg-[#b9502b]/[0.07] !text-[#a5461f]">
               <Icon size={13} /> Part {s.id}
             </span>
-            <span className="mono-label !text-[9.5px] text-[#8d7a65]">Pilot scope</span>
+            <span className="mono-label !text-[9.5px] text-[#5c7181]">Pilot scope</span>
           </div>
-          <h3 className="font-display relative mt-5 text-[34px] leading-none text-[#2b211a]">{s.name}</h3>
+          <h3 className="font-display relative mt-5 text-[34px] leading-none text-[#152531]">{s.name}</h3>
           <ul className="relative mt-5 space-y-3">
             {s.points.map((p) => (
-              <li key={p} className="flex items-start gap-3 text-[14px] leading-relaxed text-[#46372b]">
+              <li key={p} className="flex items-start gap-3 text-[14px] leading-relaxed text-[#2a3d4b]">
                 <span className="mt-0.5 grid h-[18px] w-[18px] shrink-0 place-items-center rounded-full bg-[#b9502b]/12 text-[#a5461f]">
                   <Check size={11} strokeWidth={3} />
                 </span>
@@ -113,19 +113,19 @@ export default function SystemMap() {
               </li>
             ))}
           </ul>
-          <div className="relative mt-6 rounded-xl border border-[#3a2c22]/10 bg-[#3a2c22]/[0.045] px-4 py-3">
-            <div className="mono-label !text-[9.5px] text-[#8d7a65]">Working in this prototype</div>
-            <div className="mt-1 text-[13px] text-[#3c2f25]">{s.live}</div>
+          <div className="relative mt-6 rounded-xl border border-[#152531]/10 bg-[#152531]/[0.045] px-4 py-3">
+            <div className="mono-label !text-[9.5px] text-[#5c7181]">Working in this prototype</div>
+            <div className="mt-1 text-[13px] text-[#22343f]">{s.live}</div>
           </div>
         </div>
 
         <div className="grid gap-2">
           {LAYERS.map((l) => (
-            <div key={l.label} className="flex items-start gap-4 rounded-2xl border border-[#3a2c22]/10 bg-[#fbf7ee]/55 px-4 py-3.5">
+            <div key={l.label} className="flex items-start gap-4 rounded-2xl border border-[#152531]/10 bg-[#f7fbfd]/55 px-4 py-3.5">
               <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full" style={{ background: l.tone }} />
               <div className="grid flex-1 gap-1 sm:grid-cols-[120px_1fr] sm:gap-4">
-                <div className="mono-label pt-0.5 !text-[9.5px] text-[#8d7a65]">{l.label}</div>
-                <div className="text-[13px] leading-relaxed text-[#46372b]">{l.value}</div>
+                <div className="mono-label pt-0.5 !text-[9.5px] text-[#5c7181]">{l.label}</div>
+                <div className="text-[13px] leading-relaxed text-[#2a3d4b]">{l.value}</div>
               </div>
             </div>
           ))}

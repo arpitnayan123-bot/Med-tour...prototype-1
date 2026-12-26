@@ -8,3 +8,7 @@ data/*.db-*
 next-env.d.ts
 *.tsbuildinfo
 qa/*.png
+
+qa/hero-*.jpg
+qa/hero-*.jsonl
+qa/hero-*-summary.json

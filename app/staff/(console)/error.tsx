@@ -14,11 +14,11 @@ export default function ConsoleError({ error, reset }: { error: Error & { digest
       <span className="grid h-12 w-12 place-items-center rounded-full border border-[#aa4136]/30 bg-[#aa4136]/10 text-[#8c3229]">
         <AlertTriangle size={20} />
       </span>
-      <h2 className="mt-4 text-[17px] font-semibold text-[#2b211a]">This workspace could not be loaded.</h2>
-      <p className="mt-2 max-w-[420px] text-[13px] leading-relaxed text-[#6f5d4c]">
+      <h2 className="mt-4 text-[17px] font-semibold text-[#152531]">This workspace could not be loaded.</h2>
+      <p className="mt-2 max-w-[420px] text-[13px] leading-relaxed text-[#4c6070]">
         Nothing was changed. Retry the request; if the problem persists, check the server log with the digest below.
       </p>
-      {error.digest && <p className="mt-2 font-mono text-[10.5px] text-[#8d7a65]">digest {error.digest}</p>}
+      {error.digest && <p className="mt-2 font-mono text-[10.5px] text-[#5c7181]">digest {error.digest}</p>}
       <button type="button" onClick={reset} className="btn-primary mt-6 !py-2.5 !text-[12.5px]"><RotateCcw size={13} /> Retry</button>
     </div>
   );

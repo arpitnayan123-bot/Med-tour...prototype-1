@@ -58,7 +58,7 @@ export default function PatientPrivacy({ refCode, token }: { refCode: string; to
         </button>
       </div>
       {done && (
-        <p className="mt-3 flex items-start gap-2 rounded-xl border border-[#b9502b]/25 bg-[#b9502b]/[0.07] px-3.5 py-2.5 text-[12px] leading-relaxed text-[#2f6149]" role="status">
+        <p className="mt-3 flex items-start gap-2 rounded-xl border border-[#b9502b]/25 bg-[#b9502b]/[0.07] px-3.5 py-2.5 text-[12px] leading-relaxed text-[#1f6b57]" role="status">
           <CheckCircle2 size={14} className="mt-0.5 shrink-0" />
           Request received and logged on your timeline. {done === "erasure" ? "The privacy admin will review it and process erasure — your coordinator may contact you to confirm identity first." : "Your coordinator will contact you to confirm the scope before anything changes."}
         </p>

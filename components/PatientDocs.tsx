@@ -17,8 +17,8 @@ type Doc = {
 };
 
 const STATUS: Record<string, { label: string; cls: string }> = {
-  pending: { label: "Pending", cls: "border-[#3a2c22]/15 text-[#6f5d4c]" },
-  uploaded: { label: "Uploaded · in review", cls: "border-[#a0661a]/35 text-[#a0661a] bg-[#a0661a]/[0.08]" },
+  pending: { label: "Pending", cls: "border-[#152531]/15 text-[#4c6070]" },
+  uploaded: { label: "Uploaded · in review", cls: "border-[#96580f]/35 text-[#96580f] bg-[#96580f]/[0.08]" },
   verified: { label: "Verified", cls: "border-[#b9502b]/35 text-[#a5461f] bg-[#b9502b]/[0.08]" },
   rejected: { label: "Needs re-upload", cls: "border-[#aa4136]/35 text-[#aa4136] bg-[#aa4136]/[0.08]" },
 };
@@ -59,15 +59,15 @@ export default function PatientDocs({ refCode, token, docs }: { refCode: string;
   return (
     <div>
       <div className="flex items-center justify-between">
-        <h2 className="text-[16px] font-semibold text-[#2b211a]">Documents</h2>
-        <span className="font-mono text-[11px] text-[#6f5d4c]">
+        <h2 className="text-[16px] font-semibold text-[#152531]">Documents</h2>
+        <span className="font-mono text-[11px] text-[#4c6070]">
           {verified}/{docs.length} verified{rejected > 0 ? ` · ${rejected} needs attention` : ""}
         </span>
       </div>
-      <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#3a2c22]/8" role="progressbar" aria-valuemin={0} aria-valuemax={docs.length} aria-valuenow={verified} aria-label="Documents verified">
+      <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#152531]/8" role="progressbar" aria-valuemin={0} aria-valuemax={docs.length} aria-valuenow={verified} aria-label="Documents verified">
         <div className="h-full rounded-full bg-[#b9502b] transition-all duration-700" style={{ width: `${(verified / Math.max(1, docs.length)) * 100}%` }} />
       </div>
-      <p className="mt-2.5 text-[12px] leading-relaxed text-[#7f6c58]">
+      <p className="mt-2.5 text-[12px] leading-relaxed text-[#5b7080]">
         This prototype records upload metadata only — no file leaves your device. In production, files are encrypted, scanned
         and stored in a secure India-based location with access limited to your granted care team.
       </p>
@@ -76,16 +76,16 @@ export default function PatientDocs({ refCode, token, docs }: { refCode: string;
         {docs.map((d) => {
           const s = STATUS[d.status] ?? STATUS.pending;
           return (
-            <li key={d.id} className={`rounded-2xl border px-4 py-3 ${d.status === "rejected" ? "border-[#aa4136]/30 bg-[#aa4136]/[0.04]" : "border-[#3a2c22]/8 bg-[#3a2c22]/[0.02]"}`}>
+            <li key={d.id} className={`rounded-2xl border px-4 py-3 ${d.status === "rejected" ? "border-[#aa4136]/30 bg-[#aa4136]/[0.04]" : "border-[#152531]/8 bg-[#152531]/[0.02]"}`}>
               <div className="flex flex-wrap items-center gap-3">
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#3a2c22]/[0.05] text-[#a5461f]">
-                  {d.status === "verified" ? <CheckCircle2 size={17} className="text-[#b9502b]" /> : d.status === "uploaded" ? <Clock3 size={17} className="text-[#a0661a]" /> : d.status === "rejected" ? <AlertCircle size={17} className="text-[#aa4136]" /> : <FileText size={17} />}
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#152531]/[0.05] text-[#a5461f]">
+                  {d.status === "verified" ? <CheckCircle2 size={17} className="text-[#b9502b]" /> : d.status === "uploaded" ? <Clock3 size={17} className="text-[#96580f]" /> : d.status === "rejected" ? <AlertCircle size={17} className="text-[#aa4136]" /> : <FileText size={17} />}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <div className="text-[13.5px] font-medium text-[#2b211a]">
-                    {d.name} {d.required ? <span className="text-[#aa4136]">*</span> : <span className="text-[11px] text-[#8d7a65]">(optional)</span>}
+                  <div className="text-[13.5px] font-medium text-[#152531]">
+                    {d.name} {d.required ? <span className="text-[#aa4136]">*</span> : <span className="text-[11px] text-[#5c7181]">(optional)</span>}
                   </div>
-                  <div className="mt-0.5 flex flex-wrap items-center gap-2 text-[11px] text-[#7f6c58]">
+                  <div className="mt-0.5 flex flex-wrap items-center gap-2 text-[11px] text-[#5b7080]">
                     <span>{d.category}</span>
                     <span className={`rounded-full border px-2 py-0.5 text-[10.5px] ${s.cls}`}>{s.label}</span>
                     {d.verified_by && <span>by {d.verified_by}</span>}
@@ -110,7 +110,7 @@ export default function PatientDocs({ refCode, token, docs }: { refCode: string;
                 </div>
               )}
               {justUploaded === d.name && d.status === "uploaded" && (
-                <p className="mt-2 text-[11.5px] text-[#2f6149]" role="status">Uploaded — your coordinator will review it shortly.</p>
+                <p className="mt-2 text-[11.5px] text-[#1f6b57]" role="status">Uploaded — your coordinator will review it shortly.</p>
               )}
             </li>
           );

@@ -16,13 +16,13 @@ export function Wordmark({ onDark = false }: { onDark?: boolean }) {
   return (
     <span className="inline-flex items-center gap-2.5">
       <span className="relative grid h-8 w-8 place-items-center rounded-[10px] border border-[#7c2f14]/40 bg-gradient-to-b from-[#c65a32] to-[#a8441f] shadow-[inset_0_1px_0_rgba(255,225,200,0.35),0_6px_14px_-8px_rgba(120,48,20,0.7)]">
-        <span className="absolute h-3.5 w-3.5 rounded-full border-[1.5px] border-[#fdf8ee]" />
-        <span className="absolute h-1 w-1 rounded-full bg-[#fdf8ee]" />
-        <span className="absolute right-[7px] top-[7px] h-1.5 w-1.5 rounded-full bg-[#fdf8ee]" />
+        <span className="absolute h-3.5 w-3.5 rounded-full border-[1.5px] border-[#f9fcfe]" />
+        <span className="absolute h-1 w-1 rounded-full bg-[#f9fcfe]" />
+        <span className="absolute right-[7px] top-[7px] h-1.5 w-1.5 rounded-full bg-[#f9fcfe]" />
       </span>
-      <span className={`font-display text-[23px] leading-none ${onDark ? "text-[#f8f0e3]" : "text-[#2b211a]"}`}>
+      <span className={`font-display text-[23px] leading-none tracking-[-0.012em] ${onDark ? "text-[#f4f9fc]" : "text-[#152531]"}`}>
         Nexura
-        <span className={`ml-1 font-mono text-[9px] font-medium tracking-[0.22em] ${onDark ? "text-[#e8a273]" : "text-[#a5461f]"}`}>OS</span>
+        <span className={`ml-1.5 align-[2px] font-mono text-[9px] font-medium tracking-[0.24em] ${onDark ? "text-[#e8a273]" : "text-[#a5461f]"}`}>OS</span>
       </span>
     </span>
   );
@@ -39,39 +39,52 @@ export default function SiteNav() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Close the mobile sheet on Escape or when the layout reaches desktop widths.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const onResize = () => {
+      if (mq.matches) setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    mq.addEventListener("change", onResize);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      mq.removeEventListener("change", onResize);
+    };
+  }, [open]);
+
   const solid = scrolled || open;
 
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300 ${
         solid
-          ? "border-b border-[#3a2c22]/10 bg-[#f6f0e3]/88 shadow-[0_18px_34px_-30px_rgba(74,46,24,0.55)] backdrop-blur-xl"
+          ? "border-b border-[#152531]/[0.07] bg-[#eaf2f8]/82 shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_18px_40px_-32px_rgba(10,38,60,0.5)] backdrop-blur-2xl backdrop-saturate-150"
           : "border-b border-transparent bg-transparent"
       }`}
     >
-      <nav className="mx-auto flex h-[68px] max-w-[1240px] items-center justify-between px-5 sm:px-8">
-        <Link href="/" aria-label="Nexura OS home" className="shrink-0">
+      <nav className="mx-auto flex h-[72px] max-w-[1240px] items-center justify-between px-5 sm:px-8 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-6">
+        <Link href="/" aria-label="Nexura OS home" className="shrink-0 lg:justify-self-start">
           <Wordmark />
         </Link>
 
-        <div className="hidden items-center gap-7 rounded-full border border-[#3a2c22]/10 bg-[#fbf7ee]/55 px-7 py-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.75)] backdrop-blur-md lg:flex">
+        <div className="nav-pill hidden items-center lg:flex lg:justify-self-center">
           {LINKS.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              className="group relative text-[13px] font-semibold text-[#5a493b] transition-colors hover:text-[#2b211a]"
-            >
+            <a key={l.href} href={l.href} className="nav-link">
               {l.label}
-              <span className="absolute inset-x-0 -bottom-0.5 h-px origin-left scale-x-0 bg-[#b9502b] transition-transform duration-300 group-hover:scale-x-100" />
             </a>
           ))}
         </div>
 
-        <div className="hidden items-center gap-4 lg:flex">
-          <Link href="/staff/login" className="btn-ghost !px-4 !py-2.5 !text-[12.5px]">
+        <div className="hidden items-center gap-2.5 lg:flex lg:justify-self-end">
+          <Link href="/staff/login" className="btn-ghost btn-sm !px-3.5 xl:!px-4">
             Staff console
           </Link>
-          <Link href="/book" className="btn-primary !px-5 !py-2.5 !text-[13px]">
+          <Link href="/book" className="btn-primary btn-sm !px-4 xl:!px-5">
             Plan my care <ArrowUpRight size={15} strokeWidth={2.4} />
           </Link>
         </div>
@@ -80,6 +93,7 @@ export default function SiteNav() {
           type="button"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
+          aria-controls="site-mobile-menu"
           onClick={() => setOpen((v) => !v)}
           className="icon-glass grid h-10 w-10 place-items-center lg:hidden"
         >
@@ -88,24 +102,31 @@ export default function SiteNav() {
       </nav>
 
       {open && (
-        <div className="border-t border-[#3a2c22]/10 bg-[#f8f2e6]/97 px-5 pb-7 pt-3 backdrop-blur-xl lg:hidden">
-          {LINKS.map((l, i) => (
-            <a
-              key={l.href}
-              href={l.href}
-              onClick={() => setOpen(false)}
-              className="flex items-baseline gap-4 border-b border-[#3a2c22]/8 py-3.5"
-            >
-              <span className="font-mono text-[10px] text-[#a5461f]">0{i + 1}</span>
-              <span className="font-display text-[26px] leading-none text-[#2b211a]">{l.label}</span>
-            </a>
-          ))}
-          <Link href="/staff/login" className="btn-ghost mt-5 w-full" onClick={() => setOpen(false)}>
-            Staff console
-          </Link>
-          <Link href="/book" className="btn-primary mt-3 w-full" onClick={() => setOpen(false)}>
-            Plan my care <ArrowUpRight size={15} />
-          </Link>
+        <div id="site-mobile-menu" className="menu-panel border-t border-white/70 bg-[#eef5fa]/95 backdrop-blur-2xl lg:hidden">
+          <div className="mx-auto max-w-[640px] px-5 pb-8 pt-1 sm:px-8">
+            {LINKS.map((l, i) => (
+              <a
+                key={l.href}
+                href={l.href}
+                onClick={() => setOpen(false)}
+                className="group flex items-baseline gap-4 border-b border-[#152531]/[0.08] py-4"
+              >
+                <span className="font-mono text-[10px] font-medium tracking-[0.18em] text-[#a5461f]">0{i + 1}</span>
+                <span className="font-display text-[28px] leading-none text-[#152531] transition-transform duration-200 group-hover:translate-x-1">
+                  {l.label}
+                </span>
+                <ArrowUpRight size={15} className="ml-auto self-center text-[#7b90a0] opacity-0 transition-opacity duration-200 group-hover:opacity-100" />
+              </a>
+            ))}
+            <div className="mt-7 grid gap-3">
+              <Link href="/staff/login" className="btn-ghost btn-lg w-full" onClick={() => setOpen(false)}>
+                Staff console
+              </Link>
+              <Link href="/book" className="btn-primary btn-lg w-full" onClick={() => setOpen(false)}>
+                Plan my care <ArrowUpRight size={15} />
+              </Link>
+            </div>
+          </div>
         </div>
       )}
     </header>
