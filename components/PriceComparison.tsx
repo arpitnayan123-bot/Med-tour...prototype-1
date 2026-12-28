@@ -17,7 +17,6 @@ import {
   CONDITION_STATUS_NOTE,
   PRICE_CONDITIONS,
   PRICE_COUNTRIES,
-  PRICE_COUNTRY_CODES,
   PRICE_DISCLAIMER,
   PRICE_SPECIALTIES,
   PRICE_TYPE_LABEL,
@@ -33,10 +32,10 @@ import {
 
 const STATUS_FILTERS: { value: "all" | ConditionStatus; label: string }[] = [
   { value: "all", label: "All stages" },
-  { value: "pilot", label: "Pilot candidate" },
-  { value: "next", label: "Next after gate" },
-  { value: "later", label: "Later phase" },
-  { value: "future", label: "Future module" },
+  { value: "pilot", label: "Pilot pathway" },
+  { value: "next", label: "Planned — next" },
+  { value: "later", label: "Planned — later" },
+  { value: "future", label: "Planned — future" },
 ];
 
 const STATUS_CHIP: Record<ConditionStatus, string> = {
@@ -50,7 +49,7 @@ function ScopeList({ condition }: { condition: PriceCondition }) {
   return (
     <div className="scope-lists">
       <div>
-        <div className="scope-heading">Candidate inclusions</div>
+        <div className="scope-heading">Inclusions to confirm</div>
         <ul>
           {condition.candidateIncludes.map((item) => (
             <li key={item}>
@@ -60,7 +59,7 @@ function ScopeList({ condition }: { condition: PriceCondition }) {
         </ul>
       </div>
       <div>
-        <div className="scope-heading">Candidate exclusions</div>
+        <div className="scope-heading">Usually not included</div>
         <ul>
           {condition.candidateExcludes.map((item) => (
             <li key={item}>
@@ -77,16 +76,16 @@ function ScopeDetails({ condition }: { condition: PriceCondition }) {
   return (
     <details className="scope-details">
       <summary>
-        <span>Candidate scope</span>
+        <span>Scope, inclusions &amp; exclusions</span>
         <ChevronDown size={13} aria-hidden className="scope-chevron" />
       </summary>
       <div className="scope-panel">
         <p className="scope-note">
-          Not a confirmed package. Scope is verified with the clinician and provider before a price can be published.
+          Scope is confirmed with the clinician and hospital before a final quote. This is what we check.
         </p>
         <ScopeList condition={condition} />
         <div className="scope-compare">
-          <span className="mono-label">Comparability key</span>
+          <span className="mono-label">What must match to compare prices</span>
           <ul>
             {condition.scopeRequirements.map((r) => (
               <li key={r}>{r}</li>
@@ -99,11 +98,9 @@ function ScopeDetails({ condition }: { condition: PriceCondition }) {
 }
 
 function PriceCellView({
-  condition,
   cell,
   country,
 }: {
-  condition: PriceCondition;
   cell: PriceCell;
   country: PriceCountry;
 }) {
@@ -122,33 +119,12 @@ function PriceCellView({
       </div>
       {verified ? (
         <div className="price-meta">
-          <span>Source {cell.sourceId ?? "recorded in register"}</span>
+          <span>Source {cell.sourceId ?? "recorded in quote"}</span>
           <span>{cell.priceDate ?? "date recorded"}</span>
         </div>
       ) : (
         <p className="price-note">{cell.note}</p>
       )}
-      <ScopeDetails condition={condition} />
-    </div>
-  );
-}
-
-function VerificationCell({ condition }: { condition: PriceCondition }) {
-  const anyVerified = PRICE_COUNTRY_CODES.some((code) => isVerifiedPrice(condition.cells[code]));
-  return (
-    <div className="verify-cell">
-      <span className={`status-chip ${anyVerified ? "status-live" : "status-future"}`}>
-        {anyVerified ? "Source captured" : "Awaiting verified source"}
-      </span>
-      <div className="verify-line">
-        <span>Comparability</span>
-        <strong>{anyVerified ? "Review required per country" : "Not comparable yet"}</strong>
-      </div>
-      <div className="verify-line">
-        <span>Last reviewed</span>
-        <strong>{anyVerified ? "See cell date" : "Pending verification"}</strong>
-      </div>
-      {condition.scopeNote && <p className="verify-note">{condition.scopeNote}</p>}
     </div>
   );
 }
@@ -204,8 +180,8 @@ export default function PriceComparison() {
           </h2>
         </div>
         <p className="max-w-[420px] text-[12.5px] leading-relaxed text-[#4c6070]">
-          Table on desktop, cards on mobile — same content, same order. Filters work offline of any price data; currency and
-          price-type filters unlock only when verified prices are published.
+          Table on desktop, cards on mobile — same content, same order. Source and date are shown only beside a
+          verified numeric price.
         </p>
       </div>
 
@@ -337,7 +313,7 @@ export default function PriceComparison() {
                 <thead>
                   <tr>
                     <th scope="col" className="col-procedure">
-                      Procedure &amp; candidate scope
+                      Procedure &amp; typical scope
                     </th>
                     {PRICE_COUNTRIES.map((c) => (
                       <th key={c.code} scope="col">
@@ -347,7 +323,6 @@ export default function PriceComparison() {
                         </span>
                       </th>
                     ))}
-                    <th scope="col">Verification</th>
                     <th scope="col">Action</th>
                   </tr>
                 </thead>
@@ -361,16 +336,14 @@ export default function PriceComparison() {
                         </div>
                         <div className="mt-2 font-display text-[25px] leading-[1.05] text-[#152531]">{c.name}</div>
                         <p className="mt-2 text-[12.5px] leading-[1.65] text-[#4c6070]">{c.summary}</p>
-                        <p className="mt-2 text-[11px] leading-relaxed text-[#5c7181]">{CONDITION_STATUS_NOTE[c.status]}</p>
+                        <p className="mt-1.5 text-[11px] leading-relaxed text-[#5c7181]">{CONDITION_STATUS_NOTE[c.status]}</p>
+                        <ScopeDetails condition={c} />
                       </th>
                       {PRICE_COUNTRIES.map((country) => (
                         <td key={country.code} data-country-col={country.code}>
-                          <PriceCellView condition={c} cell={c.cells[country.code]} country={country} />
+                          <PriceCellView cell={c.cells[country.code]} country={country} />
                         </td>
                       ))}
-                      <td>
-                        <VerificationCell condition={c} />
-                      </td>
                       <td className="col-action">
                         <Link
                           href={`/book?procedure=${c.id}`}
@@ -379,7 +352,7 @@ export default function PriceComparison() {
                           {REQUEST_QUOTE_LABEL} <ArrowUpRight size={14} aria-hidden className="shrink-0" />
                         </Link>
                         <p className="mt-2 text-[11px] leading-relaxed text-[#5c7181]">
-                          A coordinator confirms availability, scope and eligibility before quoting.
+                          Final quote after a coordinator confirms availability and clinical scope.
                         </p>
                       </td>
                     </tr>
@@ -399,7 +372,11 @@ export default function PriceComparison() {
                 </div>
                 <h3 className="font-display mt-2.5 text-[27px] leading-[1.04] text-[#152531]">{c.name}</h3>
                 <p className="mt-2 text-[12.5px] leading-[1.65] text-[#4c6070]">{c.summary}</p>
-                <p className="mt-2 text-[11px] leading-relaxed text-[#5c7181]">{CONDITION_STATUS_NOTE[c.status]}</p>
+                <p className="mt-1.5 text-[11px] leading-relaxed text-[#5c7181]">{CONDITION_STATUS_NOTE[c.status]}</p>
+
+                <div className="mt-4">
+                  <ScopeDetails condition={c} />
+                </div>
 
                 <div className="mt-4 space-y-2.5">
                   {PRICE_COUNTRIES.map((country) => (
@@ -409,14 +386,10 @@ export default function PriceComparison() {
                         <span className="font-mono text-[10px] tracking-[0.08em] text-[#5c7181]">{country.currency}</span>
                       </div>
                       <div className="mt-1.5">
-                        <PriceCellView condition={c} cell={c.cells[country.code]} country={country} />
+                        <PriceCellView cell={c.cells[country.code]} country={country} />
                       </div>
                     </div>
                   ))}
-                </div>
-
-                <div className="mt-4 rounded-2xl border border-[#152531]/10 bg-[#152531]/[0.025] px-3.5 py-3">
-                  <VerificationCell condition={c} />
                 </div>
 
                 <Link
@@ -425,6 +398,9 @@ export default function PriceComparison() {
                 >
                   {REQUEST_QUOTE_LABEL} <ArrowUpRight size={15} aria-hidden />
                 </Link>
+                <p className="mt-2 text-center text-[11px] leading-relaxed text-[#5c7181]">
+                  Final quote after a coordinator confirms availability and clinical scope.
+                </p>
               </article>
             ))}
           </div>

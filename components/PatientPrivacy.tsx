@@ -4,10 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { CheckCircle2, Loader2, ShieldAlert, UserX } from "lucide-react";
 
-/**
- * Data-subject rights from the patient portal. A request is recorded on the case timeline,
- * posted into the coordinator thread and audited; an admin then reviews and executes it.
- */
+/** Patient privacy requests: recorded on the care file timeline and reviewed by the privacy team. */
 export default function PatientPrivacy({ refCode, token }: { refCode: string; token: string }) {
   const router = useRouter();
   const [busy, setBusy] = useState<string | null>(null);
@@ -42,7 +39,7 @@ export default function PatientPrivacy({ refCode, token }: { refCode: string; to
       <div className="flex flex-wrap gap-2">
         <button
           type="button"
-          onClick={() => request("erasure", "Request erasure of your personal data? Your coordinator and the privacy admin are notified; financial records are retained under the case reference as required by law.")}
+          onClick={() => request("erasure", "Request erasure of your personal data? Your coordinator and our privacy team are notified. Records the law requires us to keep are retained under your case reference only.")}
           disabled={busy !== null}
           className="btn-danger !px-3.5 !py-2 !text-[12px] disabled:opacity-50"
         >
@@ -60,7 +57,7 @@ export default function PatientPrivacy({ refCode, token }: { refCode: string; to
       {done && (
         <p className="mt-3 flex items-start gap-2 rounded-xl border border-[#b9502b]/25 bg-[#b9502b]/[0.07] px-3.5 py-2.5 text-[12px] leading-relaxed text-[#1f6b57]" role="status">
           <CheckCircle2 size={14} className="mt-0.5 shrink-0" />
-          Request received and logged on your timeline. {done === "erasure" ? "The privacy admin will review it and process erasure — your coordinator may contact you to confirm identity first." : "Your coordinator will contact you to confirm the scope before anything changes."}
+          Request received and logged on your timeline. {done === "erasure" ? "Our privacy team will review it and process erasure — your coordinator may contact you to confirm identity first." : "Your coordinator will contact you to confirm the scope before anything changes."}
         </p>
       )}
       {error && <p className="mt-3 text-[12px] text-[#aa4136]" role="alert">{error}</p>}

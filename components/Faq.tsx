@@ -7,7 +7,7 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "How are prices shown?",
-    a: "Indicative prices — final quote after clinical review. Only verified, sourced and dated prices are published; anything missing reads “Request a verified quote” — never zero and never an estimate. A final quote is itemised: hospital scope, Nexura coordination fee, travel, visa, taxes and any disclosed hospital commission shown separately.",
+    a: "Indicative prices — final quote after clinical review. Only verified, sourced and dated prices are published; anything missing reads “Request a verified quote” — never zero and never an estimate. A final quote is itemised: hospital charges, the Nexura coordination fee, travel, visa, taxes and other applicable charges shown separately.",
   },
   {
     q: "Does Nexura use AI to diagnose or prescribe?",
@@ -27,15 +27,15 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "Who can see my records?",
-    a: "Only the people whose role requires it, for the purpose you consented to: you, your assigned coordinator, treating clinicians, and a hospital or partner only where access is explicitly shared and scoped. Every access and change is logged. Consent is versioned and can be withdrawn; you can request a copy of your record or erasure.",
+    a: "Only the people whose role requires it, for the purpose you consented to: you, your coordinator, treating clinicians, and a hospital or partner only where access is explicitly shared and scoped. Every access and change is logged. Consent is versioned and can be withdrawn; you can request a copy of your record or erasure.",
   },
   {
     q: "How do you decide to add a new specialty or country?",
-    a: "One pathway at a time, after demand, partner quality, clinical readiness, patient experience and unit-economics gates pass. Chronic care starts with one validated condition; child development and mental health start with one verified multidisciplinary partner.",
+    a: "One pathway at a time, only after partner credentials, clinical readiness, patient experience and safety checks are verified. Chronic care starts with one validated condition; child development and mental health start with one verified multidisciplinary partner.",
   },
   {
     q: "Is this a live medical service?",
-    a: "No. This is an investor-facing prototype. Every case, document and payment shown is synthetic; no real payment is taken and no clinical advice is given.",
+    a: "No. This is a prototype. Every case, document and payment shown is illustrative; no real payment is taken and no clinical advice is given.",
   },
 ];
 

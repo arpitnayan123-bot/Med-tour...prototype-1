@@ -28,7 +28,7 @@ const H = (c) => ({ cookie: c, "content-type": "application/json" });
 const home = await fetch(`${BASE}/`);
 const homeHtml = await home.text();
 check("GET / 200", home.status === 200);
-check("home has hero copy", homeHtml.includes("Nexura turns one international care enquiry") && homeHtml.includes("all the way through."));
+check("home has patient-facing hero copy", homeHtml.includes("Nexura helps you plan treatment abroad") && homeHtml.includes("all the way through."));
 check("home has no application error", !homeHtml.includes("Application error"));
 const csp = home.headers.get("content-security-policy") || "";
 check("CSP header present and locks frame-ancestors", csp.includes("default-src 'self'") && csp.includes("frame-ancestors 'none'"), csp);
@@ -50,6 +50,53 @@ const carePage = await fetch(`${BASE}/care`);
 const careHtml = await carePage.text();
 check("GET /care 200", carePage.status === 200);
 check("care page carries pathway design caveat", careHtml.includes("Care,") && careHtml.includes("not a live clinical service"));
+const privacyPage = await fetch(`${BASE}/privacy`);
+const privacyHtml = await privacyPage.text();
+check("GET /privacy 200", privacyPage.status === 200);
+check(
+  "privacy page covers privacy, terms, refunds and contact with emergency guidance",
+  privacyHtml.includes('id="privacy"') &&
+    privacyHtml.includes('id="terms"') &&
+    privacyHtml.includes('id="refunds"') &&
+    privacyHtml.includes('id="contact"') &&
+    privacyHtml.includes("Medical emergency?") &&
+    /not an emergency service/i.test(privacyHtml),
+);
+check(
+  "home compares markets with labelled published figures and no source names",
+  homeHtml.includes("Comparing markets") &&
+    homeHtml.includes("Average guide price") &&
+    homeHtml.includes("Estimated package price") &&
+    homeHtml.includes("Published range") &&
+    homeHtml.includes("16,914") &&
+    homeHtml.includes("12,000") &&
+    homeHtml.includes("1,50,000") &&
+    homeHtml.includes("Request a verified quote") &&
+    !/Nuffield|Ramsay|Cleveland Clinic|Acibadem|Acıbadem|Yashoda|Pristyn/i.test(homeHtml),
+);
+check(
+  "pricing catalogue stays at 0/39 and carries no benchmark figures",
+  pricingHtml.includes("Request a verified quote") &&
+    !/16,914|16,579|28,510|11,065|12,000|1,50,000|2,30,000/.test(pricingHtml),
+);
+
+// Public HTML source, RSC payloads and hidden text must carry no internal, investor,
+// implementation-detail or synthetic-provider copy.
+const bookHtml = await bookPage.text();
+const caseLookupHtml = await (await fetch(`${BASE}/case`)).text();
+const staffLoginHtml = await (await fetch(`${BASE}/staff/login`)).text();
+const bannedPublic = /Nexura OS|OS v2|investor-facing|break-even|\b883\b|\b943\b|363 baseline|628\.3|789\.2|14\.43|5\.07 lakh|724\.85|26\.95|77\.40|90–120|50–100|EBITDA|\bP10\b|Nexura contribution|variable cost|unit.economics|Board-approved|learning window|pilot_build|Next\.js|TypeScript|Tailwind|Three\.js|SQLite|schema v3|idempotency|hashed password|signed session|SHA-256|123-screen|22-screen|REG-IN|REG-UK|REG-TR|REG-MH|Pending capture|Accessed: not yet|Finance validation|Legal & privacy check|Scheduled re-review|date_published|date_accessed|verification_status|next_review_date|Reserve today|Reserve my care|Demo accounts|demo account|Vaidya|Kaveri|Sanjeevani|Priya Nair|Money rail|Quote engine|Currency protection|Published tariff/i;
+for (const [name, html] of [
+  ["home", homeHtml],
+  ["book", bookHtml],
+  ["pricing", pricingHtml],
+  ["care", careHtml],
+  ["privacy", privacyHtml],
+  ["case lookup", caseLookupHtml],
+  ["staff login", staffLoginHtml],
+]) {
+  check(`public HTML source has no flagged internal or synthetic copy (${name})`, !bannedPublic.test(html), html.match(bannedPublic)?.[0] ?? "");
+}
 
 // 2. health (public, aggregate only)
 const health = await fetch(`${BASE}/api/health`);
@@ -68,7 +115,16 @@ const qj = await j(qr);
 check("quote 200", qr.status === 200 && qj.ok);
 check("quote total = 8086.24", Math.abs(qj.data.totalUsd - 8086.24) < 0.011, `got ${qj.data?.totalUsd}`);
 check("quote platform fee = 540", qj.data.platformFeeUsd === 540);
-check("quote commission disclosed, not charged", qj.data.commissionUsd === 540 && qj.data.lines.find((l) => l.key === "commission")?.kind === "info");
+check(
+  "quote response exposes patient-facing items only (no internal cost or margin fields)",
+  !("commissionUsd" in qj.data) &&
+    !("contributionUsd" in qj.data) &&
+    !("variableCostUsd" in qj.data) &&
+    !("fxReserveUsd" in qj.data) &&
+    Array.isArray(qj.data.lines) &&
+    qj.data.lines.length === 4 &&
+    !qj.data.lines.some((l) => ["commission", "fx", "travel_fee"].includes(l.key)),
+);
 const badQ = await fetch(`${BASE}/api/quote`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...qi, procedureId: "nope" }) });
 check("bad quote 400/422", badQ.status === 400 || badQ.status === 422);
 
@@ -112,6 +168,10 @@ check("oversized JSON body rejected before parsing (422, no case created)", over
 const pv = await fetch(`${BASE}/api/patient/${REF}?token=${TOKEN}`);
 const pvj = await j(pv);
 check("patient view 200", pv.status === 200 && pvj.ok);
+check(
+  "patient view exposes no synthetic provider, coordinator, margin or raw payment data",
+  !/hospitalName|coordinator|commissionUsd|contributionUsd|variableCostUsd|fxReserveUsd|"payments"|"ledger"|reservation_hold|package_balance|v2\.0-demo|Vaidya|Kaveri|Sanjeevani|Priya Nair/i.test(JSON.stringify(pvj)),
+);
 check("patient view has 7 docs", pvj.data.documents.length === 7);
 check("patient view starts with no messages", Array.isArray(pvj.data.messages) && pvj.data.messages.length === 0);
 const pvBad = await fetch(`${BASE}/api/patient/${REF}?token=${"0".repeat(48)}`);
@@ -374,7 +434,11 @@ check(
   (loginPage.headers.get("cache-control") || "").includes("no-store") && (loginPage.headers.get("x-robots-tag") || "").includes("noindex"),
   `${loginPage.headers.get("cache-control")} | ${loginPage.headers.get("x-robots-tag")}`,
 );
-check("demo mode login page shows demo accounts", loginPageHtml.includes("Demo accounts") && loginPageHtml.includes("ops@nexura.health"));
+check(
+  "staff login page is minimal and discloses no demo accounts or credentials",
+  loginPageHtml.includes("Staff sign in.") &&
+    !/Demo accounts|ops@nexura\.health|admin@nexura\.health|finance@nexura\.health|NexuraDemo/i.test(loginPageHtml),
+);
 const notFoundPage = await fetch(`${BASE}/case/NX-0000-999?token=${"a".repeat(48)}`);
 check("nonexistent case page 404", notFoundPage.status === 404);
 check(

@@ -1,17 +1,17 @@
 /**
- * Care-pathway content (brief sections C, D and K): surgical travel, recovery
- * and fit-to-fly, chronic care and child development / mental health.
+ * Patient-facing care-pathway content: planned surgery and recovery, recovery
+ * and fit-to-fly, chronic care, and child development / mental health.
  *
- * Status labels are deliberately explicit. Nothing here is a claim that a
- * clinical service is live: the prototype displays the pathway design and what
- * must be true before each module opens.
+ * Status labels are deliberately explicit. Nothing here claims a clinical
+ * service is live; each pathway explains the journey and what must be true
+ * before it opens.
  */
 
-export type PathwayStatus = "pilot_build" | "gated";
+export type PathwayStatus = "prototype" | "planned";
 
 export const PATHWAY_STATUS_LABEL: Record<PathwayStatus, string> = {
-  pilot_build: "Pilot build · verification in progress",
-  gated: "Gated module · opens only after gates pass",
+  prototype: "Prototype · verification in progress",
+  planned: "Planned pathway",
 };
 
 export type PathwayStep = {
@@ -29,7 +29,7 @@ export type CarePathway = {
   summary: string;
   onlineFirst: string;
   inCountry: string;
-  gate: string;
+  beforeOpening: string;
   steps: PathwayStep[];
 };
 
@@ -37,17 +37,17 @@ export const CARE_PATHWAYS: CarePathway[] = [
   {
     id: "surgical",
     name: "Planned surgery & recovery",
-    kicker: "Pilot pathway",
-    status: "pilot_build",
-    statusLabel: "Pilot build · partner and protocol verification in progress",
+    kicker: "Surgical care",
+    status: "prototype",
+    statusLabel: "Prototype · partner and clinical protocol verification in progress",
     summary:
-      "From first enquiry to home follow-up inside one care file. The pilot corridor is East Africa → Bengaluru / Chennai, starting with one surgical pathway and a small set of hospital partners.",
+      "From first enquiry to home follow-up inside one care file. The first planned route is East Africa → Bengaluru / Chennai, starting with one surgical pathway and a small set of verified hospital partners.",
     onlineFirst:
       "Enquiry, records and review, quote, consent, visa file and most follow-up are designed to work digitally.",
     inCountry:
       "Examination, surgery, hands-on recovery care and any in-person review that cannot be done safely remotely.",
-    gate:
-      "Opens only after signed partner agreements, clinical protocol approval and a supervised pilot with zero unresolved critical safety events.",
+    beforeOpening:
+      "Open only after signed partner agreements, clinical protocol agreement and a supervised first phase with no unresolved critical safety event.",
     steps: [
       { title: "Enquiry received", owner: "Patient · coordinator", detail: "Contact verified, consent to contact recorded, red-flag screening question asked and the case file opened." },
       { title: "Documents", owner: "Coordinator · authorised verifier", detail: "Checklist issued. Patient sees Pending / Verified / Rejected with a reason. Completeness checks never auto-verify clinical content." },
@@ -67,19 +67,19 @@ export const CARE_PATHWAYS: CarePathway[] = [
   {
     id: "recovery",
     name: "Recovery & fit-to-fly",
-    kicker: "Pilot build",
-    status: "pilot_build",
-    statusLabel: "Pilot build · partner-first recovery, no building lease",
+    kicker: "Recovery care",
+    status: "prototype",
+    statusLabel: "Prototype · recovery with verified partner facilities",
     summary:
-      "Recovery is planned, not improvised: a named recovery partner, structured milestones and clear escalation. Partner facilities come first; Nexura does not lease a recovery building before demand is proven.",
+      "Recovery is planned, not improvised: a verified recovery partner, structured milestones and clear escalation. Care is arranged with verified partner facilities — Nexura coordinates your plan and follow-up.",
     onlineFirst:
       "The recovery plan, diary, appointment schedule and follow-up reviews.",
     inCountry:
       "Hands-on physiotherapy, clinical observations and any care that needs a licensed professional present.",
-    gate:
-      "Opens only with a named recovery partner, credential verification, approved observation scope and an escalation protocol.",
+    beforeOpening:
+      "Open only with a named recovery partner, credential verification, agreed observation scope and an escalation protocol.",
     steps: [
-      { title: "Partner-first recovery tiers", owner: "Operations · clinical lead", detail: "Verified recovery partners — facility or hotel-based stay with recorded accessibility and companion policy — before any Nexura-leased premises." },
+      { title: "Recovery plan & partner", owner: "Coordinator · clinical lead", detail: "A verified recovery partner — facility or hotel-based stay with recorded accessibility and companion policy — and a clear plan with milestones." },
       { title: "Licensed clinical observations", owner: "Licensed recovery clinicians", detail: "Observations recorded by licensed clinicians, alongside patient-reported diary entries, each labelled by source." },
       { title: "Physiotherapy, nutrition & accessibility", owner: "Recovery partner · coordinator", detail: "Each need has an owner, schedule and completion status. Equipment, companion and accessibility needs live in the same plan." },
       { title: "Early-warning escalation", owner: "On-call clinician", detail: "Out-of-range observations trigger a human check. Red-flag symptoms show emergency guidance first — never a wait-for-reply message." },
@@ -90,17 +90,17 @@ export const CARE_PATHWAYS: CarePathway[] = [
   {
     id: "chronic",
     name: "Chronic care",
-    kicker: "Future module",
-    status: "gated",
-    statusLabel: "Gated · starts with one validated condition",
+    kicker: "Long-term care",
+    status: "planned",
+    statusLabel: "Planned · starts with one validated condition",
     summary:
-      "Online-first follow-up for one validated condition, with clear review dates and escalation. Added only after the surgical pilot passes its demand, recovery, safety and unit-economics gates.",
+      "Online-first follow-up for one validated condition, with clear review dates and escalation. Planned after the surgical pathway is verified for safety and recovery quality.",
     onlineFirst:
       "Assessment, scheduled virtual reviews, home monitoring where appropriate and plan updates.",
     inCountry:
       "Hands-on examination, diagnostics or urgent care when a clinician decides remote care is not enough.",
-    gate:
-      "Opens only with one validated condition, an approved clinical protocol, positive contribution margin on completed cases and no safety gate breach.",
+    beforeOpening:
+      "Open only with one validated condition, an agreed clinical protocol and no unresolved safety concern.",
     steps: [
       { title: "Assessment & baseline", owner: "Verified clinician · coordinator", detail: "One condition, history, current medicines, baseline measures and accessibility needs recorded." },
       { title: "Care plan", owner: "Clinician", detail: "Goals, review dates, monitoring and red flags in one versioned plan the patient can read." },
@@ -109,23 +109,23 @@ export const CARE_PATHWAYS: CarePathway[] = [
       { title: "Medication review", owner: "Authorised prescriber", detail: "Only the prescriber changes medication. Nexura never generates a prescription." },
       { title: "Escalation", owner: "Clinician · local care contact", detail: "Urgent issues are directed to local urgent care or emergency services and logged." },
       { title: "Outcome review", owner: "Clinician", detail: "Compare baseline with follow-up using clinician-selected measures and record missing data." },
-      { title: "Subscription clarity", owner: "Finance · product", detail: "One published duration, what monitoring and reviews are included, and what happens on pause or cancel." },
+      { title: "Subscription clarity", owner: "Billing · coordinator", detail: "One published duration, what monitoring and reviews are included, and what happens on pause or cancel." },
     ],
   },
   {
     id: "child",
     name: "Child development & mental health",
-    kicker: "Future module",
-    status: "gated",
-    statusLabel: "Gated · starts with one verified multidisciplinary partner",
+    kicker: "Child & family care",
+    status: "planned",
+    statusLabel: "Planned · starts with one verified multidisciplinary partner",
     summary:
       "A verified multidisciplinary partner, guardian consent plus age-appropriate child assent, and school collaboration only with specific consent. Extra safeguarding and data protection apply from the first contact.",
     onlineFirst:
       "Assessment interviews, parent coaching, therapy sessions where clinically appropriate and progress reviews.",
     inCountry:
       "In-person multidisciplinary assessment or therapy when the clinical team decides remote care is not appropriate.",
-    gate:
-      "Opens only with a verified multidisciplinary partner, approved safeguarding policy, child-data privacy assessment and a consent/assent audit.",
+    beforeOpening:
+      "Open only with a verified multidisciplinary partner, an agreed safeguarding policy, a child-data privacy assessment and a consent/assent audit.",
     steps: [
       { title: "Verified partner directory", owner: "Partner clinical director", detail: "Only verified professionals are listed, with credentials, scope, language, age range, verification date and re-verification date." },
       { title: "Guardian consent + child assent", owner: "Guardian · child (age-appropriate) · clinician", detail: "Two separate records, explained in a way suited to the child’s age." },
@@ -144,7 +144,7 @@ export function getCarePathway(id: string): CarePathway | undefined {
   return CARE_PATHWAYS.find((p) => p.id === id);
 }
 
-/** Non-negotiables that apply to every pathway. */
+/** Non-negotiables that apply to every pathway, in plain language. */
 export const CARE_PRINCIPLES: { title: string; detail: string }[] = [
   {
     title: "Care-first, online where appropriate",
@@ -160,19 +160,19 @@ export const CARE_PRINCIPLES: { title: string; detail: string }[] = [
   },
   {
     title: "No AI diagnosis, prescription or automated decisions",
-    detail: "Nexura does not diagnose, prescribe or make automated clinical decisions. Any future administrative AI is human-reviewed and separately approved.",
+    detail: "Nexura does not diagnose, prescribe or make automated clinical decisions. Any future administrative AI is human-reviewed and separately agreed.",
   },
   {
     title: "Complication cover only through a licensed insurer or TPA",
     detail: "We never describe unauthorised protection as insurance. Eligibility, limits, exclusions and claims steps are published when a licensed product exists.",
   },
   {
-    title: "Partner-first before any building",
-    detail: "Recovery starts with verified partner facilities. Nexura does not lease or operate a building until demand and partner economics are proven.",
+    title: "Care delivered by licensed partners",
+    detail: "Hospitals and licensed clinicians provide treatment. Nexura coordinates the care file, quote, documents, travel and follow-up — it does not operate clinics or deliver clinical care.",
   },
   {
     title: "One validated thing at a time",
-    detail: "Chronic care begins with one validated condition; mental health and child development with one verified multidisciplinary partner.",
+    detail: "Chronic care begins with one validated condition; mental health and child development with one verified multidisciplinary partner so quality can be checked before expanding.",
   },
   {
     title: "Guardians and children are protected",
@@ -184,87 +184,47 @@ export const CARE_PRINCIPLES: { title: string; detail: string }[] = [
   },
 ];
 
-export type ExpansionGate = {
-  gate: string;
-  green: string;
-  amber: string;
-  red: string;
-};
-
-/** Qualitative stop / expand gates. Finance and clinical governance set the numbers before a pilot opens. */
-export const EXPANSION_GATES: ExpansionGate[] = [
-  {
-    gate: "Demand",
-    green: "Qualified enquiries and paid bookings hit the pre-agreed target for two consecutive months.",
-    amber: "Volume below target but growing, or a strong validated niche with a signed corrective plan.",
-    red: "No validated demand after the pre-agreed review window.",
-  },
-  {
-    gate: "Partner quality",
-    green: "Written agreement; licences, accreditation and clinician credentials verified and dated.",
-    amber: "Minor documentation gaps with a dated remediation plan.",
-    red: "Unresolved credential, quality or governance red flag.",
-  },
-  {
-    gate: "Clinical readiness",
-    green: "Named clinical owner, approved protocol, fit-to-fly, red-flag and safeguarding pathways live.",
-    amber: "Non-critical protocol gaps with a mitigation plan.",
-    red: "No supervised clinical pathway or escalation cover.",
-  },
-  {
-    gate: "Patient experience",
-    green: "Satisfaction target met and follow-up completion target met; complaints handled within policy.",
-    amber: "One measure below target with a signed corrective plan.",
-    red: "Serious unresolved patient-safety or consent incident.",
-  },
-  {
-    gate: "Unit economics",
-    green: "Positive contribution margin per completed case after all direct costs and recovery reserve.",
-    amber: "Negative only inside a defined, board-approved learning window.",
-    red: "Persistent negative margin without a credible path to positive.",
-  },
-];
-
 export type ExceptionPath = {
   trigger: string;
   action: string;
   patientSees: string;
 };
 
+/** Plain-language explanations of what happens when something does not go to plan. */
 export const EXCEPTION_PATHS: ExceptionPath[] = [
   {
     trigger: "Missing or invalid document",
-    action: "Coordinator requests the specific item; a verifier rejects with a reason.",
+    action: "Your coordinator asks for the specific item; a document reviewer explains what needs fixing.",
     patientSees: "“Document needs attention” with exactly what to fix.",
   },
   {
     trigger: "Clinician disagreement",
-    action: "Clinical lead coordinates a second opinion; no forced consensus.",
+    action: "The clinical lead arranges a second opinion; no one is pushed into a decision.",
     patientSees: "“Clinical review requires more time” with a next date.",
   },
   {
-    trigger: "Abnormal symptoms or red flags",
-    action: "Emergency guidance shown first; on-call clinician alerted and escalation logged.",
+    trigger: "Worsening symptoms or red flags",
+    action: "Emergency guidance is shown first; a clinician is alerted and the escalation is recorded.",
     patientSees: "“Urgent: contact local emergency care — we are calling you.”",
   },
   {
     trigger: "Complication",
-    action: "Licensed clinician manages care; insurer/TPA notified per policy; recovery partner alerted.",
+    action: "A licensed clinician manages your care; your insurer or TPA is notified where cover applies and your recovery partner is alerted.",
     patientSees: "“Complication support in progress” with a named contact.",
   },
   {
     trigger: "Refund request",
-    action: "Finance starts maker-checker review; fee schedule and ledger referenced.",
-    patientSees: "“Refund under review — decision by [date]” with the amount and reason.",
+    action: "Your coordinator records the request against your itemised quote; you receive a decision with the amount, reason and expected date.",
+    patientSees: "“Refund decision — [date]” with the amount and reason.",
   },
   {
     trigger: "Safeguarding concern",
-    action: "Restricted referral to the safeguarding lead; emergency services if immediate risk.",
-    patientSees: "Minimal necessary wording; decisions are logged under restricted access.",
+    action: "A restricted referral goes to the safeguarding lead; emergency services are contacted if someone is at immediate risk.",
+    patientSees: "Minimal necessary wording; decisions are kept under restricted access.",
   },
   {
     trigger: "Consent withdrawal",
-    action: "Future processing covered by that consent stops; legally required records are preserved.",
+    action: "Future processing covered by that consent stops; records the law requires us to keep are preserved.",
     patientSees: "“Withdrawal recorded — effect explained” with what is kept and why.",
   },
 ];

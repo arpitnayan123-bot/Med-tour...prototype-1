@@ -2,14 +2,13 @@
  * Public disease / procedure price-comparison catalogue (brief section N).
  *
  * Governance rule: a published price is a *verified* number with a source, date,
- * scope and approval. Until a verifier captures one, every cell is an explicit
+ * scope and verification. Until a verifier captures one, every cell is an explicit
  * "Request a verified quote" state — never zero, never an estimate, never a
  * competitor's advertised "from" figure republished as a Nexura price.
  *
- * When real prices are added, the cell shape already carries what the approval
- * workflow needs: amount, currency, price type, date, source, verification,
- * comparability and inclusions/exclusions. `tests/price-comparison.test.ts`
- * guards the invariants.
+ * When real prices are added, the cell shape already carries what publication needs:
+ * amount, currency, price type, date, source, verification, comparability and
+ * inclusions/exclusions. `tests/price-comparison.test.ts` guards the invariants.
  */
 
 export const PRICE_DISCLAIMER = "Indicative prices — final quote after clinical review.";
@@ -122,17 +121,17 @@ export function isVerifiedPrice(cell: PriceCell): boolean {
 export type ConditionStatus = "pilot" | "next" | "later" | "future";
 
 export const CONDITION_STATUS_LABEL: Record<ConditionStatus, string> = {
-  pilot: "Pilot candidate",
-  next: "Next after gate",
-  later: "Later phase",
-  future: "Future module",
+  pilot: "Pilot pathway",
+  next: "Planned — next",
+  later: "Planned — later",
+  future: "Planned — future",
 };
 
 export const CONDITION_STATUS_NOTE: Record<ConditionStatus, string> = {
-  pilot: "Partner, clinician and protocol verification in progress. Online booking opens only after sign-off.",
-  next: "Enters build only after the knee pathway passes its demand, recovery and unit-economics gates.",
-  later: "Planned for a later phase; scope and partner verification have not started.",
-  future: "Gated module — opens only through a verified partner, approved scope and evidence.",
+  pilot: "Partner and clinical verification is in progress. You can request a verified quote now.",
+  next: "Planned after the pilot pathway is verified.",
+  later: "Planned for a later phase; partner and scope verification has not started.",
+  future: "Planned; opens only with a verified partner and a clearly confirmed scope.",
 };
 
 export type PriceCondition = {
@@ -202,7 +201,7 @@ const CONDITION_SEEDS: ConditionSeed[] = [
     shortName: "Hip replacement",
     specialty: "Orthopaedics",
     status: "next",
-    summary: "One hip, primary replacement. Opens after the knee pathway passes its gates.",
+    summary: "One hip, primary replacement. Planned after the knee pathway is verified.",
     scopeRequirements: [
       "Same laterality (one hip) and primary vs revision surgery",
       "Implant class, bearing surface and fixation method",
@@ -529,79 +528,6 @@ export function pricePublicationStats(): PricePublicationStats {
   };
 }
 
-/** Public-facing verification register: what is still missing, by market. */
-export type VerificationSource = {
-  id: string;
-  source: string;
-  scope: string;
-  country: "UK" | "TR" | "IN" | "ALL";
-  kind: string;
-  status: "pending" | "verified" | "expired";
-  accessed: string | null;
-  nextStep: string;
-};
-
-export const VERIFICATION_REGISTER: VerificationSource[] = [
-  {
-    id: "REG-IN-01",
-    source: "India partner tariff sheets — Bengaluru / Chennai",
-    scope: "Pilot hospitals · knee replacement first",
-    country: "IN",
-    kind: "Provider tariff",
-    status: "pending",
-    accessed: null,
-    nextStep: "Collect signed tariff, inclusion/exclusion scope and tax basis",
-  },
-  {
-    id: "REG-UK-01",
-    source: "UK private treatment tariffs",
-    scope: "Reference market · same procedure and scope template",
-    country: "UK",
-    kind: "Published tariff",
-    status: "pending",
-    accessed: null,
-    nextStep: "Capture source URL, date, currency and scope",
-  },
-  {
-    id: "REG-TR-01",
-    source: "Turkey international patient packages",
-    scope: "Reference market · same procedure and scope template",
-    country: "TR",
-    kind: "Provider package",
-    status: "pending",
-    accessed: null,
-    nextStep: "Capture source URL, date, currency and scope",
-  },
-  {
-    id: "REG-MH-01",
-    source: "Child development & mental-health partner programmes",
-    scope: "Assessment, sessions and full programme split",
-    country: "ALL",
-    kind: "Partner programme",
-    status: "pending",
-    accessed: null,
-    nextStep: "Verify multidisciplinary partner, credentials and scope",
-  },
-];
-
-/** Register columns the internal module stores; shown publicly as the audit standard. */
-export const SOURCE_REGISTER_FIELDS = [
-  "source_id",
-  "owner",
-  "source_type",
-  "url_or_document",
-  "publisher",
-  "date_published",
-  "date_accessed",
-  "currency",
-  "geography",
-  "scope",
-  "verification_status",
-  "verified_by",
-  "next_review_date",
-  "notes",
-];
-
 export const PRICE_RULES: { title: string; detail: string }[] = [
   {
     title: "Same procedure, same scope",
@@ -641,7 +567,7 @@ export const PRICE_RULES: { title: string; detail: string }[] = [
   {
     title: "Total journey cost where possible",
     detail:
-      "A full quote covers hospital, Nexura coordination fee, travel, stay, visa, recovery and follow-up. The Nexura fee and any hospital commission are shown separately.",
+      "A full quote covers hospital charges, the Nexura coordination fee, travel, stay, visa, taxes and follow-up. The coordination fee is shown separately.",
   },
   {
     title: "Never rank by price alone",
@@ -669,64 +595,13 @@ export const PRICE_RULES: { title: string; detail: string }[] = [
       "No animated count-up savings and no urgency countdowns. Charts appear only when amounts are genuinely comparable; the table is the default.",
   },
   {
-    title: "Owned, dated and reviewable",
+    title: "Sourced, dated and reviewable",
     detail:
-      "Every published price has an owner, source, date, verification status and review date. An expired source withdraws the row immediately.",
+      "Every published price states its source, date and review date. If a source can no longer be verified, the price is withdrawn.",
   },
   {
     title: "Public verification notice",
     detail:
       "“Indicative prices — final quote after clinical review.” appears wherever public prices are shown.",
-  },
-];
-
-export const PRICE_APPROVAL_STEPS: { step: string; title: string; owner: string; detail: string }[] = [
-  {
-    step: "01",
-    title: "Draft",
-    owner: "Pricing owner",
-    detail: "Procedure, scope template and candidate inclusion/exclusion lists are drafted.",
-  },
-  {
-    step: "02",
-    title: "Source captured",
-    owner: "Pricing owner",
-    detail: "URL or document, publisher, date, currency and geography are recorded in the source register.",
-  },
-  {
-    step: "03",
-    title: "Clinical scope review",
-    owner: "Treating clinician",
-    detail: "Procedure, laterality/units, inclusions, exclusions and comparability key are confirmed.",
-  },
-  {
-    step: "04",
-    title: "Finance validation",
-    owner: "Finance",
-    detail: "Currency, FX rate/date/source, taxes, Nexura fee, hospital commission and refund rules are checked.",
-  },
-  {
-    step: "05",
-    title: "Legal & privacy check",
-    owner: "Legal / Privacy",
-    detail: "Claims, disclaimers and third-party data use are reviewed before anything is published.",
-  },
-  {
-    step: "06",
-    title: "Time-boxed publication",
-    owner: "Named approver",
-    detail: "Price goes live with source, date and review date. Approval cannot be self-issued.",
-  },
-  {
-    step: "07",
-    title: "Scheduled re-review",
-    owner: "Pricing owner",
-    detail: "Target review within 90 days, and immediately whenever a provider changes its tariff.",
-  },
-  {
-    step: "08",
-    title: "Expiry → request state",
-    owner: "System",
-    detail: "An expired, withdrawn or challenged price disappears from publication and reads “Request a verified quote”.",
   },
 ];

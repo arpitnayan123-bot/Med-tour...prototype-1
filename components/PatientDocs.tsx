@@ -68,8 +68,8 @@ export default function PatientDocs({ refCode, token, docs }: { refCode: string;
         <div className="h-full rounded-full bg-[#b9502b] transition-all duration-700" style={{ width: `${(verified / Math.max(1, docs.length)) * 100}%` }} />
       </div>
       <p className="mt-2.5 text-[12px] leading-relaxed text-[#5b7080]">
-        This prototype records upload metadata only — no file leaves your device. In production, files are encrypted, scanned
-        and stored in a secure India-based location with access limited to your granted care team.
+        This prototype records upload metadata only — no file leaves your device. When live, reports will be stored
+        securely and shared only with the care team you agree to.
       </p>
       {error && <p className="mt-2 text-[12px] text-[#aa4136]" role="alert">{error}</p>}
       <ul className="mt-4 space-y-2.5">

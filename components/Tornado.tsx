@@ -367,6 +367,8 @@ function createVortex(
     alpha: true,
     powerPreference: "high-performance",
   });
+  // Keep library identifiers out of patient-facing DOM attributes.
+  renderer.domElement.removeAttribute("data-engine");
   renderer.setClearColor(0x000000, 0);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
   renderer.toneMapping = THREE.ReinhardToneMapping;

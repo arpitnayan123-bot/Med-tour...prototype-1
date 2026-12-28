@@ -6,17 +6,21 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 
 const LINKS = [
   { href: "/#journey", label: "Journey" },
-  { href: "/care", label: "Care" },
-  { href: "/#platform", label: "Platform" },
+  { href: "/care", label: "Care pathways" },
   { href: "/pricing", label: "Pricing" },
   { href: "/#trust", label: "Trust" },
-  { href: "/#evidence", label: "Evidence" },
+  { href: "/case", label: "Track request" },
+  { href: "/#faq", label: "FAQ" },
 ];
 
 const MENU_LINKS = [
-  ...LINKS,
+  { href: "/#journey", label: "Journey" },
+  { href: "/care", label: "Care pathways" },
+  { href: "/pricing", label: "Pricing" },
   { href: "/#corridors", label: "Corridors" },
+  { href: "/#trust", label: "Trust" },
   { href: "/#faq", label: "FAQ" },
+  { href: "/case", label: "Track request" },
 ];
 
 export function Wordmark({ onDark = false }: { onDark?: boolean }) {
@@ -29,7 +33,6 @@ export function Wordmark({ onDark = false }: { onDark?: boolean }) {
       </span>
       <span className={`font-display text-[23px] leading-none tracking-[-0.012em] ${onDark ? "text-[#f4f9fc]" : "text-[#152531]"}`}>
         Nexura
-        <span className={`ml-1.5 align-[2px] font-mono text-[9px] font-medium tracking-[0.24em] ${onDark ? "text-[#e8a273]" : "text-[#a5461f]"}`}>OS</span>
       </span>
     </span>
   );
@@ -75,7 +78,7 @@ export default function SiteNav() {
       }`}
     >
       <nav className="mx-auto flex h-[72px] max-w-[1240px] items-center justify-between px-5 sm:px-8 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-6">
-        <Link href="/" aria-label="Nexura OS home" className="shrink-0 lg:justify-self-start">
+        <Link href="/" aria-label="Nexura home" className="shrink-0 lg:justify-self-start">
           <Wordmark />
         </Link>
 
@@ -89,7 +92,7 @@ export default function SiteNav() {
 
         <div className="hidden items-center gap-2.5 lg:flex lg:justify-self-end">
           <Link href="/staff/login" className="btn-ghost btn-sm !px-3.5 xl:!px-4">
-            Staff console
+            Staff sign in
           </Link>
           <Link href="/book" className="btn-primary btn-sm !px-4 xl:!px-5">
             Plan my care <ArrowUpRight size={15} strokeWidth={2.4} />
@@ -127,7 +130,7 @@ export default function SiteNav() {
             ))}
             <div className="mt-7 grid gap-3">
               <Link href="/staff/login" className="btn-ghost btn-lg w-full" onClick={() => setOpen(false)}>
-                Staff console
+                Staff or partner sign in
               </Link>
               <Link href="/book" className="btn-primary btn-lg w-full" onClick={() => setOpen(false)}>
                 Plan my care <ArrowUpRight size={15} />

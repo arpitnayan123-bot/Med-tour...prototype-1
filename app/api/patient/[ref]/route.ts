@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { patientCase, patientView, uploadDocument, rateLimit, getCaseByRef } from "@/lib/db";
 import { DEFAULT_DOCUMENTS } from "@/lib/catalog";
+import { publicPatientView } from "@/lib/patient-portal";
 import { clientIp, sameOrigin } from "@/lib/security";
 import { ok, fail, readJson, isJsonRequest, rateLimited } from "@/lib/http";
 
@@ -16,7 +17,7 @@ export async function GET(req: Request, ctx: Ctx) {
   if (!/^NX-\d{4}-\d{3,6}$/.test(ref) || token.length < 16) return fail("not_found", "Care request not found", 404);
   const view = patientCase(ref, token);
   if (!view) return fail("not_found", "Care request not found", 404);
-  return ok(view);
+  return ok(publicPatientView(view));
 }
 
 const UploadSchema = z.object({
@@ -40,5 +41,6 @@ export async function POST(req: Request, ctx: Ctx) {
   const allowed = DEFAULT_DOCUMENTS.some((d) => d.name === parsed.data.documentName);
   if (!allowed) return fail("validation_error", "Unknown document type", 422);
   uploadDocument(String(c.id), parsed.data.documentName, DEFAULT_DOCUMENTS.find((d) => d.name === parsed.data.documentName)!.category);
-  return ok(patientView(ref));
+  const view = patientView(ref);
+  return ok(view ? publicPatientView(view) : null);
 }

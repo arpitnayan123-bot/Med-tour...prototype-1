@@ -13,16 +13,12 @@ import {
 import SiteNav from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
 import CarePathwayExplorer from "@/components/CarePathwayExplorer";
-import {
-  CARE_PRINCIPLES,
-  EXCEPTION_PATHS,
-  EXPANSION_GATES,
-} from "@/lib/care-pathways";
+import { CARE_PRINCIPLES, EXCEPTION_PATHS } from "@/lib/care-pathways";
 
 export const metadata: Metadata = {
   title: "Care pathways — recovery, chronic care & child development · Nexura",
   description:
-    "One care file from first question to home follow-up. Surgical travel, partner-first recovery and clinician-signed fit-to-fly, plus gated chronic-care and child-development modules.",
+    "One care file from first question to home follow-up. Surgical care, recovery and clinician-signed fit-to-fly, plus planned chronic-care and child-development pathways.",
 };
 
 const CARE_SETTINGS = [
@@ -56,7 +52,7 @@ export default function CarePage() {
               <div className="inline-flex items-center gap-2.5 rounded-full border border-white/70 bg-white/55 py-1.5 pl-3 pr-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_12px_26px_-22px_rgba(10,38,60,0.5)] backdrop-blur-md">
                 <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-[#0e6b66]" />
                 <span className="text-[12px] font-medium tracking-[0.005em] text-[#3c5060]">
-                  Care pathways · one corridor, one pathway, one care file
+                  Care pathways · one secure care file
                 </span>
               </div>
               <h1 className="hero-title mt-7 max-w-[680px] text-[#152531]">
@@ -78,15 +74,15 @@ export default function CarePage() {
 
             <div className="glass-strong rounded-[28px] p-6 sm:p-7">
               <div className="flex items-center justify-between gap-3">
-                <span className="mono-label text-[#0e6b66]">Pilot focus</span>
-                <span className="status-chip status-pilot">Pilot build</span>
+                <span className="mono-label text-[#0e6b66]">Pathway status</span>
+                <span className="status-chip status-pilot">Prototype</span>
               </div>
               <dl className="mt-5 space-y-4">
                 {[
-                  ["Corridor", "East Africa → Bengaluru / Chennai"],
-                  ["First pathway", "Primary total knee replacement (one knee) — candidate"],
-                  ["Build order", "Surgical care → recovery & fit-to-fly → one chronic condition → one child development / mental-health partner"],
-                  ["Expansion rule", "No new corridor or specialty until the previous gate passes with real evidence"],
+                  ["First planned route", "East Africa → Bengaluru / Chennai"],
+                  ["First pathway", "Primary total knee replacement (one knee) — verification in progress"],
+                  ["Also planned", "Recovery & fit-to-fly, chronic care for one validated condition, and child development & mental health with a verified partner"],
+                  ["Patient promise", "A named owner and a clear next step at every stage, from first question to home follow-up"],
                 ].map(([k, v]) => (
                   <div key={k} className="grid grid-cols-[104px_1fr] gap-4 border-t border-[#152531]/10 pt-3.5 first:border-t-0 first:pt-0">
                     <dt className="mono-label !text-[9.5px] text-[#5c7181]">{k}</dt>
@@ -95,7 +91,7 @@ export default function CarePage() {
                 ))}
               </dl>
               <p className="mt-5 text-[11px] leading-relaxed text-[#5c7181]">
-                This is the pathway design and governance model. It is not a claim that a clinical service is live.
+                This shows the pathway design. It is not a claim that a clinical service is live.
               </p>
             </div>
           </div>
@@ -176,61 +172,8 @@ export default function CarePage() {
         </div>
       </section>
 
-      {/* expansion gates */}
-      <section className="band-warm relative border-y border-[#152531]/[0.08] py-20 sm:py-24">
-        <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
-          <div className="max-w-[760px]">
-            <div className="mono-label text-[#0b5d7a]">Stop / expand gates</div>
-            <h2 className="display-section mt-4 text-[#152531]">
-              Evidence first. <span className="italic text-[#a5461f]">Then expansion.</span>
-            </h2>
-            <p className="lede mt-5 max-w-[660px]">
-              One corridor and one surgical pathway with strong hospital partners comes first. A new corridor, specialty,
-              chronic condition or mental-health partner opens only after the previous gate passes with real evidence. Numeric
-              thresholds are set and ratified by Finance and clinical governance before each pilot opens.
-            </p>
-          </div>
-
-          <div className="mt-10 grid gap-4 lg:grid-cols-5">
-            {EXPANSION_GATES.map((g) => (
-              <div key={g.gate} className="card flex flex-col p-5">
-                <h3 className="font-display text-[26px] leading-none text-[#152531]">{g.gate}</h3>
-                <dl className="mt-4 space-y-3.5 text-[12px] leading-[1.65]">
-                  <div>
-                    <dt className="flex items-center gap-1.5 font-semibold text-[#0e6b66]">
-                      <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-[#0e6b66]" /> Green — expand
-                    </dt>
-                    <dd className="mt-1 text-[#4c6070]">{g.green}</dd>
-                  </div>
-                  <div>
-                    <dt className="flex items-center gap-1.5 font-semibold text-[#8a5a00]">
-                      <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-[#8a5a00]" /> Amber — fix first
-                    </dt>
-                    <dd className="mt-1 text-[#4c6070]">{g.amber}</dd>
-                  </div>
-                  <div>
-                    <dt className="flex items-center gap-1.5 font-semibold text-[#b3261e]">
-                      <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-[#b3261e]" /> Red — pause / stop
-                    </dt>
-                    <dd className="mt-1 text-[#4c6070]">{g.red}</dd>
-                  </div>
-                </dl>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-7 flex items-start gap-2.5 rounded-2xl border border-[#8a5a00]/25 bg-[#8a5a00]/[0.06] px-4 py-3.5">
-            <ShieldAlert size={15} className="mt-0.5 shrink-0 text-[#8a5a00]" aria-hidden />
-            <p className="text-[12px] leading-relaxed text-[#5f4a17]">
-              <b className="font-semibold">Stop rule.</b> Any critical safety or privacy failure pauses rollout immediately.
-              Persistent negative contribution margin without a credible path to positive stops the pathway.
-            </p>
-          </div>
-        </div>
-      </section>
-
       {/* exception paths */}
-      <section className="relative mx-auto max-w-[1240px] px-5 py-20 sm:px-8 sm:py-24">
+      <section id="exceptions" className="relative mx-auto max-w-[1240px] px-5 py-20 sm:px-8 sm:py-24">
         <div className="grid gap-10 lg:grid-cols-[0.82fr_1.18fr]">
           <div>
             <div className="mono-label text-[#a5461f]">When things don’t go to plan</div>
@@ -238,8 +181,8 @@ export default function CarePage() {
               Exceptions are part of the <span className="italic text-[#a5461f]">plan.</span>
             </h2>
             <p className="lede mt-5">
-              A care file is judged by what happens when something goes wrong. Each exception has a named owner, a
-              time-stamped record and plain-language wording the patient can act on.
+              A care file is judged by what happens when something goes wrong. Each situation has a named owner, a dated
+              record and plain-language wording the patient can act on.
             </p>
             <div className="mt-6 flex items-start gap-2.5 rounded-2xl border border-[#0e6b66]/20 bg-[#0e6b66]/[0.05] px-4 py-3.5">
               <HeartPulse size={15} className="mt-0.5 shrink-0 text-[#0e6b66]" aria-hidden />
@@ -255,7 +198,7 @@ export default function CarePage() {
               <div key={e.trigger} className="card p-5">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <h3 className="text-[14px] font-semibold text-[#152531]">{e.trigger}</h3>
-                  <span className="mono-label !text-[9.5px] text-[#5c7181]">Named owner · logged</span>
+                  <span className="mono-label !text-[9.5px] text-[#5c7181]">Named owner · recorded</span>
                 </div>
                 <p className="mt-2 text-[12.5px] leading-[1.7] text-[#4c6070]">{e.action}</p>
                 <p className="mt-3 flex items-start gap-2 rounded-xl border border-[#152531]/10 bg-[#152531]/[0.03] px-3.5 py-2.5 text-[12px] leading-relaxed text-[#22343f]">
@@ -288,8 +231,8 @@ export default function CarePage() {
             </Link>
           </div>
           <p className="mx-auto mt-7 max-w-[720px] text-[11.5px] leading-relaxed text-[#9fb6c7]">
-            Prototype only: synthetic data, no real payments, no clinical advice. Nexura coordinates planned care and does not
-            replace emergency services or your treating clinicians. In an emergency, contact local emergency services.
+            Nexura coordinates planned care and does not replace emergency services or your treating clinicians. In an
+            emergency, contact local emergency services immediately.
           </p>
         </div>
       </section>

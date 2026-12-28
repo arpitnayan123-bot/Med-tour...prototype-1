@@ -1,57 +1,57 @@
 "use client";
 
 import { useState } from "react";
-import { STAGES } from "@/lib/catalog";
+import { STAGES } from "@/lib/catalog-public";
 
 const DETAIL: Record<string, { patient: string; nexura: string; hospital: string; audited: string; slice: string }> = {
   enquiry: {
     patient: "Shares the diagnosis, reports and preferred hospital in a 2-minute form — or a coordinator does it on WhatsApp.",
-    nexura: "Opens the case file, records consent, assigns a named coordinator and starts the clock on a 48-hour response.",
+    nexura: "Opens the care file, records consent, assigns a named coordinator and acknowledges your request.",
     hospital: "Not yet involved. Nothing is sent until the patient consents.",
-    audited: "case created · consent recorded",
-    slice: "S1 · Case hub",
+    audited: "Request received · consent recorded",
+    slice: "S1 · Care file",
   },
   quote_shared: {
-    patient: "Reviews one itemised quote: hospital package, 10% Nexura fee, travel, visa, currency reserve capped at 1.5%.",
-    nexura: "Builds the quote from published package prices. A refundable $500 hold is authorised through a licensed payment partner.",
-    hospital: "Confirms availability and the named surgeon; package letter is issued for the visa file.",
-    audited: "quote issued · hold authorised",
-    slice: "S2 · Quote engine",
+    patient: "Reviews one itemised quote: hospital charges, the Nexura coordination fee, travel, visa, taxes and other applicable charges.",
+    nexura: "Prepares the itemised quote from verified provider information. No payment is taken until a final quote is confirmed.",
+    hospital: "Confirms availability, clinical scope and the appointment.",
+    audited: "Quote shared",
+    slice: "S2 · Quote",
   },
   docs_review: {
     patient: "Uploads reports and passport bio page once; sees exactly which documents are pending, verified or rejected.",
-    nexura: "Text is extracted from uploads, a person approves every extract and translation, and the hospital gets a structured clinical summary.",
+    nexura: "Checks each upload, explains anything that needs fixing and shares a structured summary with the hospital.",
     hospital: "Reviews the file and returns a second opinion or confirms the clinical plan.",
-    audited: "document uploaded · document verified",
-    slice: "S4 · Comms & docs",
+    audited: "Documents received · reviewed",
+    slice: "S3 · Documents",
   },
   visa_travel: {
-    patient: "Gets a dated visa checklist (e-Medical, 1 year, multiple entry), flights, hotel near the hospital, pickup and companion visas.",
-    nexura: "Checks the visa rules against the file, books travel at cost plus 6%, and tracks every leg on one timeline.",
+    patient: "Gets a dated visa checklist, flights, stay near the hospital, airport pickup and companion support.",
+    nexura: "Checks the visa rules against your file, plans travel and stay, and tracks every step on one timeline.",
     hospital: "Confirms the appointment date and admission instructions.",
-    audited: "visa checked · travel booked",
-    slice: "S5 · Corridor ops",
+    audited: "Visa file checked · travel planned",
+    slice: "S4 · Travel",
   },
   admission: {
     patient: "Lands, is picked up, meets the care team and is admitted. The family stays in vetted accommodation nearby.",
-    nexura: "Hands over to the hospital desk with a complete brief; monitors milestones and balance payment.",
+    nexura: "Hands over to the hospital desk with a complete brief and monitors your milestones.",
     hospital: "Admits the patient, performs the procedure and updates the plan.",
-    audited: "stage advanced · balance settled",
-    slice: "S1 + S3",
+    audited: "Admission recorded",
+    slice: "S5 · Treatment",
   },
   discharge: {
-    patient: "Receives the discharge summary, medicines, fit-to-fly certificate and a reconciled final invoice. Unused currency reserve is refunded.",
-    nexura: "Reconciles the final hospital bill against the quote; any refund runs through the fixed four-step approval order.",
+    patient: "Receives the discharge summary, medicines, fit-to-fly certificate and a reconciled final invoice.",
+    nexura: "Checks the final hospital invoice against your quote; your coordinator handles any refund request or decision.",
     hospital: "Issues discharge documents and the fit-to-fly clearance.",
-    audited: "discharge recorded · refund settled",
-    slice: "S3 · Money rail",
+    audited: "Discharge recorded",
+    slice: "S6 · Discharge",
   },
   follow_up: {
-    patient: "Gets tele-follow-up check-ins at 2, 6 and 12 weeks and a single place to request records or erasure.",
-    nexura: "Closes the case, measures satisfaction and contribution, and keeps the ledger and audit trail for statutory retention.",
+    patient: "Gets tele-follow-up check-ins after you fly home and a single place to request records or erasure.",
+    nexura: "Closes the case and keeps required records securely for as long as the law requires.",
     hospital: "Joins the tele-follow-up call if clinically required.",
-    audited: "follow-up completed · case closed",
-    slice: "S5 · Dashboard",
+    audited: "Follow-up completed · case closed",
+    slice: "S7 · Follow-up",
   },
 };
 

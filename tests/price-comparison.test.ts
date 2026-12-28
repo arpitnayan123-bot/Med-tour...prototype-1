@@ -3,7 +3,6 @@ import assert from "node:assert/strict";
 import {
   CONDITION_STATUS_LABEL,
   CONDITION_STATUS_NOTE,
-  PRICE_APPROVAL_STEPS,
   PRICE_CONDITIONS,
   PRICE_COUNTRIES,
   PRICE_COUNTRY_CODES,
@@ -13,8 +12,6 @@ import {
   PRICE_SPECIALTIES,
   PRICE_TYPE_LABEL,
   REQUEST_QUOTE_LABEL,
-  SOURCE_REGISTER_FIELDS,
-  VERIFICATION_REGISTER,
   formatVerifiedAmount,
   getPriceCondition,
   isVerifiedPrice,
@@ -22,6 +19,7 @@ import {
   pricePublicationStats,
   type PriceCell,
 } from "../lib/price-comparison.ts";
+import { PRICE_APPROVAL_STEPS, SOURCE_REGISTER_FIELDS, VERIFICATION_REGISTER } from "../lib/pricing-governance.ts";
 
 test("catalogue covers 13 procedures across UK, Turkey and India", () => {
   assert.equal(PRICE_CONDITIONS.length, 13);

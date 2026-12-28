@@ -10,7 +10,7 @@
 // Imagery: NASA Blue Marble (day), NASA Black Marble (night), ocean/water
 // mask, elevation/topology and cloud cover. The five source maps are vendored
 // under public/globe/ (originally three-globe's example assets on unpkg) so the
-// prototype keeps its strict self-only CSP and works offline.
+// visual keeps its assets local and works offline.
 
 "use client"
 

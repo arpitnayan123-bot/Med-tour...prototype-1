@@ -21,7 +21,7 @@ const ICONS = [HeartPulse, Home, Stethoscope, Sparkles];
 
 function StatusChip({ pathway }: { pathway: CarePathway }) {
   const cls =
-    pathway.status === "pilot_build"
+    pathway.status === "prototype"
       ? "status-chip status-pilot"
       : "status-chip status-future";
   return <span className={cls}>{PATHWAY_STATUS_LABEL[pathway.status]}</span>;
@@ -65,13 +65,13 @@ export default function CarePathwayExplorer() {
                   <span className={`font-mono text-[10px] uppercase tracking-[0.14em] ${on ? "text-[#0e6b66]" : "text-[#5c7181]"}`}>
                     {p.kicker}
                   </span>
-                  {p.status === "gated" && <span className="status-chip status-future">Gated</span>}
+                  {p.status === "planned" && <span className="status-chip status-future">Planned</span>}
                 </span>
                 <span className="mt-1 block font-display text-[27px] leading-[1.02] text-[#152531]">
                   {p.name}
                 </span>
                 <span className="mt-1.5 block text-[12.5px] leading-[1.6] text-[#4c6070]">
-                  {p.status === "pilot_build" ? "In the pilot build" : "Future module — opens only after gates pass"}
+                  {p.status === "prototype" ? "Verification in progress" : "Planned — opens after verification"}
                 </span>
               </span>
             </button>
@@ -81,8 +81,8 @@ export default function CarePathwayExplorer() {
         <div className="mt-2 flex items-start gap-2.5 rounded-2xl border border-[#0e6b66]/20 bg-[#0e6b66]/[0.05] px-4 py-3.5">
           <ShieldCheck size={15} className="mt-0.5 shrink-0 text-[#0e6b66]" aria-hidden />
           <p className="text-[11.5px] leading-relaxed text-[#3c5060]">
-            Statuses are part of the product. Nothing is described as live until partner agreements, clinical protocols and
-            safeguards are approved. This prototype shows the pathway design, not a live clinical service.
+            Nothing is described as live until partner agreements, clinical protocols and safeguards are agreed. This
+            prototype shows the pathway design, not a live clinical service.
           </p>
         </div>
       </div>
@@ -120,7 +120,7 @@ export default function CarePathwayExplorer() {
         <div className="mt-5 flex items-start gap-2.5 rounded-2xl border border-[#8a5a00]/20 bg-[#8a5a00]/[0.06] px-4 py-3">
           <ShieldCheck size={15} className="mt-0.5 shrink-0 text-[#8a5a00]" aria-hidden />
           <p className="text-[12px] leading-relaxed text-[#5f4a17]">
-            <b className="font-semibold">Open gate.</b> {pathway.gate}
+            <b className="font-semibold">Before this opens.</b> {pathway.beforeOpening}
           </p>
         </div>
 
@@ -143,8 +143,8 @@ export default function CarePathwayExplorer() {
 
         <p className="mt-5 flex items-start gap-2 rounded-xl border border-[#152531]/10 bg-[#152531]/[0.03] px-3.5 py-2.5 text-[11.5px] leading-relaxed text-[#5c7181]">
           <Check size={13} className="mt-0.5 shrink-0 text-[#0e6b66]" aria-hidden />
-          Every stage change, consent version and handoff is written to an append-only timeline. Clinical content is never
-          invented by the platform or by a coordinator.
+          Every stage change, consent version and handoff is recorded in your care file. Clinical content is never
+          invented by Nexura or by a coordinator.
         </p>
       </div>
     </div>

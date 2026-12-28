@@ -18,7 +18,8 @@ import {
   UserRound,
 } from "lucide-react";
 import { patientCase } from "@/lib/db";
-import { STAGES, getProcedure } from "@/lib/catalog";
+import { publicPatientView } from "@/lib/patient-portal";
+import { STAGES, getProcedure } from "@/lib/catalog-public";
 import PatientDocs from "@/components/PatientDocs";
 import CaseThread, { type ThreadMessage } from "@/components/CaseThread";
 import PatientPrivacy from "@/components/PatientPrivacy";
@@ -59,7 +60,8 @@ export default async function CasePage({
   const { ref } = await params;
   const sp = await searchParams;
   const token = sp.token || "";
-  const view = token.length >= 16 ? patientCase(ref.toUpperCase(), token) : null;
+  const raw = token.length >= 16 ? patientCase(ref.toUpperCase(), token) : null;
+  const view = raw ? publicPatientView(raw) : null;
   if (!view) notFound();
 
   const c = view.case;
@@ -68,9 +70,8 @@ export default async function CasePage({
   const nextStage = STAGES[stageIndex + 1];
   const pendingDocs = view.documents.filter((d) => d.status === "pending" || d.status === "rejected").length;
   const reviewDocs = view.documents.filter((d) => d.status === "uploaded").length;
-  const hold = view.payments.find((p: any) => p.kind === "reservation_hold");
-  const balance = view.payments.find((p: any) => p.kind === "package_balance");
   const activeRefund = view.refunds[0];
+  const displayTotal = [c.tariffUsd, c.platformFeeUsd, c.travelUsd, c.visaUsd].reduce((sum, n) => sum + Number(n || 0), 0);
 
   return (
     <main className="bg-grid relative min-h-screen pb-20">
@@ -100,7 +101,7 @@ export default async function CasePage({
             <div className="flex-1">
               <div className="text-[14px] font-semibold text-[#152531]">Your care file is open.</div>
               <div className="text-[12.5px] text-[#6b4a1c]">
-                Save this private link — it is the only way back in. Your coordinator Priya will call within one working day.
+                Save this private link — it is the only way back in. Your coordinator will call within one working day.
               </div>
             </div>
           </div>
@@ -115,16 +116,16 @@ export default async function CasePage({
             </h1>
             <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-[#3c5060]">
               <span className="inline-flex items-center gap-1.5"><Stethoscope size={14} className="text-[#a5461f]" /> {c.procedureName}</span>
-              <span className="inline-flex items-center gap-1.5"><MapPin size={14} className="text-[#a5461f]" /> {c.hospitalName}, {c.hospitalCity}</span>
+              <span className="inline-flex items-center gap-1.5"><MapPin size={14} className="text-[#a5461f]" /> Hospital partner &amp; treating clinician confirmed after review · {c.hospitalCity}</span>
               <span className="inline-flex items-center gap-1.5"><Plane size={14} className="text-[#a5461f]" /> {c.departureCity || c.corridor} → {c.hospitalCity}</span>
             </div>
           </div>
           <div className="rounded-2xl border border-[#152531]/10 bg-[#152531]/[0.03] px-5 py-3.5">
-            <div className="mono-label text-[#5b7080]">Assigned coordinator</div>
+            <div className="mono-label text-[#5b7080]">Your coordinator</div>
             <div className="mt-1 flex items-center gap-2 text-[14px] font-semibold text-[#152531]">
-              <Headphones size={15} className="text-[#a5461f]" /> {c.coordinator}
+              <Headphones size={15} className="text-[#a5461f]" /> Named contact in your care file
             </div>
-            <div className="mt-0.5 text-[11.5px] text-[#4c6070]">Replies in English & Swahili · 24/7 line in production</div>
+            <div className="mt-0.5 text-[11.5px] text-[#4c6070]">Replies during your corridor support hours</div>
           </div>
         </div>
 
@@ -195,10 +196,10 @@ export default async function CasePage({
               <PatientDocs
                 refCode={c.ref}
                 token={token}
-                docs={view.documents.map((d: any) => ({
-                  id: Number(d.id), name: String(d.name), category: String(d.category), status: String(d.status), required: Number(d.required),
-                  uploaded_at: d.uploaded_at ? String(d.uploaded_at) : null, verified_at: d.verified_at ? String(d.verified_at) : null, verified_by: d.verified_by ? String(d.verified_by) : null,
-                  rejection_reason: d.rejection_reason ? String(d.rejection_reason) : null,
+                docs={view.documents.map((d) => ({
+                  id: d.id, name: d.name, category: d.category, status: d.status, required: d.required,
+                  uploaded_at: d.uploaded_at, verified_at: d.verified_at, verified_by: d.verified_by,
+                  rejection_reason: d.rejection_reason,
                 }))}
               />
             </section>
@@ -206,13 +207,13 @@ export default async function CasePage({
             {/* messages */}
             <section className="glass-strong rounded-[26px] p-6" id="messages">
               <CaseThread
-                messages={(view.messages as any[]).map((m): ThreadMessage => ({
-                  id: Number(m.id), sender_role: String(m.sender_role), sender_name: String(m.sender_name), body: String(m.body), created_at: String(m.created_at),
+                messages={view.messages.map((m): ThreadMessage => ({
+                  id: m.id, sender_role: m.sender_role, sender_name: m.sender_name, body: m.body, created_at: m.created_at,
                 }))}
                 sendUrl={`/api/patient/${c.ref}/messages`}
                 extraBody={{ token }}
                 canSend
-                coordinator={c.coordinator}
+                coordinator="your care coordinator"
                 note="Ask about documents, visa filing, travel or appointments…"
               />
               <p className="mt-3 text-[11px] leading-relaxed text-[#5c7181]">
@@ -223,42 +224,27 @@ export default async function CasePage({
 
             {/* payments */}
             <section className="glass-strong rounded-[26px] p-6">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-[16px] font-semibold text-[#152531]">Payments & protection</h2>
-                <span className="chip"><CreditCard size={12} /> Licensed payment partner · demo</span>
+                <span className="chip"><CreditCard size={12} /> Prototype · no payment taken</span>
               </div>
-              <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                <div className="rounded-2xl border border-[#152531]/8 bg-[#152531]/[0.02] p-4">
-                  <div className="flex items-center justify-between">
-                    <span className="mono-label text-[#5b7080]">Reservation hold</span>
-                    {hold && <span className="rounded-full border border-[#b9502b]/30 bg-[#b9502b]/10 px-2 py-0.5 font-mono text-[10px] text-[#a5461f]">{String(hold.status).replace("_demo", " (demo)")}</span>}
-                  </div>
-                  <div className="mt-2 font-display text-[32px] leading-none text-[#152531]">{usd(Number(hold?.amount_usd ?? 0))}</div>
-                  <div className="mt-1.5 text-[12px] text-[#4c6070]">Refundable · held by the licensed payment partner, not by Nexura · {hold?.reference}</div>
-                </div>
-                <div className="rounded-2xl border border-[#152531]/8 bg-[#152531]/[0.02] p-4">
-                  <div className="flex items-center justify-between">
-                    <span className="mono-label text-[#5b7080]">Package balance</span>
-                    <span className={`rounded-full border px-2 py-0.5 font-mono text-[10px] ${balance ? "border-[#b9502b]/30 bg-[#b9502b]/10 text-[#a5461f]" : "border-[#152531]/12 text-[#4c6070]"}`}>
-                      {balance ? String(balance.status).replace("_demo", " (demo)") : "Due before admission"}
-                    </span>
-                  </div>
-                  <div className="mt-2 font-display text-[32px] leading-none text-[#152531]">{usd(Number(balance?.amount_usd ?? Number(c.totalUsd) - Number(hold?.amount_usd ?? 0)))}</div>
-                  <div className="mt-1.5 text-[12px] text-[#4c6070]">Paid directly to the hospital through the licensed partner; Nexura's fee is itemised separately</div>
-                </div>
-              </div>
+              <p className="mt-3 text-[12.5px] leading-[1.7] text-[#4c6070]">
+                No payment is collected in this prototype. When payments go live, they will run through a licensed payment
+                partner — Nexura does not hold or pool patient funds. Your final itemised quote will set out hospital
+                charges, the Nexura coordination fee, travel and stay, visa and document filing, taxes and any other
+                applicable charges before anything is paid.
+              </p>
               {activeRefund && (
                 <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#96580f]/25 bg-[#96580f]/[0.06] px-4 py-3">
-                  <span className="text-[12.5px] text-[#6b4a1c]">Refund of {usd(Number(activeRefund.amount_usd))} — {activeRefund.reason}</span>
+                  <span className="text-[12.5px] text-[#6b4a1c]">Refund request of {usd(Number(activeRefund.amount_usd))} — {activeRefund.reason}</span>
                   <span className="font-mono text-[11px] text-[#96580f]">
                     {REFUND_LABEL[String(activeRefund.status)] ?? String(activeRefund.status).replace(/_/g, " ")}
                   </span>
                 </div>
               )}
               <p className="mt-4 text-[11.5px] leading-relaxed text-[#5c7181]">
-                Refund policy: every request goes through finance review, approval, payment from the licensed partner and
-                settlement. Each step is recorded permanently and shown here. Any unused currency reserve is returned after the
-                final hospital bill.
+                Refund requests are reviewed by our care team, with decisions recorded on your timeline. Any refund is paid
+                back through the licensed payment partner once payments are live.
               </p>
             </section>
 
@@ -288,17 +274,17 @@ export default async function CasePage({
           <div className="space-y-6">
             {/* quote */}
             <section className="glass-strong rounded-[26px] p-6">
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-1.5">
                 <h2 className="text-[16px] font-semibold text-[#152531]">Your quote</h2>
-                <span className="chip"><BadgeCheck size={12} className="text-[#b9502b]" /> itemised · 10% fee</span>
+                <span className="chip"><BadgeCheck size={12} className="text-[#b9502b]" /> indicative · itemised</span>
               </div>
               <div className="mt-4 space-y-2.5 text-[13px]">
                 {[
-                  ["Hospital package", usd(c.tariffUsd), "Published tariff, named surgeon included"],
-                  ["Nexura coordination (10%)", usd(c.platformFeeUsd), "Quote, documents, visa file, coordinator"],
-                  ["Travel & stay + 6% handling", usd(c.travelUsd), `${c.travelTier === "comfort" ? "Comfort" : "Essential"} tier · ${c.companions === 0 ? "solo" : `${c.companions} companion${c.companions > 1 ? "s" : ""}`}`],
-                  [c.fxCapPct > 0 ? "Visa & document filing" : "Identity verification", usd(c.visaUsd), c.fxCapPct > 0 ? `${view.visa?.type} · ${view.visa?.validity}` : "Domestic / NRI check"],
-                  [`Currency protection reserve`, usd(c.fxUsd), `Capped at ${c.fxCapPct}% · unused is refunded`],
+                  ["Hospital charges", usd(Number(c.tariffUsd)), "Hospital package as scoped; treating clinician confirmed by the hospital"],
+                  ["Nexura care coordination", usd(Number(c.platformFeeUsd)), "Itemised quote, document checks, visa file and your coordinator"],
+                  ["Travel & stay", usd(Number(c.travelUsd)), `${c.travelTier === "comfort" ? "Comfort" : "Essential"} travel · ${c.companions === 0 ? "solo" : `${c.companions} companion${c.companions > 1 ? "s" : ""}`}`],
+                  [c.visaRequired ? "Visa & document filing" : "Identity verification", usd(Number(c.visaUsd)), c.visaRequired ? `${view.visa?.type} · ${view.visa?.validity}` : "Domestic / NRI document check"],
+                  ["Taxes & other applicable charges", "Final quote", "Itemised before any payment is taken"],
                 ].map(([k, v, d]) => (
                   <div key={k} className="border-b border-[#152531]/6 pb-2.5 last:border-0">
                     <div className="flex items-center justify-between gap-3">
@@ -311,10 +297,10 @@ export default async function CasePage({
               </div>
               <div className="mt-4 flex items-end justify-between border-t border-[#b9502b]/40 pt-4">
                 <div>
-                  <div className="mono-label text-[#4c6070]">Total, all-in</div>
-                  <div className="mt-1 text-[11px] text-[#5b7080]">Hospital commission {usd(c.commissionUsd)} already included — not added</div>
+                  <div className="mono-label text-[#4c6070]">Indicative total</div>
+                  <div className="mt-1 text-[11px] text-[#5b7080]">Final quote after clinical review · no payment taken today</div>
                 </div>
-                <div className="font-display text-[40px] leading-none text-[#152531]">{usd(c.totalUsd)}</div>
+                <div className="font-display text-[40px] leading-none text-[#152531]">{usd(displayTotal)}</div>
               </div>
             </section>
 
@@ -323,7 +309,7 @@ export default async function CasePage({
               <section className="glass-strong rounded-[26px] p-6">
                 <div className="flex items-center justify-between">
                   <h2 className="text-[16px] font-semibold text-[#152531]">Visa & entry file</h2>
-                  <span className="chip"><CalendarDays size={12} /> visa rules · Nov 2026</span>
+                  <span className="chip"><CalendarDays size={12} /> visa checklist</span>
                 </div>
                 <div className="mt-4 grid grid-cols-2 gap-3">
                   {[
@@ -356,7 +342,7 @@ export default async function CasePage({
               {(view as any).consents?.map((con: any) => (
                 <div key={con.id} className="mt-4 rounded-2xl border border-[#152531]/8 bg-[#152531]/[0.02] p-4">
                   <div className="flex items-center justify-between">
-                    <span className="mono-label text-[#a5461f]">Consent {con.version}</span>
+                    <span className="mono-label text-[#a5461f]">Consent recorded</span>
                     <span className="font-mono text-[10.5px] text-[#5b7080]">{fmt(con.granted_at)}</span>
                   </div>
                   <ul className="mt-2.5 space-y-1.5">
@@ -380,7 +366,7 @@ export default async function CasePage({
               <UserRound size={15} /> Start a plan for someone else
             </Link>
             <div className="flex items-center justify-center gap-2 text-[11px] text-[#687d8d]">
-              <CircleDollarSign size={12} /> Demo data only · no real payment · no clinical advice
+              <CircleDollarSign size={12} /> Prototype only · no real payment · no clinical advice
             </div>
           </div>
         </div>

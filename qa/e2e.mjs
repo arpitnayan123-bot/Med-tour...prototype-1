@@ -29,7 +29,7 @@ async function shot(page, name, fullPage = false) {
   console.log("shot", name);
 }
 
-const browser = await chromium.launch({ executablePath: CHROME, headless: true, args: ["--no-sandbox", "--disable-gpu"] });
+const browser = await chromium.launch({ executablePath: CHROME, headless: true, args: ["--no-sandbox"] });
 
 // ============================================================ 1. landing
 const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
@@ -47,7 +47,7 @@ check(
   "hero stays patient-facing (no internal HUD or architecture shorthand)",
   !/quote engine|trust posture|server-recomputed|RBAC|append-only|pages of architecture|screens? in the pilot|working parts|pilot checkpoint|G0|G3|v2\.0/i.test(heroText) &&
     /Plan my care/.test(heroText) &&
-    /Nexura turns one international care enquiry/.test(heroText)
+    /Nexura helps you plan treatment abroad/.test(heroText)
 );
 check(
   "desktop hero pairs its copy with the organ film: poster + looping muted film fetched",
@@ -109,7 +109,7 @@ await page.evaluate(() => window.scrollTo(0, 0));
 await page.waitForTimeout(200);
 await shot(page, "01-home-hero");
 
-for (const [id, name] of [["journey", "02-home-journey"], ["platform", "03-home-platform"], ["pricing", "04-home-pricing"], ["corridors", "05-home-corridors"], ["trust", "06-home-trust"], ["evidence", "07-home-evidence"]]) {
+for (const [id, name] of [["journey", "02-home-journey"], ["care", "02c-home-care"], ["trust-summary", "03-home-trust-summary"], ["corridors", "05-home-corridors"], ["pricing", "04-home-pricing"], ["trust", "06-home-trust"], ["faq", "07-home-faq"]]) {
   await page.locator(`#${id}`).scrollIntoViewIfNeeded();
   await page.waitForTimeout(900);
   await shot(page, name);
@@ -119,11 +119,33 @@ await page.locator("#journey").scrollIntoViewIfNeeded();
 await page.getByRole("button", { name: /Admission/ }).first().click();
 await page.waitForTimeout(500);
 await shot(page, "02b-home-journey-admission");
-// interact with platform tabs: click Money rail
-await page.locator("#platform").scrollIntoViewIfNeeded();
-await page.getByRole("button", { name: /Money rail/ }).first().click();
+// public trust summary is plain-language and has no engineering or investor panel
+const trustSummaryText = await page.locator("#trust-summary").innerText();
+check(
+  "trust summary is patient-facing with no implementation or investor detail",
+  /Built around trust/i.test(trustSummaryText) &&
+    /Nexura coordinates your care file/i.test(trustSummaryText) &&
+    /Hospitals and licensed clinicians/i.test(trustSummaryText) &&
+    !/Next\.js|TypeScript|Tailwind|Three\.js|SQLite|schema|trigger|idempot|commission|contribution|EBITDA|break-even|G0|G3|Money rail/i.test(trustSummaryText),
+  trustSummaryText.slice(0, 400)
+);
+await page.locator("#market-benchmarks").scrollIntoViewIfNeeded();
 await page.waitForTimeout(500);
-await shot(page, "03b-home-platform-money");
+const benchmarkText = await page.locator("#market-benchmarks").innerText();
+check(
+  "home market comparison shows published figures with basis labels, checked date and no source names",
+  /Comparing markets/i.test(benchmarkText) &&
+    ["£16,914", "£16,579", "£28,510", "£11,065", "€12,000", "€16,000", "€15,000", "€5,800", "₹1,50,000", "₹3,00,000", "₹2,50,000", "₹1,00,000"].every((t) => benchmarkText.includes(t)) &&
+    /Average guide price/i.test(benchmarkText) &&
+    /Estimated package price/i.test(benchmarkText) &&
+    /Published range/i.test(benchmarkText) &&
+    /Checked 28 December 2026/i.test(benchmarkText) &&
+    /Request a verified quote/i.test(benchmarkText) &&
+    !/Nuffield|Ramsay|Cleveland Clinic|Acibadem|Acıbadem|Yashoda|Pristyn|investor|commission/i.test(benchmarkText),
+  benchmarkText.slice(0, 500),
+);
+await shot(page, "04b-home-market-benchmarks");
+await ctx.close();
 
 // mobile home
 const mctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
@@ -172,8 +194,8 @@ const mobileMenu = await mp.evaluate(() => {
   return { links, expands: document.querySelector('header button[aria-controls="site-mobile-menu"]')?.getAttribute("aria-expanded") };
 });
 check(
-  "mobile menu shows all eight links (incl. Care and Pricing) plus staff and booking actions",
-  !!mobileMenu && ["Journey", "Care", "Platform", "Pricing", "Trust", "Evidence", "Corridors", "FAQ"].every((l) => mobileMenu.links.some((x) => x.endsWith(l))) && mobileMenu.links.some((x) => /Staff console/.test(x)) && mobileMenu.links.some((x) => /Plan my care/.test(x)) && mobileMenu.expands === "true",
+  "mobile menu shows the public journey links plus staff and booking actions",
+  !!mobileMenu && ["Journey", "Care pathways", "Pricing", "Trust", "Track request", "FAQ", "Corridors"].every((l) => mobileMenu.links.some((x) => x.endsWith(l))) && mobileMenu.links.some((x) => /Staff or partner sign in/.test(x)) && mobileMenu.links.some((x) => /Plan my care/.test(x)) && mobileMenu.expands === "true",
   JSON.stringify(mobileMenu)
 );
 await overflow(mp, "mobile-menu-open");
@@ -181,9 +203,10 @@ await shot(mp, "08c-mobile-menu");
 await mp.keyboard.press("Escape");
 await mp.waitForTimeout(300);
 check("mobile menu closes on Escape", (await mp.locator("#site-mobile-menu").count()) === 0);
-await mp.locator("#platform").scrollIntoViewIfNeeded();
+await mp.locator("#trust-summary").scrollIntoViewIfNeeded();
 await mp.waitForTimeout(600);
-await shot(mp, "08b-mobile-platform");
+await shot(mp, "08b-mobile-trust-summary");
+await mctx.close();
 
 // tablet + reduced-motion visitors also receive the poster only
 const tctx = await browser.newContext({ viewport: { width: 820, height: 1180 }, deviceScaleFactor: 1 });
@@ -339,25 +362,18 @@ check(
     "Indicative until confirmed",
   ].every((t) => rulesText.includes(t))
 );
-const workflowText = await prp.locator("#workflow").innerText();
+const pricingBody = await prp.locator("main").innerText();
 check(
-  "price approval workflow separates clinical, finance, legal and publication with expiry fallback",
-  ["Clinical scope review", "Finance validation", "Legal & privacy check", "Time-boxed publication", "Scheduled re-review", "Expiry"].every((t) => workflowText.includes(t)) &&
-    workflowText.includes("Request a verified quote")
-);
-const registerText = await prp.locator("#verification").innerText();
-check(
-  "verification register lists pending UK/Turkey/India sources and required date/verification fields",
-  ["REG-IN-01", "REG-UK-01", "REG-TR-01"].every((t) => registerText.includes(t)) &&
-    /pending capture/i.test(registerText) &&
-    ["date_published", "date_accessed", "verification_status", "next_review_date"].every((t) => registerText.includes(t))
+  "pricing page has no internal approval workflow, source register or reviewer fields",
+  !/REG-IN|REG-UK|REG-TR|REG-MH|Pending capture|Accessed: not yet|Finance validation|Legal & privacy check|Scheduled re-review|date_published|date_accessed|verification_status|next_review_date|approval workflow|source register/i.test(pricingBody) &&
+    (await prp.locator("#workflow, #verification").count()) === 0
 );
 await prp.locator("#comparison-heading").scrollIntoViewIfNeeded();
 await prp.waitForTimeout(600);
 await shot(prp, "33-pricing-comparison");
-await prp.locator("#workflow").scrollIntoViewIfNeeded();
+await prp.locator("#quote").scrollIntoViewIfNeeded();
 await prp.waitForTimeout(600);
-await shot(prp, "33b-pricing-workflow");
+await shot(prp, "33b-pricing-quote-components");
 await prctx.close();
 
 // ============================================================ 1c. care pathways
@@ -373,7 +389,7 @@ check(
   careHero.includes("Care,") &&
     careHero.includes("continued.") &&
     careHero.includes("East Africa → Bengaluru / Chennai") &&
-    /pilot build/i.test(careHero) &&
+    /prototype/i.test(careHero) &&
     /not a claim that a clinical service is live/i.test(careHero),
   careHero.slice(0, 500)
 );
@@ -391,7 +407,7 @@ await crp.waitForTimeout(450);
 const recoveryPanel = await crp.locator("#pathway-panel-recovery").innerText();
 check(
   "recovery pathway is partner-first, assigns observations and fit-to-fly to licensed clinicians and cover to insurer/TPA",
-  recoveryPanel.includes("does not lease a recovery building") &&
+  recoveryPanel.includes("verified recovery partner") &&
     recoveryPanel.includes("Licensed clinical observations") &&
     recoveryPanel.includes("Fit-to-fly sign-off") &&
     recoveryPanel.includes("licensed insurer or TPA") &&
@@ -414,17 +430,19 @@ await shot(crp, "35b-care-child-pathway");
 
 const careMain = await crp.locator("main").innerText();
 check(
-  "care page publishes red lines, stop/expand gates and exception handling",
+  "care page publishes plain-language principles, emergency guidance and exception handling only",
   [
+    /Care delivered by licensed partners/i,
     /A coordinator is not a clinician/i,
     /No AI diagnosis, prescription or automated decisions/i,
-    /Partner-first before any building/i,
+    /Complication cover only through a licensed insurer or TPA/i,
     /One validated thing at a time/i,
-    /Stop \/ expand gates/i,
-    /Any critical safety or privacy failure pauses rollout immediately/i,
     /we are calling you/i,
-    /licensed insurer or TPA/i,
-  ].every((re) => re.test(careMain))
+    /Refund request/i,
+    /Consent withdrawal/i,
+    /not an emergency service|emergency services/i,
+  ].every((re) => re.test(careMain)) &&
+    !/Stop \/ expand gates|EXPANSION_GATES|Board-approved learning|negative margin|maker-checker|ledger/i.test(careMain)
 );
 await crp.locator("#pathways").scrollIntoViewIfNeeded();
 await crp.waitForTimeout(500);
@@ -496,19 +514,18 @@ await shot(bp, "10-book-step1");
 // choose a different corridor and procedure to exercise state
 await bp.getByRole("button", { name: /Gulf/ }).first().click();
 await bp.getByRole("button", { name: /Total knee replacement/ }).first().click();
-await bp.getByRole("button", { name: /Sanjeevani/ }).first().click();
-await bp.getByRole("button", { name: /comfort from/i }).first().click();
+await bp.getByRole("button", { name: /Comfort/ }).first().click();
 await bp.waitForTimeout(400);
 await shot(bp, "10b-book-step1-changed");
 await bp.getByRole("button", { name: /See my itemised quote/ }).click();
-await bp.waitForSelector("text=Price verified by the quote API", { timeout: 15000 });
+await bp.waitForSelector("text=Indicative estimate checked", { timeout: 15000 });
 await bp.waitForTimeout(500);
 await overflow(bp, "book-step2");
 await shot(bp, "11-book-step2");
 await bp.getByRole("button", { name: /Continue to my details/ }).click();
 await bp.waitForTimeout(400);
 // submit empty first to see validation
-await bp.getByRole("button", { name: /Reserve my care plan/ }).click();
+await bp.getByRole("button", { name: /Request a verified quote/ }).last().click();
 await bp.waitForTimeout(400);
 await shot(bp, "12-book-step3-validation");
 await bp.fill("#name", "Amina Wanjiku");
@@ -518,7 +535,7 @@ await bp.fill("#nationality", "Kenya");
 await bp.locator('input[type="checkbox"]').check();
 await bp.waitForTimeout(300);
 await shot(bp, "12b-book-step3-filled");
-await bp.getByRole("button", { name: /Reserve my care plan/ }).click();
+await bp.getByRole("button", { name: /Request a verified quote/ }).last().click();
 await bp.waitForURL(/\/case\/NX-/, { timeout: 20000 });
 const caseUrl = new URL(bp.url());
 const caseRef = caseUrl.pathname.split("/").pop();
@@ -527,6 +544,18 @@ console.log("created case", caseRef);
 await bp.waitForLoadState("networkidle");
 await bp.waitForTimeout(800);
 await overflow(bp, "patient-case");
+const newPortalText = await bp.locator("body").innerText();
+check(
+  "patient portal uses patient-facing quote and timeline with no internal payment or provider copy",
+  newPortalText.includes("Your quote") &&
+    newPortalText.includes("Hospital charges") &&
+    newPortalText.includes("Nexura care coordination") &&
+    newPortalText.includes("Travel & stay") &&
+    newPortalText.includes("Taxes & other applicable charges") &&
+    newPortalText.includes("Indicative quote prepared") &&
+    !/Reservation hold|refundable reservation|currency reserve|demo|commission|Priya|Vaidya|Kaveri|Sanjeevani|10% fee|6% handling/i.test(newPortalText),
+  newPortalText.slice(0, 500),
+);
 await shot(bp, "13-patient-case-new", true);
 
 // patient sends a message to the care team
@@ -589,7 +618,16 @@ await sp.goto(`${BASE}/staff/login`, { waitUntil: "networkidle" });
 await sp.waitForTimeout(700);
 await overflow(sp, "staff-login");
 await shot(sp, "20-staff-login");
-await sp.getByRole("button", { name: /Enter the console/ }).click();
+const staffLoginText = await sp.locator("body").innerText();
+check(
+  "staff login page is minimal with no demo accounts, credentials or internal role explanations",
+  staffLoginText.includes("Staff sign in.") &&
+    !/Demo accounts|ops@nexura|admin@nexura|finance@nexura|NexuraDemo|Enter the console|permanent ledger|password-hashing|signed session|role separation/i.test(staffLoginText),
+  staffLoginText.slice(0, 400),
+);
+await sp.fill("#email", "ops@nexura.health");
+await sp.fill("#password", "NexuraDemo#2026");
+await sp.getByRole("button", { name: /^Sign in$/ }).click();
 await sp.waitForURL(/\/staff$/, { timeout: 15000 });
 await sp.waitForSelector("text=Pipeline by stage", { timeout: 15000 });
 await sp.waitForTimeout(900);
@@ -682,7 +720,7 @@ await sp.waitForURL(/\/staff\/login/, { timeout: 15000 });
 await sp.waitForTimeout(500);
 await sp.fill("#email", "finance@nexura.health");
 await sp.fill("#password", "NexuraDemo#2026");
-await sp.getByRole("button", { name: /Enter the console/ }).click();
+await sp.getByRole("button", { name: /^Sign in$/ }).click();
 await sp.waitForURL(/\/staff$/, { timeout: 15000 });
 await sp.waitForSelector("text=Pipeline by stage", { timeout: 15000 });
 await sp.goto(`${BASE}/staff/finance`, { waitUntil: "networkidle" });
@@ -725,8 +763,9 @@ const actx = await browser.newContext({ viewport: { width: 1440, height: 980 } }
 const ap = await actx.newPage();
 attach(ap, "admin");
 await ap.goto(`${BASE}/staff/login`, { waitUntil: "networkidle" });
-await ap.getByRole("button", { name: /Admin/ }).click();
-await ap.getByRole("button", { name: /Enter the console/ }).click();
+await ap.fill("#email", "admin@nexura.health");
+await ap.fill("#password", "NexuraDemo#2026");
+await ap.getByRole("button", { name: /^Sign in$/ }).click();
 await ap.waitForURL(/\/staff$/, { timeout: 15000 });
 await ap.waitForTimeout(1500);
 await shot(ap, "30-staff-dashboard-admin");
@@ -742,8 +781,9 @@ const pctx = await browser.newContext({ viewport: { width: 1440, height: 900 } }
 const pp = await pctx.newPage();
 attach(pp, "partner");
 await pp.goto(`${BASE}/staff/login`, { waitUntil: "networkidle" });
-await pp.getByRole("button", { name: /Other tenant/ }).click();
-await pp.getByRole("button", { name: /Enter the console/ }).click();
+await pp.fill("#email", "partner@demo-clinic.health");
+await pp.fill("#password", "NexuraDemo#2026");
+await pp.getByRole("button", { name: /^Sign in$/ }).click();
 await pp.waitForURL(/\/staff$/, { timeout: 15000 });
 await pp.waitForTimeout(1400);
 await shot(pp, "31-staff-partner-tenant-dashboard");
@@ -753,7 +793,9 @@ const smctx = await browser.newContext({ viewport: { width: 390, height: 844 }, 
 const smp = await smctx.newPage();
 attach(smp, "staff-mobile");
 await smp.goto(`${BASE}/staff/login`, { waitUntil: "networkidle" });
-await smp.getByRole("button", { name: /Enter the console/ }).click();
+await smp.fill("#email", "ops@nexura.health");
+await smp.fill("#password", "NexuraDemo#2026");
+await smp.getByRole("button", { name: /^Sign in$/ }).click();
 await smp.waitForURL(/\/staff$/, { timeout: 15000 });
 await smp.waitForSelector("text=Pipeline by stage", { timeout: 15000 });
 await smp.waitForTimeout(900);

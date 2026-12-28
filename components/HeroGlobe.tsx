@@ -4,10 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import TerraDusk from "./TerraDusk";
 
 /**
- * Hero planet: the Terra Dusk satellite Earth (real NASA imagery, low sun,
- * city lights, drifting clouds and atmosphere) plus the truthful posture HUD.
- * The globe diameter is measured from the host so the same component works on
- * a 390 px phone and a 1440 px desktop card.
+ * Decorative satellite Earth visual. The globe diameter is measured from the host
+ * so the same component works on a phone and a desktop card.
  */
 export default function HeroGlobe() {
   const hostRef = useRef<HTMLDivElement>(null);
@@ -40,7 +38,7 @@ export default function HeroGlobe() {
         speed={9.4}
       />
 
-      {/* HUD overlay: engineered, not decorative. Pointer events pass through to the globe. */}
+      {/* Caption overlay. Pointer events pass through to the globe. */}
       <div className="pointer-events-none absolute left-1/2 top-4 z-10 hidden -translate-x-1/2 items-center gap-2 rounded-full border border-[#d9e7f1]/15 bg-[#07121b]/70 px-3.5 py-1.5 shadow-[inset_0_1px_0_rgba(214,234,248,0.08),0_16px_30px_-22px_rgba(0,0,0,0.8)] backdrop-blur-md sm:flex">
         <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-[#e08b58]" />
         <span className="mono-label whitespace-nowrap !text-[10px] text-[#cfdde7]">Earth from orbit · drag to spin</span>
@@ -48,15 +46,15 @@ export default function HeroGlobe() {
 
       <div className="pointer-events-none absolute bottom-4 left-4 right-4 z-10 flex flex-col items-start gap-2 sm:flex-row sm:items-end sm:justify-between sm:gap-3">
         <div className="rounded-xl border border-[#d9e7f1]/12 bg-[#07121b]/78 px-3 py-2 shadow-[inset_0_1px_0_rgba(214,234,248,0.07)] backdrop-blur-md">
-          <div className="mono-label !text-[9.5px] text-[#93a8b7]">Quote engine</div>
+          <div className="mono-label !text-[9.5px] text-[#93a8b7]">Care, continued</div>
           <div className="mt-0.5 font-mono text-[11px] text-[#e4eef5]">
-            <span className="text-[#e8a273]">server-recomputed</span> · never trusted
+            <span className="text-[#e8a273]">one private file</span> · clear next steps
           </div>
         </div>
         <div className="rounded-xl border border-[#d9e7f1]/12 bg-[#07121b]/78 px-3 py-2 shadow-[inset_0_1px_0_rgba(214,234,248,0.07)] backdrop-blur-md sm:text-right">
-          <div className="mono-label !text-[9.5px] text-[#93a8b7]">Trust posture</div>
+          <div className="mono-label !text-[9.5px] text-[#93a8b7]">Support</div>
           <div className="mt-0.5 font-mono text-[11px] text-[#e4eef5]">
-            RBAC <span className="text-[#e8a273]">on</span> · ledger <span className="text-[#e3b878]">append-only</span>
+            coordinated <span className="text-[#e8a273]">by people</span>
           </div>
         </div>
       </div>

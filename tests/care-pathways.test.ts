@@ -4,10 +4,10 @@ import {
   CARE_PATHWAYS,
   CARE_PRINCIPLES,
   EXCEPTION_PATHS,
-  EXPANSION_GATES,
   PATHWAY_STATUS_LABEL,
   getCarePathway,
 } from "../lib/care-pathways.ts";
+import { EXPANSION_GATES } from "../lib/care-governance.ts";
 
 test("four care pathways exist with explicit build statuses", () => {
   assert.deepEqual(
@@ -20,7 +20,7 @@ test("four care pathways exist with explicit build statuses", () => {
     assert.ok(pathway.name && pathway.kicker && pathway.summary);
     assert.ok(pathway.onlineFirst.length > 20);
     assert.ok(pathway.inCountry.length > 20);
-    assert.ok(pathway.gate.length > 20);
+    assert.ok(pathway.beforeOpening.length > 20);
     assert.ok(pathway.status in PATHWAY_STATUS_LABEL);
     assert.ok(pathway.statusLabel.length > 0);
     assert.ok(pathway.steps.length >= 6, `${pathway.id} needs its full pathway`);
@@ -31,10 +31,10 @@ test("four care pathways exist with explicit build statuses", () => {
     }
   }
 
-  assert.equal(getCarePathway("surgical")?.status, "pilot_build");
-  assert.equal(getCarePathway("recovery")?.status, "pilot_build");
-  assert.equal(getCarePathway("chronic")?.status, "gated");
-  assert.equal(getCarePathway("child")?.status, "gated");
+  assert.equal(getCarePathway("surgical")?.status, "prototype");
+  assert.equal(getCarePathway("recovery")?.status, "prototype");
+  assert.equal(getCarePathway("chronic")?.status, "planned");
+  assert.equal(getCarePathway("child")?.status, "planned");
   assert.equal(getCarePathway("missing"), undefined);
 });
 
@@ -64,11 +64,11 @@ test("surgical pathway includes partner-confirmed admission, recovery milestones
   assert.match(text, /never invents clinical details/i);
 });
 
-test("recovery pathway is partner-first with licensed observations, escalation and insurance-only complication cover", () => {
+test("recovery pathway uses verified partners with licensed observations, escalation and insurance-only complication cover", () => {
   const recovery = getCarePathway("recovery")!;
   const text = JSON.stringify(recovery);
   assert.match(text, /Named recovery partner/i);
-  assert.match(text, /does not lease a recovery building/i);
+  assert.match(text, /verified recovery partner/i);
   assert.match(text, /only a credentialed, privileged clinician can sign/i);
   assert.match(text, /unsigned case never shows/i);
   assert.match(text, /licensed insurer or TPA/);
@@ -81,7 +81,7 @@ test("recovery pathway is partner-first with licensed observations, escalation a
 test("chronic care starts with one validated condition and never delegates prescribing or decisions to automation", () => {
   const chronic = getCarePathway("chronic")!;
   const text = JSON.stringify(chronic);
-  assert.match(chronic.gate, /one validated condition/i);
+  assert.match(chronic.beforeOpening, /one validated condition/i);
   assert.match(text, /Only the prescriber changes medication/i);
   assert.match(text, /never generates a prescription/i);
   assert.match(text, /human clinician — never an automated decision/i);
@@ -91,7 +91,7 @@ test("chronic care starts with one validated condition and never delegates presc
 test("child development and mental health require a verified partner, guardian consent, child assent and safeguarding", () => {
   const child = getCarePathway("child")!;
   const text = JSON.stringify(child);
-  assert.match(child.gate, /verified multidisciplinary partner/i);
+  assert.match(child.beforeOpening, /verified multidisciplinary partner/i);
   assert.match(child.summary, /verified multidisciplinary partner/i);
   assert.match(child.summary, /guardian consent/i);
   assert.match(child.summary, /age-appropriate child assent/i);
@@ -113,7 +113,7 @@ test("care principles encode the non-negotiable safety and trust rules", () => {
     /fit-to-fly is signed by a clinician/i,
     /No AI diagnosis, prescription or automated decisions/i,
     /Complication cover only through a licensed insurer or TPA/i,
-    /Partner-first before any building/i,
+    /Care delivered by licensed partners/i,
     /One validated thing at a time/i,
     /Guardians and children are protected/i,
     /Evidence before claims/i,
@@ -125,7 +125,7 @@ test("care principles encode the non-negotiable safety and trust rules", () => {
   }
 });
 
-test("expansion gates and exception paths are published with owners and stop rules", () => {
+test("internal expansion gates stay in the staff governance module and exception paths use plain patient language", () => {
   assert.equal(EXPANSION_GATES.length, 5);
   for (const gate of EXPANSION_GATES) {
     assert.ok(gate.gate && gate.green && gate.amber && gate.red, `gate ${gate.gate} incomplete`);
@@ -134,13 +134,13 @@ test("expansion gates and exception paths are published with owners and stop rul
 
   assert.equal(EXCEPTION_PATHS.length, 7);
   const byTrigger = new Map(EXCEPTION_PATHS.map((e) => [e.trigger, e]));
-  assert.match(byTrigger.get("Abnormal symptoms or red flags")!.action, /Emergency guidance shown first/i);
-  assert.match(byTrigger.get("Abnormal symptoms or red flags")!.action, /on-call clinician alerted/i);
+  assert.match(byTrigger.get("Worsening symptoms or red flags")!.action, /Emergency guidance is shown first/i);
+  assert.match(byTrigger.get("Worsening symptoms or red flags")!.action, /a clinician is alerted/i);
   assert.match(byTrigger.get("Safeguarding concern")!.action, /safeguarding lead/i);
   assert.match(byTrigger.get("Complication")!.action, /licensed clinician/i);
-  assert.match(byTrigger.get("Complication")!.action, /insurer\/TPA/i);
+  assert.match(byTrigger.get("Complication")!.action, /insurer or TPA/i);
   assert.match(byTrigger.get("Consent withdrawal")!.action, /Future processing/i);
-  assert.match(byTrigger.get("Refund request")!.action, /maker-checker/i);
+  assert.match(byTrigger.get("Refund request")!.action, /refund decision|itemised quote/i);
   for (const path of EXCEPTION_PATHS) {
     assert.ok(path.action && path.patientSees);
   }

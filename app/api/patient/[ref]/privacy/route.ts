@@ -23,5 +23,5 @@ export async function POST(req: Request, ctx: Ctx) {
 
   const res = requestPrivacyAction(ref, parsed.data.token, parsed.data.request, clientIp(req));
   if (!res.ok) return fail("not_found", "Care request not found", 404);
-  return ok({ requested: res.request, status: "received", message: "Your coordinator and the privacy admin have been notified." }, 201);
+  return ok({ requested: res.request, status: "received", message: "Your coordinator and our privacy team have been notified." }, 201);
 }

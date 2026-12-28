@@ -71,7 +71,7 @@ export function computeQuote(input: QuoteInput): Quote {
   const fxReserve = round2(subtotal * (corridor.fxCapPct / 100));
   const total = round2(subtotal + fxReserve);
   const commission = round2(tariff * 0.1);
-  // Variable cost = PSP + other at ~4.1% of quote (model.py, Table 18.5 basis).
+  // Internal cost estimate used only for staff reporting.
   const variableCost = round2(total * 0.041);
   const contribution = round2(platformFee + commission + travelHandling + fxReserve - variableCost);
   const fxEffectivePct = total > 0 ? round2((fxReserve / total) * 100 * 100) / 100 : 0;
@@ -87,7 +87,7 @@ export function computeQuote(input: QuoteInput): Quote {
   ];
 
   return {
-    input: { ...input, companions, travelTier: input.travelTier },
+    input: { ...input, hospitalId: hospital.id, companions, travelTier: input.travelTier },
     corridorName: corridor.name,
     procedureName: procedure.name,
     procedureShort: procedure.shortName,
